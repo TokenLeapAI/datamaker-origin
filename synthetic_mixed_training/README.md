@@ -152,3 +152,66 @@ python3 run.py --config io_data/config/quick.yaml --print-llm-io
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the timestamped run log; off by default
 
 For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+
+## Full paper-scale run
+
+The sample configs above are **smoke / small fixtures** (1–3 source docs, 10 FineWeb snippets, tiny per-doc budgets). The paper’s final recipe scales synthetic data up to ~**700M tokens** from full domain corpora. To approximate that **data-generation** pipeline (not continued pretraining or RAG eval), do the following.
+
+### 1. Prepare full source documents
+
+Paper Table 1 source sizes:
+
+| Corpus | # source docs (paper) | Metadata to keep | Notes |
+| --- | --- | --- | --- |
+| QuaLITY | 265 | `doc_name`, `author` (stories) | Fictional long articles |
+| LongHealth | 400 | case / patient identifiers as `doc_name` / `company` | Clinical documentation |
+| FinanceBench | 1367 | `doc_name`, `company` | 10-K PDFs; paper OCRs with **olmOCR** before generation |
+
+Convert each corpus to the seed JSONL schema (`id`, `text`, plus metadata fields). This repo only ships `*3.jsonl` samples under `io_data/input_data/`; full corpora are not included.
+
+### 2. Prepare a FineWeb replay pool
+
+Paper mixes FineWeb at **`replay_ratio: 0.1`**. Replace `fineweb10.jsonl` with a much larger replay JSONL (`id`, `text`) sampled from [HuggingFaceFW/fineweb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) so the 10% mix can keep up with the synthetic volume.
+
+### 3. Raise generation budgets and decoding limits
+
+Create a new YAML (copy a sample config) and point `seed_data` / `replay_data` / outputs at the full paths. Paper Appendix D settings vs sample defaults:
+
+| Knob | Paper | Sample configs |
+| --- | --- | --- |
+| `qa_pairs_per_doc` | many (scale until token budget) | `2` |
+| `strategies_per_doc` | many (`##` strategies) | `1` |
+| `focal_docs_per_source` | many (pair strategies × questions) | `1` |
+| `qa_max_tokens` | `2048` | `1024`–`2048` |
+| `doc_max_tokens` | `4096` | `1024`–`2048` |
+| `qa_temperature` / `qa_top_p` | `1.0` / `1.0` | already match |
+| `doc_temperature` / `doc_top_p` | `0.7` / `0.95` | already match |
+| `replay_ratio` | `0.1` | already `0.1` |
+| `workers` | batched / vLLM | raise above `1` for throughput |
+
+Increase per-doc counts until the mixed corpus approaches the target synthetic token scale (paper curves go to ~700M). Keep QA : Focal-AR at **1:1** (the mixer already does this).
+
+### 4. Use paper-scale generators
+
+Appendix D generator split for the final recipe:
+
+- **QA pair / Focal query generation:** Llama 3.1 **8B** Instruct  
+- **Explained responses + AR strategies + Focal rewrites:** Llama 3.1 **70B** Instruct (QuaLITY / LongHealth); **Qwen3-30B-A3B** Instruct on FinanceBench  
+
+This code has a single config `model` for all LLM stages. For a faithful run, either (a) extend the config to separate question vs response/doc models, or (b) run with an 8B model through QA pairs, then switch `model` and resume (intermediates skip existing keys) for responses / strategies / focal docs. Prefer a strong OpenAI-compatible endpoint (local vLLM or OpenRouter) with enough concurrency via `workers`.
+
+### 5. Optional packing
+
+Paper packs shuffled instances to **2048 tokens** with an EOD delimiter. Set `pack_sequences: true`; note `sequence_length_chars` is a **character-length stand-in**, not true tokenizer packing.
+
+### 6. What this repo still does not cover
+
+Even after the steps above, the following paper pieces are **out of scope** here and must be done elsewhere:
+
+- Continued pretraining (FSDP2, AdamW, LR search, 2 epochs, batch 16, seq 2048)
+- RAG baselines and benchmark evaluation (QuaLITY / LongHealth / FinanceBench)
+- WRAP / EntiGraph baselines
+- olmOCR PDF preprocessing for FinanceBench
+- Exact 700M-token budgeting / diversity analyses
+
+Also known stand-ins vs the paper: the explained-response prompt is **reconstructed** (Appendix D prints Table 6 for pairs but not a separate response template); QA training-text formatting is inferred from the metadata guidance in Appendix B.
