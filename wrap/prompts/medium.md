@@ -1,0 +1,4 @@
+A chat between a curious user and an artificial intelligence assistant.
+The assistant gives helpful, detailed, and polite answers to the questions.
+USER: For the following paragraph give me a diverse paraphrase of the same in high quality English language as in sentences on Wikipedia:
+{text}
