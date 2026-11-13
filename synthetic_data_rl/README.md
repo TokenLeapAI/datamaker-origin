@@ -178,7 +178,7 @@ Set `instructor_model` and `base_model` to matching OpenAI-compatible endpoints 
 
 ### 4. Task definition and optional demos
 
-Keep the task-definition schema (`task_description`, `input_format`, `output_format`). Paper GSM8K-style runs use a short task instruction; demos are optional but improve the sample-pattern stage. For non-GSM8K tasks, replace the numeric `####` answer comparator in `lib/gsm8k_eval.py` with a task-appropriate checker.
+Keep the task-definition schema (`task_description`, `input_format`, `output_format`). Quick runs use `io_data/input_data/task_definition.json` (GSM8K). Paper Appendix A.5 definitions for GSM8K, MATH, GPQA, LogiQA, MedQA, MedNLI, CQA, and CFA are under `io_data/input_data/task_definitions/` — point config `task_definition` at the file you want (see [data_docs/input_data_doc.md](data_docs/input_data_doc.md)). Demos are optional but improve the sample-pattern stage. For non-GSM8K tasks, replace the numeric `####` answer comparator in `lib/gsm8k_eval.py` with a task-appropriate checker.
 
 ### 5. What this repo still does not cover
 

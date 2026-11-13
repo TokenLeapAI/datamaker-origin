@@ -1,0 +1,6 @@
+{
+  "task_name": "math",
+  "task_description": "For the math problem in Domain name, e.g., Algebra, carefully read and understand the question. Apply your mathematical knowledge to derive the correct solution.",
+  "input_format": "",
+  "output_format": "Let's think step by step and output the final answer within \\boxed{}."
+}

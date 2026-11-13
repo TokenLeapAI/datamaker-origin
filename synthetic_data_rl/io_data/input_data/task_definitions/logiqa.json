@@ -1,0 +1,6 @@
+{
+  "task_name": "logiqa",
+  "task_description": "You are given a short passage and a multiple-choice question based on it. Your task is to carefully read the passage, reason about the information, and select the most logically correct answer from the provided choices.",
+  "input_format": "The input should include a context passage labeled 'Context:', a logic question labeled 'Question:', and four options labeled A, B, C, and D.",
+  "output_format": "Your output thinking process and answer should be enclosed within <think> </think> and <answer> </answer> tags, respectively, i.e., <think> thinking process here </think> <answer> the correct option here </answer>."
+}

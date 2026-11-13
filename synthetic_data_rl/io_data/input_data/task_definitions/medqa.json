@@ -1,0 +1,6 @@
+{
+  "task_name": "medqa",
+  "task_description": "The task evaluates a model's ability to answer multiple-choice questions from the United States Medical Licensing Examination (USMLE). These questions test professional-level knowledge across a broad range of medical domains, including physiology, pathology, pharmacology, and clinical reasoning. The task requires models to understand complex biomedical context, reason across multiple pieces of information, and choose the correct answer from 4 options.",
+  "input_format": "First a clinical vignettes or diagrams. A clinical vignette is a short, descriptive medical case that simulates a real-life scenario involving a patient. It includes details like: Patient demographics (age, sex, etc.), Medical history, Symptoms and signs, Lab or imaging results, Progression or complication. Then a USMLE-style multiple-choice question with its four options.",
+  "output_format": "Your output thinking process and answer should be enclosed within <think> </think> and <answer> </answer> tags, respectively, i.e., <think> thinking process here </think> <answer> the correct option here </answer>."
+}

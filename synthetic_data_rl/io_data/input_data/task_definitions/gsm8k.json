@@ -1,0 +1,6 @@
+{
+  "task_name": "gsm8k",
+  "task_description": "You are given a word problem involving basic arithmetic, algebra, or geometry. Your task is to carefully read the problem and provide a step-by-step solution for it.",
+  "input_format": "",
+  "output_format": "Let's think step by step and output the final answer after \"####\"."
+}

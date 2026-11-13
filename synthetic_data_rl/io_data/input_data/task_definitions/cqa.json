@@ -1,0 +1,6 @@
+{
+  "task_name": "cqa",
+  "task_description": "Given a passage excerpted from a consumer contract (e.g., Terms of Service, Privacy Policy, Rental Agreement) and a specific yes or no type question pertaining to that passage, the task is to answer the question based on the contract. Its knowledge involves consumer Law and contract Law. The task requires skills about Legal Text Comprehension, reasoning and analysis.",
+  "input_format": "Your input should consists of a contract passage like 'Contract:...' and then a yes-or-no question like 'Question:...'",
+  "output_format": "Your output thinking process and answer should be enclosed within <think> </think> and <answer> </answer> tags, respectively, i.e., <think> thinking process here </think> <answer> Yes or No here </answer>."
+}

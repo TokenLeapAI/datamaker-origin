@@ -4,7 +4,7 @@ Every key in `REQUIRED_KEYS` must be present. Paths are relative to the config f
 
 | Key | Type | Quick-run value | Notes |
 |-----|------|-----------------|-------|
-| `task_definition` | path | `../input_data/task_definition.json` | |
+| `task_definition` | path | `../input_data/task_definition.json` | Or `../input_data/task_definitions/<task>.json` |
 | `demo_examples` | path \| null | `../input_data/demo_examples.jsonl` | null skips demos |
 | `passages_dir` | path | `../input_data/passages` | directory of `*.jsonl` |
 | `output_dir` | path | `../output_data` | parent of per-run dirs (`run-<timestamp>/`) |
