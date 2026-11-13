@@ -1,0 +1,6 @@
+{"id": "p1", "text": "Arithmetic word problems often describe buying and selling. If a person sells n items in one month and half as many in the next month, the total sold is n + n/2."}
+{"id": "p2", "text": "Unit price problems: total cost equals price per item multiplied by quantity. Discounts reduce the unit price before multiplication."}
+{"id": "p3", "text": "Rate problems: distance equals rate times time. When two rates are combined over sequential intervals, add the distances from each interval."}
+{"id": "p4", "text": "Age problems: if someone is currently a years old and another is b years older, then after t years their ages are a+t and a+b+t."}
+{"id": "p5", "text": "Mixture problems: the amount of solute equals concentration times volume. Combining mixtures adds solutes and adds volumes separately."}
+{"id": "p6", "text": "Work-rate problems: if a machine finishes a job in h hours, its rate is 1/h jobs per hour. Combined rates add when machines work together."}

@@ -1,0 +1,1 @@
+The current sample is too hard and can not be solved by the model. Please generate an alternative and task-similar sample that presents a simpler sample or a sub-problem of the original sample. Only output the revised sample as a single JSON object with keys "input" and "output" (double quotes). Do not wrap it in markdown fences or add commentary. Current sample:{sample}

@@ -2,8 +2,13 @@
 
 A compilation of synthetic data generation algorithms.
 
+When a paper provides an open-source implementation, we reimplement from that code. Otherwise, we implement from the paper’s description.
+
+Upstream open-source repos often include unrelated material—experiments, model training, and so on. This project includes only the synthetic data generation pipeline.
+
 ## Algorithms
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
 | [`synthetic_mixed_training/`](synthetic_mixed_training/) | Synthetic Mixed Training: Scaling Parametric Knowledge Acquisition Beyond RAG | Seungju Han, Konwoo Kim, Chanwoo Park, Benjamin Newman, Suhas Kotha, Jaehun Jung, James Zou, Yejin Choi | [arXiv:2603.23562](https://arxiv.org/abs/2603.23562) |
+| [`synthetic_data_rl/`](synthetic_data_rl/) | Synthetic Data RL: Task Definition Is All You Need | Yiduo Guo, Zhen Guo, Chuanwei Huang, Zi-Ang Wang, Zekai Zhang, Haofei Yu, Huishuai Zhang, Yikang Shen | [arXiv:2505.17063](https://arxiv.org/abs/2505.17063) |

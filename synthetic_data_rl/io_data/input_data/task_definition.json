@@ -1,0 +1,6 @@
+{
+  "task_name": "gsm8k",
+  "task_description": "Solve grade-school math word problems that require multi-step arithmetic reasoning. Given a short natural-language problem, compute the numeric answer.",
+  "input_format": "A single paragraph word problem stated in English.",
+  "output_format": "Let's think step by step and output the final answer after \"####\"."
+}
