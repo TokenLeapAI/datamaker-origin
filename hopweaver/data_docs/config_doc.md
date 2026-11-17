@@ -2,12 +2,15 @@
 
 Files: `io_data/config/quick.yaml`, `io_data/config/wiki100k.yaml`
 
+All keys are required. Paths are resolved relative to the config file directory unless absolute. Output basenames are placed under a new `output_dir/run-<timestamp>/` each run.
+
 | Key | Type | Meaning |
 |-----|------|---------|
 | `corpus` | path | Input JSONL documents |
-| `bridge_output` | path | Bridge questions JSONL |
-| `comparison_output` | path | Comparison questions JSONL |
-| `run_log` | path | Base path for timestamped run log |
+| `output_dir` | path | Parent directory for per-run output folders |
+| `bridge_output` | filename | Bridge questions JSONL basename |
+| `comparison_output` | filename | Comparison questions JSONL basename |
+| `run_log` | filename | Run log basename |
 | `prompt_*` | str | Prompt template names under `prompts/` |
 | `bridge_count` | int | Target bridge questions (≥0) |
 | `comparison_count` | int | Target comparison questions (≥0) |

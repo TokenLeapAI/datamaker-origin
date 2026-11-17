@@ -116,7 +116,7 @@ Dense wiki100k runs also need `torch`, `sentence-transformers`, `faiss-cpu` (lis
 
 ## Run
 
-From `hopweaver/`, pick a sample config. Outputs land under `io_data/output_data/`.
+From `hopweaver/`, pick a sample config. Each run writes under `io_data/output_data/run-<timestamp>/`.
 
 ```bash
 # Tiny smoke test (6 short Wikipedia-style fixtures, TF-IDF)
@@ -139,7 +139,7 @@ python3 run.py --config io_data/config/wiki100k.yaml
 - **`--include-extra-fields`** — include provenance / intermediate fields in output JSONL
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the run log; off by default
 
-Resume: existing `resume_key` rows in each output JSONL are skipped.
+Resume: within a run directory, existing `resume_key` rows in each output JSONL are skipped.
 
 For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
 

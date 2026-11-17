@@ -1,6 +1,8 @@
 # Output data
 
-## Bridge JSONL (`bridge_questions.jsonl`)
+Each run writes under `io_data/output_data/run-<timestamp>/`.
+
+## `bridge_questions.jsonl`
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -15,7 +17,7 @@
 
 With `--include-extra-fields`: `source_doc`, `target_doc`, `bridge_entity_detail`, `sub_questions`, `multi_hop_question`, `polish_result`, `model`, `generated_at`.
 
-## Comparison JSONL (`comparison_questions.jsonl`)
+## `comparison_questions.jsonl`
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -29,3 +31,7 @@ With `--include-extra-fields`: `source_doc`, `target_doc`, `bridge_entity_detail
 | `polish_status` | yes | Polish outcome |
 
 With `--include-extra-fields`: `facts`, `relevant_paragraphs`, `document_a`, `document_b`, `query_result`, `polish_result`, `model`, `generated_at`.
+
+## `run.log`
+
+Stage-level logging for the run. With `--print-llm-io`, also contains full LLM prompts and responses.

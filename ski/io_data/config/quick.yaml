@@ -1,0 +1,23 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+prompt_generate_questions: generate_questions
+prompt_generate_qa: generate_qa
+ski_modes:
+  - q
+  - qc
+  - qc-asm
+  - qa
+  - qa-asm
+  - qca
+  - qca-asm
+ngrams:
+  - 1
+  - 2
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+top_p: 0.9
+max_tokens: 1024
+reasoning: none
+workers: 1
+random_seed: 42

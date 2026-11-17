@@ -1,7 +1,8 @@
 corpus: ../input_data/seed_corpus.jsonl
-bridge_output: ../output_data/bridge_questions.jsonl
-comparison_output: ../output_data/comparison_questions.jsonl
-run_log: ../output_data/run.log
+output_dir: ../output_data
+bridge_output: bridge_questions.jsonl
+comparison_output: comparison_questions.jsonl
+run_log: run.log
 prompt_entity_extraction: entity_extraction
 prompt_sub_question: sub_question
 prompt_multi_hop_synthesis: multi_hop_synthesis

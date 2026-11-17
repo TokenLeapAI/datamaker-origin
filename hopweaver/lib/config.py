@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +25,7 @@ PROMPT_TEMPLATES: dict[str, str] = {
 
 REQUIRED_KEYS = (
     "corpus",
+    "output_dir",
     "bridge_output",
     "comparison_output",
     "run_log",
@@ -77,6 +79,7 @@ NONE_PATH_TOKENS = {"", "none", "null", "~"}
 @dataclass(frozen=True)
 class HopWeaverConfig:
     corpus: Path
+    output_dir: Path
     bridge_output: Path
     comparison_output: Path
     run_log: Path
@@ -181,6 +184,14 @@ def _resolve_path(config_dir: Path, value: str) -> Path:
     return path
 
 
+def _require_basename(raw: dict[str, Any], key: str) -> Path:
+    value = _require_str(raw, key)
+    name = Path(value).name
+    if not name or name in {".", ".."}:
+        raise ValueError(f"Config key '{key}' must be a non-empty filename")
+    return Path(name)
+
+
 def _resolve_optional_path(config_dir: Path, value: Any) -> Path | None:
     if value is None:
         return None
@@ -233,6 +244,23 @@ def _parse_random_seed(raw: dict[str, Any]) -> int | None:
             "(null generates a seed at run time)"
         )
     return value
+
+
+def bind_run_output_dir(
+    config: HopWeaverConfig,
+    *,
+    timestamp: str | None = None,
+) -> HopWeaverConfig:
+    stamp = timestamp or datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_dir = config.output_dir / f"run-{stamp}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    return replace(
+        config,
+        output_dir=run_dir,
+        bridge_output=run_dir / config.bridge_output.name,
+        comparison_output=run_dir / config.comparison_output.name,
+        run_log=run_dir / config.run_log.name,
+    )
 
 
 def load_config(config_path: Path) -> HopWeaverConfig:
@@ -292,11 +320,10 @@ def load_config(config_path: Path) -> HopWeaverConfig:
 
     return HopWeaverConfig(
         corpus=_resolve_path(config_dir, _require_str(raw, "corpus")),
-        bridge_output=_resolve_path(config_dir, _require_str(raw, "bridge_output")),
-        comparison_output=_resolve_path(
-            config_dir, _require_str(raw, "comparison_output")
-        ),
-        run_log=_resolve_path(config_dir, _require_str(raw, "run_log")),
+        output_dir=_resolve_path(config_dir, _require_str(raw, "output_dir")),
+        bridge_output=_require_basename(raw, "bridge_output"),
+        comparison_output=_require_basename(raw, "comparison_output"),
+        run_log=_require_basename(raw, "run_log"),
         prompt_entity_extraction=prompts["prompt_entity_extraction"],
         prompt_entity_extraction_path=_resolve_prompt(
             prompts["prompt_entity_extraction"]

@@ -9,7 +9,6 @@ import os
 import random
 import sys
 import threading
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +22,7 @@ from lib.comparison import (  # noqa: E402
     project_comparison_record,
     synthesize_one_comparison,
 )
-from lib.config import HopWeaverConfig, load_config  # noqa: E402
+from lib.config import HopWeaverConfig, bind_run_output_dir, load_config  # noqa: E402
 from lib.io_utils import (  # noqa: E402
     append_jsonl,
     load_corpus_jsonl,
@@ -46,10 +45,7 @@ OPENAI_REASONING_EFFORTS = frozenset({"low", "medium", "high", "minimal", "none"
 
 def setup_logging(config: HopWeaverConfig) -> Path:
     config.run_log.parent.mkdir(parents=True, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    file_log_path = config.run_log.with_name(
-        f"{config.run_log.stem}-{timestamp}{config.run_log.suffix}"
-    )
+    file_log_path = config.run_log
     root = logging.getLogger()
     root.handlers.clear()
     root.setLevel(logging.DEBUG)
@@ -59,7 +55,8 @@ def setup_logging(config: HopWeaverConfig) -> Path:
     console_handler.setFormatter(logging.Formatter(LOG_FORMAT, datefmt=LOG_DATE_FORMAT))
     root.addHandler(console_handler)
 
-    file_handler = logging.FileHandler(file_log_path, mode="w", encoding="utf-8")
+    # mode="a": mode="w" truncates on Python 3.9 when httpx logs after logging.shutdown()
+    file_handler = logging.FileHandler(file_log_path, mode="a", encoding="utf-8")
     file_handler.setLevel(getattr(logging, FILE_LOG_LEVEL.upper()))
     file_handler.setFormatter(logging.Formatter(LOG_FORMAT, datefmt=LOG_DATE_FORMAT))
     root.addHandler(file_handler)
@@ -377,7 +374,9 @@ def run_pipeline(
     include_extra_fields: bool,
     print_llm_io: bool,
 ) -> int:
+    config = bind_run_output_dir(config)
     file_log_path = setup_logging(config)
+    logger.info("Output dir: %s", config.output_dir)
     logger.info("Run log file: %s", file_log_path)
     logger.info("Loading corpus from %s", config.corpus)
 
