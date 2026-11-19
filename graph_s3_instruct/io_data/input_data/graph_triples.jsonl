@@ -1,0 +1,20 @@
+{"head": "The Life of Oharu", "relation": "directed_by", "tail": "Kenji Mizoguchi"}
+{"head": "The Life of Oharu", "relation": "starred_actors", "tail": "Kinuyo Tanaka"}
+{"head": "The Life of Oharu", "relation": "release_year", "tail": "1952"}
+{"head": "The Life of Oharu", "relation": "written_by", "tail": "Kenji Mizoguchi"}
+{"head": "The Life of Oharu", "relation": "in_language", "tail": "Japanese"}
+{"head": "Ugetsu", "relation": "directed_by", "tail": "Kenji Mizoguchi"}
+{"head": "Ugetsu", "relation": "has_genre", "tail": "Drama"}
+{"head": "Ugetsu", "relation": "starred_actors", "tail": "Masayuki Mori"}
+{"head": "Sansho the Bailiff", "relation": "directed_by", "tail": "Kenji Mizoguchi"}
+{"head": "Sansho the Bailiff", "relation": "has_genre", "tail": "Drama"}
+{"head": "Sisters of the Gion", "relation": "directed_by", "tail": "Kenji Mizoguchi"}
+{"head": "Sisters of the Gion", "relation": "has_genre", "tail": "Drama"}
+{"head": "Osaka Elegy", "relation": "directed_by", "tail": "Kenji Mizoguchi"}
+{"head": "Away from Her", "relation": "directed_by", "tail": "Sarah Polley"}
+{"head": "Away from Her", "relation": "release_year", "tail": "2006"}
+{"head": "Stories We Tell", "relation": "directed_by", "tail": "Sarah Polley"}
+{"head": "Stories We Tell", "relation": "release_year", "tail": "2012"}
+{"head": "Take This Waltz", "relation": "directed_by", "tail": "Sarah Polley"}
+{"head": "Take This Waltz", "relation": "release_year", "tail": "2011"}
+{"head": "Sarah Polley", "relation": "acted_in", "tail": "The Sweet Hereafter"}

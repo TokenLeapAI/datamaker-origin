@@ -1,0 +1,2 @@
+{"id": "metaqa_oharu_genres", "question": "the films that share directors with the film [The Life of Oharu] were in which genres", "answers": ["Drama"], "question_entities": ["The Life of Oharu"]}
+{"id": "metaqa_polley_years", "question": "When were the movies directed by [Sarah Polley] released?", "answers": ["2006", "2011", "2012"], "question_entities": ["Sarah Polley"]}
