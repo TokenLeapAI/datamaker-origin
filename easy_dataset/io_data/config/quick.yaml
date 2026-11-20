@@ -1,0 +1,36 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+prompt_ga_generation: ga_generation
+prompt_generate_questions: generate_questions
+prompt_generate_answer: generate_answer
+prompt_generate_answer_persona: generate_answer_persona
+prompt_synthesize_cot: synthesize_cot
+prompt_optimize_cot: optimize_cot
+synthesis_mode: persona
+export_formats:
+  - qa
+  - alpaca
+  - sharegpt
+chunk_min_length: 180
+chunk_max_length: 360
+chunk_delimiters:
+  - "\n\n"
+  - "\n"
+  - ". "
+  - "; "
+  - ", "
+  - " "
+max_chunks: 2
+ga_pairs_per_doc: 2
+questions_per_chunk: 2
+question_mark_dropout_prob: 0.6
+cot_synthesis: true
+cot_optimize: true
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+top_p: 0.9
+max_tokens: 1024
+reasoning: none
+workers: 1
+random_seed: 42

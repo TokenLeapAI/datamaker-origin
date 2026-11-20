@@ -1,0 +1,16 @@
+eval_questions: ../input_data/eval_questions.jsonl
+output_dir: ../output_data
+run_log: run.log
+prompt_judge_short_answer: judge_short_answer
+prompt_judge_open_ended: judge_open_ended
+prompt_eval_answer: eval_answer
+eval_mode: judge_only
+judge_model: qwen/qwen3.5-flash-02-23
+answer_model: qwen/qwen3.5-flash-02-23
+judge_pass_threshold: 0.6
+temperature: 0.2
+top_p: 0.9
+max_tokens: 1024
+reasoning: none
+workers: 1
+random_seed: 42

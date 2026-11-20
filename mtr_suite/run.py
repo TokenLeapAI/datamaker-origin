@@ -74,7 +74,8 @@ def setup_logging(config: MtrSuiteConfig) -> Path:
     console_handler.setFormatter(logging.Formatter(LOG_FORMAT, datefmt=LOG_DATE_FORMAT))
     root.addHandler(console_handler)
 
-    file_handler = logging.FileHandler(file_log_path, mode="w", encoding="utf-8")
+    # mode="a": mode="w" truncates on Python 3.9 when httpx logs after logging.shutdown()
+    file_handler = logging.FileHandler(file_log_path, mode="a", encoding="utf-8")
     file_handler.setLevel(getattr(logging, FILE_LOG_LEVEL.upper()))
     file_handler.setFormatter(logging.Formatter(LOG_FORMAT, datefmt=LOG_DATE_FORMAT))
     root.addHandler(file_handler)
