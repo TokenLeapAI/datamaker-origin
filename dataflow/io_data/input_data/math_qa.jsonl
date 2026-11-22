@@ -1,0 +1,2 @@
+{"id": "m1", "instruction": "What is 15% of 80?", "golden_answer": "12", "source": "fixture"}
+{"id": "m2", "instruction": "If x+5=12, what is x?", "golden_answer": "7", "source": "fixture"}

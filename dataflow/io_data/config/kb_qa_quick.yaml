@@ -1,0 +1,17 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+prompt_knowledge_cleaner: knowledge_cleaner
+prompt_multihop_qa: multihop_qa
+prompt_multihop_qa_system: multihop_qa_system
+chunk_size: 400
+chunk_overlap: 40
+max_chunks: 2
+num_q: 1
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+top_p: 0.9
+max_tokens: 1024
+reasoning: none
+workers: 1
+random_seed: 42

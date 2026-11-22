@@ -1,0 +1,14 @@
+math_qa: ../input_data/math_qa.jsonl
+output_dir: ../output_data
+run_log: run.log
+prompt_math_difficulty: math_difficulty
+prompt_math_category: math_category
+prompt_math_answer: math_answer
+require_gt_match: false
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.3
+top_p: 0.9
+max_tokens: 1024
+reasoning: none
+workers: 1
+random_seed: 42

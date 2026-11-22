@@ -1,0 +1,13 @@
+seed: ../input_data/text2sql_seed.jsonl
+output_dir: ../output_data
+run_log: run.log
+prompt_text2sql_prompt: text2sql_prompt
+prompt_text2sql_cot: text2sql_cot
+db_engine: SQLite
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.3
+top_p: 0.9
+max_tokens: 1024
+reasoning: none
+workers: 1
+random_seed: 42

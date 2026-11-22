@@ -1,0 +1,38 @@
+{
+  "tags": {
+    "Artificial Intelligence": {
+      "Machine Learning": ["Algorithm Principles", "Application Cases", "Learning Resources"],
+      "Deep Learning": ["Neural Networks", "Deep Learning Frameworks", "Deep Learning Applications"],
+      "Natural Language Processing": ["Language Models", "Text Analysis", "Dialogue Systems"]
+    },
+    "Healthcare": {
+      "Disease Prevention and Treatment": ["Common Diseases", "Preventive Measures", "Disease Treatment"],
+      "Health and Wellness": ["Dietary Wellness", "Exercise Wellness", "Traditional Chinese Medicine Wellness"],
+      "Fitness": ["Fitness Methods", "Fitness Equipment", "Fitness Diet"]
+    },
+    "Technology": {
+      "Internet": ["Network Technology", "Cybersecurity", "Online Services"],
+      "Blockchain": ["Blockchain Principles", "Blockchain Applications", "Digital Currency"],
+      "New Energy": ["Solar Energy", "Wind Energy", "New Energy Vehicles"]
+    },
+    "Education and Training": {
+      "K12 Education": ["Primary Education", "Secondary Education", "Family Education Guidance"],
+      "Higher Education": ["University Major Selection", "Graduate Education", "Higher Education Policies"],
+      "Online Education": ["Online Course Recommendations", "Distance Education", "Online Learning Tips"]
+    },
+    "Finance and Investment": {
+      "Stocks": ["Stock Market Analysis", "Stock Investment Strategies", "Stock Research"],
+      "Funds": ["Fund Selection", "Systematic Investment Plans", "Fund Risk Management"],
+      "Financial Planning": ["Personal Finance", "Asset Allocation", "Retirement Planning"]
+    }
+  },
+  "task_types": [
+    "Daily Conversation",
+    "Creative Task",
+    "Role Playing",
+    "Problem Solving",
+    "Educational Explanation",
+    "Emotional Support",
+    "Information Retrieval"
+  ]
+}

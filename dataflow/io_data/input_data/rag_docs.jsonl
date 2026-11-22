@@ -1,0 +1,1 @@
+{"id": "r1", "contents": "The DataFlow framework turns noisy PDFs and text into high-quality LLM training data using operator pipelines. It supports knowledge cleaning, Text2SQL, reasoning enhancement, and agentic RAG data synthesis."}

@@ -1,0 +1,2 @@
+{"id": "s1", "db_id": "schools", "schema": "CREATE TABLE schools (name TEXT, county TEXT, enrollment INTEGER, free_meals INTEGER);", "question": "How many schools are in Alameda County?", "SQL": "SELECT COUNT(*) FROM schools WHERE county = 'Alameda'"}
+{"id": "s2", "db_id": "schools", "schema": "CREATE TABLE schools (name TEXT, county TEXT, enrollment INTEGER, free_meals INTEGER);", "question": "Which schools have enrollment greater than 500?", "SQL": "SELECT name FROM schools WHERE enrollment > 500"}
