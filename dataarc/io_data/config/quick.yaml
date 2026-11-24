@@ -1,0 +1,50 @@
+documents: ../input_data/documents.jsonl
+demo_examples: ../input_data/demo_examples.jsonl
+output_dir: ../output_data
+passages_output: passages.jsonl
+initial_output: initial.jsonl
+solved_output: solved.jsonl
+learnable_output: learnable.jsonl
+unsolved_output: unsolved.jsonl
+run_log: run.log
+task_name: gsm8k_local
+domain: mathematics
+task_instruction: >-
+  Generate a grade school math word problem that requires multi-step reasoning.
+  The problem should involve basic arithmetic operations and have a clear numerical answer.
+input_instruction: >-
+  The input should be a math word problem that requires multi-step reasoning.
+output_instruction: >-
+  The output should contain reasoning process step by step.
+answer_tag: "####"
+answer_instruction: "Output your final answer after ####"
+num_samples: 2
+chunk_size: 256
+chunk_overlap: 40
+max_chunks: 6
+top_k: 3
+passage_char_limit: 1024
+prompt_keyword_extraction: keyword_extraction
+prompt_pattern_generation: pattern_generation
+prompt_sample_generation: sample_generation
+prompt_harder_sample: harder_sample
+prompt_simpler_sample: simpler_sample
+prompt_llm_judge_comparison: llm_judge_comparison
+model: qwen/qwen3.5-flash-02-23
+base_model: qwen/qwen3.5-flash-02-23
+generation_temperature: 1.0
+vote_temperature: 0.7
+inference_temperature: 0.0
+scoring_temperature: 1.2
+harder_temperature: 1.1
+easier_temperature: 0.9
+max_tokens: 512
+top_p: 0.95
+reasoning: none
+vote_n: 2
+scoring_n: 2
+numeric_tolerance: 0.001
+comparison_method: exact_match
+enable_translation: false
+workers: 1
+random_seed: 42

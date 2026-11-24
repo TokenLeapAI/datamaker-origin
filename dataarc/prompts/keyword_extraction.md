@@ -1,0 +1,1 @@
+You can summarize the domain of this task: {task_instruction} into a list of relevant keywords. You can refer to these task examples {demo_examples}. Output only a Python list of keywords like ["keyword1", "keyword2", "keyword3"].
