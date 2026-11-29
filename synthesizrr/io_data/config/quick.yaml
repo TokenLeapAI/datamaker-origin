@@ -1,0 +1,29 @@
+seed_data: ../input_data/seed_examples.jsonl
+corpus: ../input_data/corpus.jsonl
+output_dir: ../output_data
+retrieval_output: retrieval.jsonl
+retricl_output: retricl.jsonl
+synth_output: synthetic.jsonl
+run_log: run.log
+prompt_icl_example: icl_example
+prompt_task_inversion: task_inversion
+label_verbalizer:
+  Business: about companies, industries, markets, trade, investments, entrepreneurship, economic policies, and other business-related developments
+  World: about international news, such as politics, diplomacy, conflicts, global events, international relations, human rights issues, and significant global trends
+  Sci/Tech: about scientific discoveries, technological advancements, innovations, research breakthroughs
+  Sports: related to coverage of professional sports leagues, major tournaments, athletes, teams, match results, player transfers, coaching changes, sports-related controversies
+expansion_factor: 2
+retrieval_top_k: 5
+# Paper Contriever uses (0.4, 0.9). TF-IDF stand-in on tiny fixtures needs a lower floor.
+sim_min: 0.15
+sim_max: 0.95
+num_shots: 1
+max_doc_tokens: 120
+rejection_phrase: UNABLE TO SUMMARIZE
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.95
+top_p: 0.9
+max_tokens: 256
+reasoning: none
+workers: 1
+random_seed: 42
