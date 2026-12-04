@@ -1,0 +1,8 @@
+pile_val: ../input_data/pile_val.jsonl
+output_dir: ../output_data
+perplexity_output: perplexity.json
+run_log: run_ppl.log
+model_name: EleutherAI/pythia-160m
+max_length: 512
+stride: 256
+device: auto

@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-import re
+import nltk
+from nltk.tokenize import sent_tokenize
 
 # Phrases cited in Appendix B as unwanted synthetic preambles / artifacts.
 UNWANTED_PHRASES = (
@@ -13,6 +14,25 @@ UNWANTED_PHRASES = (
     "high quality english",
 )
 
+_PUNKT_READY = False
+
+
+def _ensure_punkt() -> None:
+    """Download NLTK punkt models once if missing (Appendix B sentence split)."""
+    global _PUNKT_READY
+    if _PUNKT_READY:
+        return
+    for name in ("punkt", "punkt_tab"):
+        try:
+            nltk.data.find(f"tokenizers/{name}")
+        except LookupError:
+            ok = nltk.download(name, quiet=True)
+            if not ok:
+                raise RuntimeError(
+                    f"NLTK '{name}' data missing. Run: python -m nltk.downloader {name}"
+                ) from None
+    _PUNKT_READY = True
+
 
 def _contains_unwanted(text: str) -> bool:
     lower = text.lower()
@@ -20,9 +40,12 @@ def _contains_unwanted(text: str) -> bool:
 
 
 def _split_sentences(text: str) -> list[str]:
-    """Lightweight sentence split stand-in for NLTK (Appendix B uses NLTK)."""
-    parts = re.split(r"(?<=[.!?])\s+", text.strip())
-    return [p for p in parts if p.strip()]
+    """NLTK sentence split as in Appendix B."""
+    _ensure_punkt()
+    stripped = text.strip()
+    if not stripped:
+        return []
+    return [s for s in sent_tokenize(stripped) if s.strip()]
 
 
 def remove_unwanted_part(text: str) -> str | None:

@@ -15,8 +15,13 @@ Stages:
 2. **Truncate** — cap source text to `max_input_tokens` (paper: 300) before prompting.
 3. **Assign styles** — round-robin assign `styles` × `styles_per_doc` per document.
 4. **LLM rephrase** — Appendix G style prompts produce a paraphrase of the source paragraph.
-5. **Appendix B filter** — strip / discard unwanted preambles (`Here's a paraphrase`, etc.).
+5. **Appendix B filter** — strip / discard unwanted preambles (`Here's a paraphrase`, etc.) via NLTK sentence split.
 6. **Mix real + synthetic** — build a 1:1 (by document count) pretraining mixture JSONL.
+
+Optional stand-ins (separate from synthesis `run.py`):
+
+- **Pile-like perplexity** — `eval_perplexity.py` (default `EleutherAI/pythia-160m`)
+- **Appendix C analysis** — `eval_analysis.py` (SimCSE cosine, Flesch–Kincaid, TTR; diagnostics only, not training filters)
 
 ## Example walkthrough (one web doc)
 
@@ -72,6 +77,8 @@ A second row `c4_001__medium` is written for the medium-style assignment in the 
 
 - Python 3.10+
 - An OpenAI-compatible API key ([OpenRouter](https://openrouter.ai/) by default; also OpenAI, vLLM, etc.)
+- NLTK (`requirements.txt`); first Appendix B filter call auto-downloads `punkt` / `punkt_tab`
+- For PPL / analysis: `torch` + `transformers` (in `requirements.txt`); first runs download `EleutherAI/pythia-160m` and/or `princeton-nlp/sup-simcse-bert-base-uncased`
 
 ```bash
 pip install -r requirements.txt
@@ -93,6 +100,12 @@ python3 run.py --config io_data/config/quick.yaml --include-extra-fields
 
 # Optional: print full LLM prompts and responses to stdout and the run log
 python3 run.py --config io_data/config/quick.yaml --print-llm-io
+
+# Optional: Pile-like perplexity stand-in (local HF LM)
+python3 eval_perplexity.py --config io_data/config/ppl_quick.yaml
+
+# Optional: Appendix C analysis (cosine / FK / TTR)
+python3 eval_analysis.py --config io_data/config/analysis_quick.yaml
 ```
 
 - **`--include-extra-fields`** — provenance fields (`model`, `generated_at`, `source_text`) in outputs
@@ -133,14 +146,23 @@ For a specialized corpus matching the paper’s large QA / medium / etc. runs, s
 
 Paper rephrases with frozen **Mistral-7B-Instruct** and Vicuna-style chat templates (Appendix G prompts are already in `prompts/`). Prefer an OpenAI-compatible endpoint serving that (or a close instruct model) with enough concurrency via `workers`. Whitespace-token truncation here is a stand-in for the paper’s model tokenizer 300-token cap—swap in a real tokenizer if you need exact length matching.
 
-### 4. What this repo still does not cover
+### 4. Optional eval stand-ins
+
+After synthesizing (or using the shipped fixtures):
+
+- Point `ppl_quick.yaml` at a larger Pile-like val JSONL and raise `max_length` / `stride` if needed; default teacher model is `EleutherAI/pythia-160m`.
+- Point `analysis_quick.yaml` at a synthesis run’s `synthetic.jsonl` (or keep `synthetic_fixture.jsonl`) to score real↔synthetic cosine, Flesch–Kincaid, and TTR. These are diagnostics only — not discard gates.
+
+### 5. What this repo still does not cover
 
 Even after the steps above, the following paper pieces are **out of scope** here and must be done elsewhere:
 
 - Decoder-only pretraining (128M / 350M / 1.3B), Adam schedules, FSDP
-- Pile perplexity and 13-task zero-shot evaluation
-- Cosine-similarity / reading-level / diversity analyses (Appendix C) as training filters
+- Full The Pile download / paper-scale 21-domain Pile eval on WRAP-trained checkpoints
+- 13-task zero-shot evaluation
+- Using Appendix C metrics as training filters / discard gates
+- Dependency-parse syntactic metrics (mean tree depth / MDD) from Appendix C.3
 - Training a dedicated T5 paraphraser; multi-rephraser ablations at scale
 - Exact 85B-token budgeting and full C4 / RefinedWeb download tooling
 
-Also known stand-ins vs the paper: Appendix B uses a stdlib sentence-split stand-in (paper: NLTK); mixture is by **document count**, not tokens.
+Also known stand-ins vs the paper: mixture is by **document count**, not tokens; whitespace-token truncation for the 300-token cap; tiny multi-domain `pile_val.jsonl` instead of the real Pile.

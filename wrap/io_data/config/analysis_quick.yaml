@@ -1,0 +1,9 @@
+real_docs: ../input_data/web_docs.jsonl
+synthetic: ../input_data/synthetic_fixture.jsonl
+output_dir: ../output_data
+analysis_output: analysis.json
+run_log: run_analysis.log
+embedding_model: princeton-nlp/sup-simcse-bert-base-uncased
+device: cpu
+remove_outliers: true
+outlier_z: 2.0
