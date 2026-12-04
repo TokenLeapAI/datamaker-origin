@@ -7,24 +7,25 @@
 
 ## Pipeline description
 
-This project implements the paper’s **Easy Dataset** data-curation / synthesis recipe (minimal quick run). Given pre-extracted document text, it hybrid-chunks each document, optionally synthesizes Genre–Audience (GA) personas, generates questions and knowledge-enhanced answers (naive or persona-conditioned), optionally synthesizes / optimizes chain-of-thought, and exports QA / Alpaca / ShareGPT JSONL. An optional LLM-as-judge eval path scores held-out short-answer / open-ended items.
+This project implements the paper’s **Easy Dataset** data-curation / synthesis recipe (minimal quick run). Optionally convert DOCX or PDF into extracted document JSONL, then hybrid-chunk each document, optionally synthesize Genre–Audience (GA) personas, generate questions and knowledge-enhanced answers (naive or persona-conditioned), optionally synthesize / optimize chain-of-thought, and export QA / Alpaca / ShareGPT JSONL. An optional LLM-as-judge eval path scores held-out short-answer / open-ended items.
 
 Stages:
 
-1. **Load documents** — extracted texts (`id`, `text`); stand-in for PDF/DOCX/Markdown parsing.
-2. **Hybrid chunking** — line-break coarse split → delimiter recursion → short-chunk merge under min/max length.
-3. **Persona synthesis** (persona mode) — LLM Genre–Audience pairs per document (MGA-adapted).
-4. **Question generation** — LLM questions per (chunk[, ga]), with stochastic question-mark dropout.
-5. **Answer generation** — knowledge-enhanced answers (naive or persona-conditioned).
-6. **CoT post-process** — prefer native model reasoning → optional synthesize → optional optimize.
-7. **Export** — `qa` / Alpaca / ShareGPT JSONL under a timestamped run dir.
-8. **Optional LLM-as-judge eval** — `short_answer` / `open_ended` scoring (`judge_only` or `answer_and_judge`).
+1. **Optional DOCX / PDF parse** — Mammoth DOCX → Markdown (`parse_docx.py`) or PDF → text/Markdown via pypdf / optional MinerU (`parse_pdf.py`).
+2. **Load documents** — extracted texts (`id`, `text`) from parse output or a hand-written JSONL fixture.
+3. **Hybrid chunking** — line-break coarse split → delimiter recursion → short-chunk merge under min/max length.
+4. **Persona synthesis** (persona mode) — LLM Genre–Audience pairs per document (MGA-adapted).
+5. **Question generation** — LLM questions per (chunk[, ga]), with stochastic question-mark dropout.
+6. **Answer generation** — knowledge-enhanced answers (naive or persona-conditioned).
+7. **CoT post-process** — prefer native model reasoning → optional synthesize → optional optimize.
+8. **Export** — `qa` / Alpaca / ShareGPT JSONL under a timestamped run dir.
+9. **Optional LLM-as-judge eval** — `short_answer` / `open_ended` scoring (`judge_only` or `answer_and_judge`).
 
-It does **not** run the GUI, VLM PDF parsers, domain label trees, MC/true-false rule scoring, or LlamaFactory training.
+It does **not** run the GUI, MinerU VLM tiers (`standard`/`advanced`), domain label trees, MC/true-false rule scoring, or LlamaFactory training. Optional PDF OCR/layout uses MinerU **basic** (or **flash**) only.
 
 ## Example walkthrough (one source doc)
 
-Below is one real path from `quick.yaml` for source `doc_asu_2023_09`, through stages 1–7 (persona mode). Intermediate fields like `model` / `generated_at` are omitted for brevity; CoT text is truncated.
+Below is one real path from `quick.yaml` for source `doc_asu_2023_09`, through stages 2–8 (persona mode; DOCX/PDF parse omitted). Intermediate fields like `model` / `generated_at` are omitted for brevity; CoT text is truncated.
 
 ### 1. Load documents
 
@@ -104,11 +105,28 @@ export OPENAI_API_KEY=your_key_here
 # export OPENAI_BASE_URL=https://api.openai.com/v1
 ```
 
-## Run
-
-From `easy_dataset/`, pick a sample config. Each synthesis run writes under a new `io_data/output_data/run-<timestamp>/` directory; each judge run under `eval-<timestamp>/`.
+Optional MinerU PDF OCR/layout (`backend=mineru`, tiers `basic`/`flash`) needs **Python ≥3.11** and a separate install:
 
 ```bash
+python3.12 -m venv .venv-mineru && source .venv-mineru/bin/activate
+pip install "mineru>=4.0,<5" pyyaml pypdf
+mineru-kit models download --tier basic
+```
+
+## Run
+
+From `easy_dataset/`, pick a sample config. Parse runs write under `io_data/output_data/parse-<timestamp>/`; synthesis under `run-<timestamp>/`; judge under `eval-<timestamp>/`.
+
+```bash
+# Optional: DOCX → Markdown documents JSONL (place .docx under io_data/input_data/docx/)
+python3 parse_docx.py --config io_data/config/parse_docx_quick.yaml
+
+# Optional: PDF → text/Markdown (pypdf; place .pdf under io_data/input_data/pdf/)
+python3 parse_pdf.py --config io_data/config/parse_pdf_quick.yaml
+
+# Optional: PDF via MinerU basic (separate venv as above)
+python parse_pdf.py --config io_data/config/parse_pdf_mineru_quick.yaml
+
 # Tiny smoke test (1 short financial fixture, persona mode)
 python3 run.py --config io_data/config/quick.yaml
 
@@ -123,6 +141,8 @@ python3 eval_judge.py --config io_data/config/eval_quick.yaml
 python3 eval_judge.py --config io_data/config/eval_quick.yaml --print-llm-io
 ```
 
+To chain after DOCX or PDF parse, point `documents` in a synthesis YAML at the parse run’s `documents.jsonl`.
+
 - **`--include-extra-fields`** — provenance fields in synthesis output (or `judge_raw` in eval)
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the run log; off by default
 
@@ -136,7 +156,7 @@ The sample configs above are **smoke fixtures** (1 short ASU excerpt, 2 chunks, 
 
 ### 1. Prepare full source documents
 
-Convert domain documents to the seed JSONL schema (`id`, `text`). Paper experiments use financial reports after document parsing; this repo only ships a short ASU 2023-09 fixture under `io_data/input_data/`. For PDFs/DOCX, run your own extractor (MinerU / VLM / Mammoth / etc.) and write the extracted text into JSONL.
+Convert domain documents to the seed JSONL schema (`id`, `text`). Paper experiments use financial reports after document parsing. This repo ships a short ASU 2023-09 JSONL fixture under `io_data/input_data/`; place your own `.docx` / `.pdf` under `io_data/input_data/docx/` or `pdf/` and run `parse_docx.py` / `parse_pdf.py`, or write extracted text into JSONL by hand.
 
 ### 2. Raise chunking and synthesis budgets
 
@@ -162,9 +182,9 @@ Paper experiments use publicly available LLMs for synthesis and DeepSeek-V3 for 
 Even after the steps above, the following paper pieces are **out of scope** here and must be done elsewhere:
 
 - End-to-end GUI / human-in-the-loop visual editors
-- PDF layout analysis, VLM page parsing, MinerU / Mammoth / pdf2md binaries
+- MinerU VLM tiers (`standard` / `advanced`) and full adaptive multi-parser routing
 - Domain label trees / `addLabel` tagging UI
 - LlamaFactory config emission and model training
 - Objective MC / true-false rule scoring and full eval-set generation UI
 
-Also known stand-ins vs the paper: pre-extracted fixture text instead of adaptive parsing; hybrid chunking follows the split/merge description without LangChain / full markdown TOC summarization; judge uses upstream 0–1 short/open rubrics (not Appendix A’s 0–5 `correctness` JSON).
+Also known stand-ins vs the paper: hybrid chunking follows the split/merge description without LangChain / full markdown TOC summarization; judge uses upstream 0–1 short/open rubrics (not Appendix A’s 0–5 `correctness` JSON).

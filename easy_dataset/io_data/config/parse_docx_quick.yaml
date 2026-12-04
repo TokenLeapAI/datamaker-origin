@@ -1,0 +1,5 @@
+docx_glob: ../input_data/docx/*.docx
+output_dir: ../output_data
+run_log: run.log
+write_markdown: true
+write_html: false

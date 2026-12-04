@@ -1,6 +1,6 @@
 # Synthesis config keys
 
-Used by `run.py` (`io_data/config/quick.yaml`). All keys are required. Paths are relative to the config file directory unless absolute. See [config_eval_doc.md](config_eval_doc.md) for `eval_judge.py`.
+Used by `run.py` (`io_data/config/quick.yaml`). All keys are required. Paths are relative to the config file directory unless absolute. See [config_eval_doc.md](config_eval_doc.md) for `eval_judge.py`, [config_parse_docx_doc.md](config_parse_docx_doc.md) for DOCX parse, and [config_parse_pdf_doc.md](config_parse_pdf_doc.md) for PDF parse.
 
 | Key | Type | Purpose |
 |-----|------|---------|

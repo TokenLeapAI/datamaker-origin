@@ -1,6 +1,36 @@
 # Output data
 
-Each run writes under `io_data/output_data/run-<timestamp>/`.
+## DOCX / PDF parse runs (`parse-<timestamp>/`)
+
+Written by `parse_docx.py` or `parse_pdf.py`.
+
+### `documents.jsonl`
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `id` | string | Filename stem |
+| `text` | string | DOCX: Mammoth → markdownify Markdown. PDF: pypdf or MinerU text / Markdown |
+| `source_path` | string | Absolute path to the source `.docx` / `.pdf` |
+| `backend` | string | PDF only: `pypdf` or `mineru` |
+| `extract_mode` | string | PDF only: `text` or `markdown` |
+| `mineru_tier` | string | PDF only when `backend=mineru`: `basic` or `flash` |
+| `page_count` | int | PDF only |
+
+### `markdown/{id}.md` (when `write_markdown: true`)
+
+Same body as `text`, one file per document.
+
+### `html/{id}.html` (when `write_html: true`, DOCX only)
+
+Raw Mammoth HTML before markdownify.
+
+### `run.log`
+
+Convert counts + warnings.
+
+## Synthesis runs (`run-<timestamp>/`)
+
+Each synthesis run writes under `io_data/output_data/run-<timestamp>/`.
 
 ## `chunks.jsonl`
 

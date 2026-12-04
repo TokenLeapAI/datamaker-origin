@@ -1,0 +1,7 @@
+pdf_glob: ../input_data/pdf/*.pdf
+output_dir: ../output_data
+run_log: run.log
+backend: pypdf
+mineru_tier: basic
+extract_mode: markdown
+write_markdown: true
