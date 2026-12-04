@@ -19,13 +19,14 @@ from openai import OpenAI
 _PROJECT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_PROJECT_DIR))
 
-from lib.chunk import Chunk, chunk_documents  # noqa: E402
+from lib.api_zoo import chunk_api_documents, load_api_zoo  # noqa: E402
+from lib.chunk import Chunk, chunk_documents, semantic_chunk_documents  # noqa: E402
 from lib.config import RaftConfig, bind_run_output_dir, load_config  # noqa: E402
 from lib.cot import parse_cot_answer  # noqa: E402
 from lib.io_utils import (  # noqa: E402
     append_jsonl,
     fill_prompt_template,
-    load_documents_jsonl,
+    load_documents,
     load_done_triplet_keys,
     load_text_prompt,
 )
@@ -48,6 +49,7 @@ FILE_LOG_LEVEL = "DEBUG"
 SEED_PREVIEW_MAX_LEN = 60
 DEFAULT_OPENAI_BASE_URL = "https://openrouter.ai/api/v1"
 OPENAI_REASONING_EFFORTS = frozenset({"low", "medium", "high", "minimal", "none"})
+EMBEDDING_BATCH_SIZE = 64
 
 MINIMUM_TRIPLET_KEYS = (
     "id",
@@ -62,6 +64,39 @@ MINIMUM_TRIPLET_KEYS = (
 )
 EXTRA_TRIPLET_KEYS = ("model", "generated_at", "source_doc_id")
 MINIMUM_COMPLETION_KEYS = ("prompt", "completion")
+
+
+class OpenAIEmbeddingsClient:
+    """Thin OpenAI-compatible embeddings wrapper for SemanticChunker."""
+
+    def __init__(self, client: OpenAI):
+        self._client = client
+
+    def embed_documents(
+        self,
+        texts: list[str],
+        *,
+        model: str | None = None,
+    ) -> list[list[float]]:
+        if not texts:
+            return []
+        if not model or not model.strip():
+            raise ValueError("embedding model is required")
+        vectors: list[list[float]] = []
+        for start in range(0, len(texts), EMBEDDING_BATCH_SIZE):
+            batch = texts[start : start + EMBEDDING_BATCH_SIZE]
+            response = self._client.embeddings.create(model=model, input=batch)
+            ordered = sorted(response.data, key=lambda item: item.index)
+            vectors.extend(list(item.embedding) for item in ordered)
+        return vectors
+
+    def embed_query(
+        self,
+        text: str,
+        *,
+        model: str | None = None,
+    ) -> list[float]:
+        return self.embed_documents([text], model=model)[0]
 
 
 def setup_logging(config: RaftConfig) -> Path:
@@ -293,7 +328,7 @@ def generate_questions_for_chunk(
             prompt=prompt,
             temperature=config.question_temperature,
             max_tokens=config.question_max_tokens,
-            prompt_name="generate_questions",
+            prompt_name=config.prompt_generate_questions,
             print_llm_io=print_llm_io,
         )
     except Exception as exc:  # noqa: BLE001 — per-chunk failure
@@ -353,23 +388,23 @@ def build_one_triplet(
             prompt=cot_prompt,
             temperature=config.cot_temperature,
             max_tokens=config.cot_max_tokens,
-            prompt_name="generate_cot_answer",
+            prompt_name=config.prompt_generate_cot_answer,
             print_llm_io=print_llm_io,
         )
     except Exception as exc:  # noqa: BLE001
-        log_item(index, total, "CoT LLM error: %s", exc)
+        log_item(index, total, "answer LLM error: %s", exc)
         return None
 
     cot_answer = parse_cot_answer(raw_cot)
     if cot_answer is None:
-        log_item(index, total, "empty CoT answer; skip")
+        log_item(index, total, "empty answer; skip")
         return None
 
     instruction = build_instruction(bundle.docs, question)
     now = datetime.now(timezone.utc).isoformat()
     return {
         "id": new_triplet_id(),
-        "type": "general",
+        "type": config.triplet_type,
         "chunk_id": chunk.chunk_id,
         "question": question,
         "context": build_context_field(bundle.docs),
@@ -463,7 +498,11 @@ def run_pipeline(
     logger.info("Run log file: %s", file_log_path)
 
     logger.info("=== Stage: load documents ===")
-    documents = load_documents_jsonl(config.documents)
+    logger.info("doctype=%s", config.doctype)
+    if config.doctype == "api":
+        documents = load_api_zoo(config.documents)
+    else:
+        documents = load_documents(config.documents)
     logger.info("Loaded %d documents from %s", len(documents), config.documents)
     for i, doc in enumerate(documents, start=1):
         logger.info(
@@ -475,16 +514,44 @@ def run_pipeline(
         )
 
     logger.info("=== Stage: chunk ===")
-    chunks = chunk_documents(documents, chunk_size=config.chunk_size)
-    logger.info(
-        "Produced %d chunks (chunk_size=%d whitespace tokens)",
-        len(chunks),
-        config.chunk_size,
-    )
+    if config.doctype == "api":
+        chunks = chunk_api_documents(documents)
+        logger.info(
+            "Produced %d API chunks (one per API entry; "
+            "chunker=%s chunk_size=%d embedding_model=%s unused)",
+            len(chunks),
+            config.chunker,
+            config.chunk_size,
+            config.embedding_model,
+        )
+    elif config.chunker == "semantic":
+        embed_client = OpenAIEmbeddingsClient(make_client())
+        chunks = semantic_chunk_documents(
+            documents,
+            chunk_size=config.chunk_size,
+            embedding_model=config.embedding_model,
+            embeddings_client=embed_client,
+        )
+        logger.info(
+            "Produced %d chunks (chunker=semantic via OpenAI-compatible "
+            "embedding_model=%s chunk_size=%d → "
+            "number_of_chunks≈ceil(len(text)/chunk_size))",
+            len(chunks),
+            config.embedding_model,
+            config.chunk_size,
+        )
+    else:
+        chunks = chunk_documents(documents, chunk_size=config.chunk_size)
+        logger.info(
+            "Produced %d chunks (chunker=whitespace chunk_size=%d tokens)",
+            len(chunks),
+            config.chunk_size,
+        )
     if len(chunks) < config.distractors + 1:
         raise ValueError(
             f"Need at least distractors+1={config.distractors + 1} chunks; "
-            f"got {len(chunks)}. Lower distractors or increase input text."
+            f"got {len(chunks)}. Lower distractors or add more "
+            f"{'API entries' if config.doctype == 'api' else 'input text'}."
         )
     for ch in chunks:
         logger.info(
@@ -510,7 +577,7 @@ def run_pipeline(
     client = make_client()
     all_chunk_texts = [c.text for c in chunks]
 
-    logger.info("=== Stage: synthesize Q / distractors / CoT ===")
+    logger.info("=== Stage: synthesize Q / distractors / answer ===")
     logger.info(
         "questions_per_chunk=%d distractors=%d oracle_probability=%.2f workers=%d",
         config.questions_per_chunk,

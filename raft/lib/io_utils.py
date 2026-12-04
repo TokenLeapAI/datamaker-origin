@@ -1,9 +1,11 @@
-"""JSONL / prompt I/O for RAFT (no project-external deps beyond stdlib)."""
+"""JSONL / PDF / prompt I/O for RAFT."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
+
+from lib.pdf import extract_pdf_text, pdf_document_id
 
 
 def load_text_prompt(prompt_path: Path) -> str:
@@ -36,6 +38,13 @@ def validate_document_record(record: dict, *, line_no: int, path: Path) -> dict:
     return cleaned
 
 
+def _document_from_pdf(path: Path) -> dict:
+    text = extract_pdf_text(path)
+    if not text:
+        raise ValueError(f"No extractable text in PDF: {path}")
+    return {"id": pdf_document_id(path), "text": text}
+
+
 def load_documents_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         raise FileNotFoundError(f"Documents JSONL file not found: {path}")
@@ -59,6 +68,48 @@ def load_documents_jsonl(path: Path) -> list[dict]:
     if not records:
         raise ValueError(f"No document records found in {path}")
     return records
+
+
+def load_documents_pdf(path: Path) -> list[dict]:
+    """Load one PDF file or all ``*.pdf`` files under a directory (non-recursive)."""
+    if path.is_dir():
+        pdf_paths = sorted(p for p in path.iterdir() if p.is_file() and p.suffix.lower() == ".pdf")
+        if not pdf_paths:
+            raise ValueError(f"No PDF files found in directory: {path}")
+        records: list[dict] = []
+        seen_ids: set[str] = set()
+        for pdf_path in pdf_paths:
+            record = _document_from_pdf(pdf_path)
+            if record["id"] in seen_ids:
+                raise ValueError(
+                    f"Duplicate PDF document id '{record['id']}' from {pdf_path} "
+                    f"(filename stems must be unique in {path})"
+                )
+            seen_ids.add(record["id"])
+            records.append(record)
+        return records
+
+    if not path.exists():
+        raise FileNotFoundError(f"PDF file not found: {path}")
+    if path.suffix.lower() != ".pdf":
+        raise ValueError(f"Expected a .pdf file, got: {path}")
+    return [_document_from_pdf(path)]
+
+
+def load_documents(path: Path) -> list[dict]:
+    """Load domain documents from JSONL, a PDF file, or a directory of PDFs."""
+    if path.is_dir():
+        return load_documents_pdf(path)
+    if not path.exists():
+        raise FileNotFoundError(f"Documents path not found: {path}")
+    suffix = path.suffix.lower()
+    if suffix == ".jsonl":
+        return load_documents_jsonl(path)
+    if suffix == ".pdf":
+        return load_documents_pdf(path)
+    raise ValueError(
+        f"Unsupported documents path '{path}': use .jsonl, .pdf, or a directory of PDFs"
+    )
 
 
 def load_jsonl_records(path: Path) -> list[dict]:

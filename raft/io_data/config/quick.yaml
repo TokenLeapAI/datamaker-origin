@@ -1,3 +1,4 @@
+doctype: general
 documents: ../input_data/documents.jsonl
 output_dir: ../output_data
 triplets_output: raft_triplets.jsonl
@@ -5,7 +6,9 @@ completion_output: completion.jsonl
 run_log: run.log
 prompt_generate_questions: generate_questions
 prompt_generate_cot_answer: generate_cot_answer
+chunker: whitespace
 chunk_size: 64
+embedding_model: qwen/qwen3-embedding-8b
 questions_per_chunk: 1
 distractors: 1
 oracle_probability: 0.8

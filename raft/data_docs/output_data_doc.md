@@ -9,12 +9,12 @@ HF-style RAFT records (one JSON object per line).
 | Field | Always | Type | Notes |
 |-------|--------|------|-------|
 | `id` | yes | string | UUID |
-| `type` | yes | string | `general` |
+| `type` | yes | string | `general` or `api call` (from `doctype`) |
 | `chunk_id` | yes | int | Oracle chunk index |
 | `question` | yes | string | Synthetic question |
 | `context` | yes | object | `{title: [[...]], sentences: [[docs...]]}` |
 | `oracle_context` | yes | string | Golden chunk text |
-| `cot_answer` | yes | string | CoT label with quotes + final answer |
+| `cot_answer` | yes | string | CoT label (`general`) or API-writer label (`api`) |
 | `instruction` | yes | string | Shuffled docs + question (training prompt) |
 | `oracle_included` | yes | bool | Whether golden chunk stayed in `context` |
 | `model` | `--include-extra-fields` | string | Provider model id |
@@ -32,4 +32,4 @@ OpenAI-style completion export (source `format.py`).
 
 ## `run.log`
 
-Timestamped stage log for the run (load → chunk → questions → distractors → CoT → write).
+Timestamped stage log for the run (load → chunk → questions → distractors → answer → write).

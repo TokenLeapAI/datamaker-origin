@@ -1,0 +1,53 @@
+[
+  {
+    "user_name": "raft_fixture",
+    "api_name": "Google Maps - Address Validation",
+    "api_call": "Client.addressvalidation(addressLines, regionCode=region_code, locality=locality, enableUspsCass=boolean)",
+    "api_version": "4.10.0",
+    "api_arguments": {
+      "addressLines": "list[str]",
+      "regionCode": "str",
+      "locality": "str",
+      "enableUspsCass": "bool"
+    },
+    "functionality": "Validate an address and its components, standardize the address for mailing, and determine the best known geocode for it.",
+    "env_requirements": ["googlemaps"],
+    "example_code": "client = googlemaps.Client(key='YOUR_API_KEY')\nresponse = client.addressvalidation('1600 Amphitheatre Pk', regionCode='US', locality='Mountain View', enableUspsCass=True)",
+    "meta_data": {
+      "description": "Python client helper for Google Maps Address Validation."
+    },
+    "questions": []
+  },
+  {
+    "user_name": "raft_fixture",
+    "api_name": "Gmail - Get Profile",
+    "api_call": "service.users().getProfile(userId='me').execute()",
+    "api_version": "v1",
+    "api_arguments": {
+      "userId": "str"
+    },
+    "functionality": "Get the Gmail profile for the authenticated user, including the email address.",
+    "env_requirements": ["google-api-python-client"],
+    "example_code": "profile = service.users().getProfile(userId='me').execute()\nemail = profile['emailAddress']",
+    "meta_data": {
+      "description": "Gmail API users.getProfile endpoint."
+    },
+    "questions": []
+  },
+  {
+    "user_name": "raft_fixture",
+    "api_name": "OpenWeather - Current Weather",
+    "api_call": "OpenWeatherMap(api_key).weather_at_place(city_name)",
+    "api_version": "2.10",
+    "api_arguments": {
+      "city_name": "str"
+    },
+    "functionality": "Fetch the current weather observation for a named city.",
+    "env_requirements": ["pyowm"],
+    "example_code": "owm = OpenWeatherMap('YOUR_API_KEY')\nobservation = owm.weather_at_place('Berkeley, US')",
+    "meta_data": {
+      "description": "Current-weather lookup by place name."
+    },
+    "questions": []
+  }
+]

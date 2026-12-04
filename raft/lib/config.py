@@ -14,9 +14,19 @@ _PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 PROMPT_TEMPLATES: dict[str, str] = {
     "generate_questions": "generate_questions.md",
     "generate_cot_answer": "generate_cot_answer.md",
+    "generate_api_questions": "generate_api_questions.md",
+    "generate_api_answer": "generate_api_answer.md",
+}
+
+DOCTYPE_VALUES = ("general", "api")
+CHUNKER_VALUES = ("whitespace", "semantic")
+TRIPLET_TYPE_BY_DOCTYPE = {
+    "general": "general",
+    "api": "api call",
 }
 
 REQUIRED_KEYS = (
+    "doctype",
     "documents",
     "output_dir",
     "triplets_output",
@@ -24,7 +34,9 @@ REQUIRED_KEYS = (
     "run_log",
     "prompt_generate_questions",
     "prompt_generate_cot_answer",
+    "chunker",
     "chunk_size",
+    "embedding_model",
     "questions_per_chunk",
     "distractors",
     "oracle_probability",
@@ -45,6 +57,7 @@ REASONING_EFFORTS = ("max", "xhigh", "high", "medium", "low", "minimal", "none")
 
 @dataclass(frozen=True)
 class RaftConfig:
+    doctype: str
     documents: Path
     output_dir: Path
     triplets_output: Path
@@ -54,7 +67,9 @@ class RaftConfig:
     prompt_generate_questions_path: Path
     prompt_generate_cot_answer: str
     prompt_generate_cot_answer_path: Path
+    chunker: str
     chunk_size: int
+    embedding_model: str
     questions_per_chunk: int
     distractors: int
     oracle_probability: float
@@ -66,6 +81,10 @@ class RaftConfig:
     reasoning: bool | str | int | dict[str, Any] | None
     workers: int
     random_seed: int | None
+
+    @property
+    def triplet_type(self) -> str:
+        return TRIPLET_TYPE_BY_DOCTYPE[self.doctype]
 
 
 def _require_str(data: dict[str, Any], key: str) -> str:
@@ -187,10 +206,37 @@ def load_config(path: Path) -> RaftConfig:
     if not 0.0 <= oracle_p <= 1.0:
         raise ValueError("Config key 'oracle_probability' must be in [0.0, 1.0]")
 
+    doctype = _require_str(raw, "doctype").lower()
+    if doctype not in DOCTYPE_VALUES:
+        raise ValueError(
+            f"Config key 'doctype' must be one of {DOCTYPE_VALUES}, got '{doctype}'"
+        )
+
     prompt_q = _require_str(raw, "prompt_generate_questions")
     prompt_cot = _require_str(raw, "prompt_generate_cot_answer")
+    if doctype == "api":
+        if prompt_q != "generate_api_questions":
+            raise ValueError(
+                "Config doctype 'api' requires prompt_generate_questions: generate_api_questions"
+            )
+        if prompt_cot != "generate_api_answer":
+            raise ValueError(
+                "Config doctype 'api' requires prompt_generate_cot_answer: generate_api_answer"
+            )
+    elif prompt_q == "generate_api_questions" or prompt_cot == "generate_api_answer":
+        raise ValueError(
+            "API prompts require doctype: api "
+            "(prompt_generate_questions / prompt_generate_cot_answer)"
+        )
+
+    chunker = _require_str(raw, "chunker").lower()
+    if chunker not in CHUNKER_VALUES:
+        raise ValueError(
+            f"Config key 'chunker' must be one of {CHUNKER_VALUES}, got '{chunker}'"
+        )
 
     return RaftConfig(
+        doctype=doctype,
         documents=_resolve_path(config_dir, _require_str(raw, "documents")),
         output_dir=_resolve_path(config_dir, _require_str(raw, "output_dir")),
         triplets_output=_require_basename(raw, "triplets_output"),
@@ -200,7 +246,9 @@ def load_config(path: Path) -> RaftConfig:
         prompt_generate_questions_path=_resolve_prompt(prompt_q),
         prompt_generate_cot_answer=prompt_cot,
         prompt_generate_cot_answer_path=_resolve_prompt(prompt_cot),
+        chunker=chunker,
         chunk_size=_require_int(raw, "chunk_size", minimum=1),
+        embedding_model=_require_str(raw, "embedding_model"),
         questions_per_chunk=_require_int(raw, "questions_per_chunk", minimum=1),
         distractors=_require_int(raw, "distractors", minimum=0),
         oracle_probability=oracle_p,
