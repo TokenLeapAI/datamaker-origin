@@ -20,7 +20,7 @@ sys.path.insert(0, str(_PROJECT_DIR))
 
 from lib.cluster import Cluster, ClusterDoc, greedy_traversal_cluster  # noqa: E402
 from lib.config import MtrSuiteConfig, bind_run_output_dir, load_config  # noqa: E402
-from lib.curate import curate_corpus  # noqa: E402
+from lib.curate import Chunk, curate_corpus  # noqa: E402
 from lib.expand import expand_dialogues_to_samples  # noqa: E402
 from lib.generate import (  # noqa: E402
     build_query_prompt,
@@ -31,6 +31,11 @@ from lib.generate import (  # noqa: E402
 )
 from lib.humanize import accept_humanize_rewrite, build_humanize_prompt, humanize_preview  # noqa: E402
 from lib.io_utils import load_corpus_jsonl, load_text_prompt, write_jsonl  # noqa: E402
+from lib.quality import (  # noqa: E402
+    build_quality_edu_prompt,
+    parse_quality_edu_response,
+    passes_quality_edu_thresholds,
+)
 from lib.topic_switch import apply_hard_topic_switch  # noqa: E402
 
 logger = logging.getLogger(__name__)
@@ -41,6 +46,7 @@ LOG_DATE_FORMAT = "%H:%M:%S"
 FILE_LOG_LEVEL = "DEBUG"
 DEFAULT_OPENAI_BASE_URL = "https://openrouter.ai/api/v1"
 OPENAI_REASONING_EFFORTS = frozenset({"low", "medium", "high", "minimal", "none"})
+EMBEDDING_BATCH_SIZE = 64
 
 MINIMUM_DIALOGUE_KEYS = (
     "dialogue_id",
@@ -165,6 +171,26 @@ def normalize_openai_reasoning_effort(reasoning: Any) -> str | None:
     )
 
 
+def embed_documents(
+    client: OpenAI,
+    texts: list[str],
+    *,
+    model: str,
+) -> list[list[float]]:
+    """Batch-embed texts via OpenAI-compatible embeddings.create."""
+    if not texts:
+        return []
+    if not model or not model.strip():
+        raise ValueError("embedding model is required")
+    vectors: list[list[float]] = []
+    for start in range(0, len(texts), EMBEDDING_BATCH_SIZE):
+        batch = texts[start : start + EMBEDDING_BATCH_SIZE]
+        response = client.embeddings.create(model=model, input=batch)
+        ordered = sorted(response.data, key=lambda item: item.index)
+        vectors.extend(list(item.embedding) for item in ordered)
+    return vectors
+
+
 def log_llm_io(kind: str, prompt_name: str, text: str, *, enabled: bool) -> None:
     if not enabled:
         return
@@ -195,12 +221,14 @@ def chat(
     prompt_name: str,
     print_llm_io: bool,
     max_tokens: int | None = None,
+    model: str | None = None,
+    temperature: float | None = None,
 ) -> str:
     log_llm_io("PROMPT", prompt_name, prompt, enabled=print_llm_io)
     kwargs: dict[str, Any] = {
-        "model": config.model,
+        "model": model if model is not None else config.model,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": config.temperature,
+        "temperature": config.temperature if temperature is None else temperature,
         "max_tokens": max_tokens if max_tokens is not None else config.max_tokens,
         "top_p": config.top_p,
     }
@@ -221,6 +249,63 @@ def chat(
         text = (message.content if message is not None else None) or ""
     log_llm_io("RESPONSE", prompt_name, text, enabled=print_llm_io)
     return text
+
+
+def filter_chunks_quality_edu(
+    chunks: list[Chunk],
+    *,
+    config: MtrSuiteConfig,
+    client: OpenAI,
+    template: str,
+    print_llm_io: bool,
+) -> list[Chunk]:
+    """Drop chunks that fail online NVIDIA / FineWeb-EDU stand-in thresholds."""
+    kept: list[Chunk] = []
+    for chunk in chunks:
+        prompt = build_quality_edu_prompt(template, text=chunk.text)
+        try:
+            raw = chat(
+                client,
+                config=config,
+                prompt=prompt,
+                prompt_name=f"quality_edu_{chunk.chunk_id}",
+                print_llm_io=print_llm_io,
+                model=config.quality_model,
+                temperature=0.0,
+                max_tokens=config.quality_max_tokens,
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.warning(
+                "Quality scoring failed for %s: %s (drop)",
+                chunk.chunk_id,
+                exc,
+            )
+            continue
+
+        score = parse_quality_edu_response(raw)
+        if score is None:
+            logger.warning(
+                "Quality scoring unparseable for %s: %r (drop)",
+                chunk.chunk_id,
+                preview_text(raw),
+            )
+            continue
+
+        ok = passes_quality_edu_thresholds(
+            score,
+            min_quality=config.min_quality,
+            min_edu_score=config.min_edu_score,
+        )
+        logger.info(
+            "Quality %s quality=%s edu=%d keep=%s",
+            chunk.chunk_id,
+            score.quality,
+            score.edu_score,
+            ok,
+        )
+        if ok:
+            kept.append(chunk)
+    return kept
 
 
 def _ctxs_payload(cluster: Cluster) -> list[dict[str, Any]]:
@@ -445,14 +530,47 @@ def run_pipeline(
     docs = load_corpus_jsonl(config.corpus)
     logger.info("Loaded %d corpus documents from %s", len(docs), config.corpus)
 
-    logger.info("=== Stage 2: curate (strip / chunk / dedup / filter) ===")
+    logger.info(
+        "=== Stage 2: curate (strip / chunk / dedup=%s / length) ===",
+        config.dedup_method,
+    )
     chunks = curate_corpus(
         docs,
         chunk_size=config.chunk_size,
         min_chunk_chars=config.min_chunk_chars,
         dedup_jaccard_threshold=config.dedup_jaccard_threshold,
+        dedup_method=config.dedup_method,
+        minhash_num_perm=config.minhash_num_perm,
     )
-    logger.info("Curated chunks: %d", len(chunks))
+    logger.info("Curated chunks after length/dedup: %d", len(chunks))
+
+    templates = {
+        "query_wo_history": load_text_prompt(config.prompt_query_wo_history_path),
+        "query_w_history": load_text_prompt(config.prompt_query_w_history_path),
+        "response": load_text_prompt(config.prompt_response_path),
+        "humanize": load_text_prompt(config.prompt_humanize_path),
+        "quality_edu": load_text_prompt(config.prompt_quality_edu_path),
+    }
+    client = make_client()
+
+    logger.info(
+        "=== Stage 2b: online quality + edu filter (min_quality=%s min_edu=%d) ===",
+        config.min_quality,
+        config.min_edu_score,
+    )
+    before_quality = len(chunks)
+    chunks = filter_chunks_quality_edu(
+        chunks,
+        config=config,
+        client=client,
+        template=templates["quality_edu"],
+        print_llm_io=print_llm_io,
+    )
+    logger.info(
+        "Chunks after quality/edu filter: %d (dropped %d)",
+        len(chunks),
+        before_quality - len(chunks),
+    )
     if len(chunks) < config.cluster_size:
         logger.error(
             "Not enough chunks (%d) for cluster_size=%d",
@@ -461,9 +579,30 @@ def run_pipeline(
         )
         return 1
 
-    logger.info("=== Stage 3: greedy traversal clustering ===")
+    logger.info("=== Stage 3: embed + greedy traversal clustering ===")
+    logger.info(
+        "Embedding %d chunks with model=%s",
+        len(chunks),
+        config.embedding_model,
+    )
+    try:
+        embeddings = embed_documents(
+            client,
+            [chunk.text for chunk in chunks],
+            model=config.embedding_model,
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.error("Chunk embedding failed: %s", exc)
+        return 1
+    logger.info(
+        "Got %d embeddings (dim=%d)",
+        len(embeddings),
+        len(embeddings[0]) if embeddings else 0,
+    )
+
     clusters = greedy_traversal_cluster(
         chunks,
+        embeddings,
         cluster_size=config.cluster_size,
         max_clusters=config.max_clusters,
     )
@@ -477,14 +616,6 @@ def run_pipeline(
     if not clusters:
         logger.error("No complete clusters produced")
         return 1
-
-    templates = {
-        "query_wo_history": load_text_prompt(config.prompt_query_wo_history_path),
-        "query_w_history": load_text_prompt(config.prompt_query_w_history_path),
-        "response": load_text_prompt(config.prompt_response_path),
-        "humanize": load_text_prompt(config.prompt_humanize_path),
-    }
-    client = make_client()
 
     logger.info("=== Stage 4: multi-turn Questioner + Responder ===")
     dialogues: list[dict[str, Any]] = []

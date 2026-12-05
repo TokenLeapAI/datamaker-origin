@@ -7,23 +7,25 @@
 
 ## Pipeline description
 
-This project implements the paper’s **data curation + multi-agent dialogue synthesis** path. Given a Wikipedia-style corpus, it strips boilerplate, chunks and near-dedups passages, builds fixed-size document clusters via greedy nearest-neighbor traversal, then synthesizes multi-turn conversational retrieval dialogues (Questioner → Responder → Polisher), optionally applies hard topic switches, and expands each conversation into per-turn retrieval samples.
+This project implements the paper’s **data curation + multi-agent dialogue synthesis** path, plus optional **MTR-EVAL** auditing. Given a Wikipedia-style corpus, it strips boilerplate, chunks and near-dedups passages, scores chunks with online quality/edu stand-ins, builds fixed-size document clusters via dense embeddings + FAISS greedy nearest-neighbor traversal, then synthesizes multi-turn conversational retrieval dialogues (Questioner → Responder → Polisher), optionally applies hard topic switches, and expands each conversation into per-turn retrieval samples. `evaluate.py` runs the four-metric LLM-as-a-Judge ensemble on those samples.
 
 Stages:
 
 1. **Load corpus** — JSONL with required `id` / `text`.
-2. **Curate** — strip wiki tails → recursive chunk → Jaccard near-dedup → min-length filter.
-3. **Greedy traversal clustering** — TF-IDF neighbors → fixed-size document pools.
-4. **Multi-turn Questioner + Responder** — sample docs from a cluster; Questioner emits `[doc_id] question`; Responder answers from the gold doc only; repeat for `num_turns`.
-5. **Polisher (humanize)** — rewrite turn-2+ user queries to sound like real chat.
-6. **Hard topic switch** (optional) — splice two dialogues at a mid turn (`switch_ratio`).
-7. **Expand + write** — each conversation of \(T\) turns → \(T\) retrieval samples (`dialogues.jsonl`, `samples.jsonl`).
+2. **Curate** — strip wiki tails → recursive chunk → Jaccard or MinHash-LSH near-dedup → min-length filter.
+3. **Quality / edu filter** — online NVIDIA + FineWeb-EDU stand-ins (`quality_model`).
+4. **Embed + greedy traversal clustering** — dense embeddings → FAISS neighbors → fixed-size document pools.
+5. **Multi-turn Questioner + Responder** — sample docs from a cluster; Questioner emits `[doc_id] question`; Responder answers from the gold doc only; repeat for `num_turns`.
+6. **Polisher (humanize)** — rewrite turn-2+ user queries to sound like real chat.
+7. **Hard topic switch** (optional) — splice two dialogues at a mid turn (`switch_ratio`).
+8. **Expand + write** — each conversation of \(T\) turns → \(T\) retrieval samples (`dialogues.jsonl`, `samples.jsonl`).
+9. **Optional MTR-EVAL** — Query–Evidence Alignment, Evidence Completeness (Discriminability), Answer Faithfulness, Answer Quality.
 
-It does **not** train retrievers, run FAISS/GPU embeddings, or evaluate Recall@k / MTR-EVAL.
+It does **not** train retrievers, run local/GPU embedding weights, or evaluate Recall@k / NDCG.
 
 ## Example walkthrough (one cluster)
 
-Below is one real path from `quick.yaml` for cluster `0` (Apollo-related chunks), through stages 1–5 and 7. Stage 6 topic switch is skipped (`switch_ratio: 0.0`). Intermediate fields like `model` / `generated_at` are omitted for brevity.
+Below is one real path from `quick.yaml` for cluster `0` (Apollo-related chunks), through stages 1–6 and 8. Stage 7 topic switch is skipped (`switch_ratio: 0.0`). Intermediate fields like `model` / `generated_at` are omitted for brevity.
 
 ### 1. Load corpus
 
@@ -46,15 +48,19 @@ neil_armstrong::c0 — Neil Alden Armstrong was an American astronaut ... first 
 saturn_v::c0    — The Saturn V was an American super heavy-lift launch vehicle ... Wernher von Braun ...
 ```
 
-### 3. Greedy traversal clustering → cluster `0`
+### 3. Quality / edu filter
 
-With `cluster_size: 3`, TF-IDF greedy walk yields a fixed pool, e.g.:
+Each chunk is scored by `quality_model` as JSON `{"quality": "High|Medium|Low", "edu_score": 0–5}`. Chunks below `min_quality` / `min_edu_score` are dropped before clustering.
+
+### 4. Embed + greedy traversal clustering → cluster `0`
+
+Chunks are embedded with `embedding_model`, then FAISS nearest-neighbor greedy walk builds fixed pools (`cluster_size: 3`), e.g.:
 
 ```text
 cluster-0 ctxs: [apollo_11::c0, neil_armstrong::c0, saturn_v::c0]
 ```
 
-### 4. Multi-turn Questioner + Responder → dialogue `cluster-0`
+### 5. Multi-turn Questioner + Responder → dialogue `cluster-0`
 
 Turn 1 (Questioner sees sampled docs; Responder answers from gold `apollo_11::c0` only):
 
@@ -80,7 +86,7 @@ Turn 2 (with history; gold `saturn_v::c0`) before polishing:
 }
 ```
 
-### 5. Polisher (humanize turn 2+)
+### 6. Polisher (humanize turn 2+)
 
 Turn-1 query stays formal. Turn-2 user query is rewritten to sound like real chat:
 
@@ -88,7 +94,7 @@ Turn-1 query stays formal. Turn-2 user query is rewritten to sound like real cha
 who designed the saturn v?
 ```
 
-### 7. Expand + write → `dialogues.jsonl` / `samples.jsonl`
+### 8. Expand + write → `dialogues.jsonl` / `samples.jsonl`
 
 Full conversation in `dialogues.jsonl`:
 
@@ -122,7 +128,7 @@ export OPENAI_API_KEY=your_key_here
 
 ## Run
 
-From `mtr_suite/`, pick a sample config. Each writes outputs under `io_data/output_data/run-<timestamp>/`.
+From `mtr_suite/`, pick a sample config. Synthesis writes under `io_data/output_data/run-<timestamp>/`.
 
 ```bash
 # Tiny smoke test (6 short Wikipedia-style fixtures)
@@ -135,14 +141,23 @@ python3 run.py --config io_data/config/quick.yaml --include-extra-fields
 python3 run.py --config io_data/config/quick.yaml --print-llm-io
 ```
 
-- **`--include-extra-fields`** — include `model`, `generated_at`, `ctxs`, `switch_turn` in output JSONL
+Point `samples` in `eval_quick.yaml` at a prior run’s `samples.jsonl`, then:
+
+```bash
+python3 evaluate.py --config io_data/config/eval_quick.yaml
+python3 evaluate.py --config io_data/config/eval_quick.yaml --print-llm-io
+```
+
+Writes `eval_mtr.json` / `eval_mtr.jsonl` under `io_data/output_data/`.
+
+- **`--include-extra-fields`** — include `model`, `generated_at`, `ctxs`, `switch_turn` in synthesis JSONL
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the run log; off by default
 
 For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 
-The sample config above is a **smoke fixture** (6 short articles, `chunk_size: 400`, `cluster_size: 3`, `num_turns: 2`, `max_clusters: 2`). The paper’s synthesis path scales to Wikipedia-sized corpora and long multi-turn dialogues. To approximate that **data-generation** pipeline (not retriever training or MTR-EVAL), do the following.
+The sample config above is a **smoke fixture** (6 short articles, `chunk_size: 400`, `cluster_size: 3`, `num_turns: 2`, `max_clusters: 2`). The paper’s synthesis path scales to Wikipedia-sized corpora and long multi-turn dialogues. To approximate that **data-generation** pipeline (not retriever training or full local MTR-EVAL), do the following.
 
 ### 1. Prepare a full corpus
 
@@ -156,9 +171,9 @@ Create a new YAML (copy `quick.yaml`) and point `corpus` / outputs at the full p
 | --- | --- | --- |
 | Corpus size | Wikipedia-scale | 6 fixtures |
 | `chunk_size` | ~1024–2048 chars | `400` |
-| Dedup | MinHash-LSH | character 5-gram Jaccard (`0.9`) |
-| Quality filter | NVIDIA + FineWeb-EDU classifiers | `min_chunk_chars` only |
-| Clustering | dense embeddings + FAISS neighbors | TF-IDF cosine stand-in |
+| Dedup | MinHash-LSH | `jaccard` (also `minhash_lsh`) |
+| Quality filter | NVIDIA + FineWeb-EDU HF | online LLM stand-ins (`min_quality` / `min_edu_score`) |
+| Clustering | local dense + FAISS | online `embedding_model` + `faiss-cpu` |
 | `cluster_size` | 5–8 | `3` |
 | `docs_per_query` | 5 | `3` |
 | `num_turns` | 8 (paper) / 12 (release) | `2` |
@@ -166,27 +181,26 @@ Create a new YAML (copy `quick.yaml`) and point `corpus` / outputs at the full p
 | `switch_ratio` | ~0.5 | `0.0` |
 | `max_tokens` | up to ~8192 | `512` |
 | Generator model | large open-source instruct | `qwen/qwen3.5-flash-02-23` |
+| `embedding_model` | local / gte-Qwen-class | `qwen/qwen3-embedding-8b` |
+| Judge ensemble | ~7 SOTA open-source | 2 ids in `eval_quick.yaml` |
 | `workers` | cluster-parallel serving | `1` (sequential) |
 
-Increase corpus size, `max_clusters`, `cluster_size`, and `num_turns` toward paper settings. Enable hard topic switch with `switch_ratio` around `0.5` once you have enough dialogues to pair.
+Increase corpus size, `max_clusters`, `cluster_size`, and `num_turns` toward paper settings. Enable hard topic switch with `switch_ratio` around `0.5` once you have enough dialogues to pair. Expand `judge_models` toward a larger ensemble for audits.
 
-### 3. Prefer dense embeddings + FAISS (optional fidelity)
+### 3. Prefer strong embedders and generators
 
-Upstream clustering embeds chunks (e.g. SentenceTransformer / gte-Qwen) and walks FAISS neighbors. This repo uses character TF-IDF cosine nearest neighbors (edges below sim 0.15 ignored). For a closer match, swap `lib/cluster.py` for embedding + FAISS neighbor graphs, or precompute neighbors externally.
+Paper clustering uses local dense embedders (e.g. SentenceTransformer / gte-Qwen). This repo uses an OpenAI-compatible embedding API + `faiss-cpu`. Point `embedding_model` / `model` / `quality_model` at strong endpoints and raise throughput (this quick run keeps generation sequential; `workers` is reserved). Keep Questioner/Responder temperature / `top_p` near `0.8` / `0.95`.
 
-### 4. Use a strong generator and parallel serving
-
-Paper / release generation uses large open-source instruct models, often behind vLLM / SGLang. Point `model` at a strong OpenAI-compatible endpoint and raise throughput (this quick run keeps generation sequential; `workers` is reserved). Keep Questioner/Responder temperature / `top_p` near `0.8` / `0.95`.
-
-### 5. What this repo still does not cover
+### 4. What this repo still does not cover
 
 Even after the steps above, the following paper pieces are **out of scope** here and must be done elsewhere:
 
 - Retriever / CDR training (`train/`)
-- Retrieval evaluation metrics and MTR-EVAL multi-model ensemble auditing (`eval/`)
-- FAISS GPU indexing and SentenceTransformer / gte-Qwen embeddings
-- NVIDIA quality + FineWeb-EDU classifier inference
+- Retrieval Recall@k / NDCG / MRR evaluation (`eval/` embedding–index pipeline)
+- Full 7-model local vLLM / SGLang auditing at Wikipedia scale
+- Local FAISS GPU indexing and local SentenceTransformer / gte-Qwen weights
+- Local NVIDIA quality-classifier-deberta / FineWeb-EDU HF classifier weights
 - Cluster job scheduling (`hope run`), vLLM / SGLang local serving setup
 - HuggingFace train/test dataset dumps beyond JSONL dialogues + samples
 
-Also known stand-ins vs the paper: Jaccard instead of MinHash-LSH; length gate instead of quality classifiers; TF-IDF instead of dense FAISS neighbors; stdlib recursive split instead of langchain `RecursiveCharacterTextSplitter`.
+Also known stand-ins vs the paper: optional Jaccard instead of MinHash-LSH; online LLM quality/edu scores instead of local classifiers; online embeddings instead of local dense models; stdlib recursive split instead of langchain `RecursiveCharacterTextSplitter`.

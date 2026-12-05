@@ -1,15 +1,14 @@
-"""Greedy traversal clustering with TF-IDF cosine neighbors (FAISS stand-in)."""
+"""Greedy traversal clustering with online dense embeddings + FAISS neighbors."""
 
 from __future__ import annotations
 
-import math
-import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from dataclasses import dataclass
 
-from lib.curate import Chunk
+import faiss
+import numpy as np
 
-TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+from lib.curate import Chunk
 
 
 @dataclass(frozen=True)
@@ -26,93 +25,85 @@ class Cluster:
     ctxs: list[ClusterDoc]
 
 
-def _tokenize(text: str) -> list[str]:
-    return TOKEN_RE.findall(text.lower())
-
-
-def _tfidf_vectors(texts: list[str]) -> list[dict[str, float]]:
-    docs_tokens = [_tokenize(text) for text in texts]
-    df: Counter[str] = Counter()
-    for tokens in docs_tokens:
-        df.update(set(tokens))
-    n_docs = max(len(texts), 1)
-    vectors: list[dict[str, float]] = []
-    for tokens in docs_tokens:
-        tf = Counter(tokens)
-        vec: dict[str, float] = {}
-        length = max(len(tokens), 1)
-        for term, count in tf.items():
-            idf = math.log((1 + n_docs) / (1 + df[term])) + 1.0
-            vec[term] = (count / length) * idf
-        vectors.append(vec)
-    return vectors
-
-
-def _cosine(a: dict[str, float], b: dict[str, float]) -> float:
-    if not a or not b:
-        return 0.0
-    if len(a) > len(b):
-        a, b = b, a
-    dot = 0.0
-    for term, value in a.items():
-        if term in b:
-            dot += value * b[term]
-    norm_a = math.sqrt(sum(v * v for v in a.values()))
-    norm_b = math.sqrt(sum(v * v for v in b.values()))
-    if norm_a == 0.0 or norm_b == 0.0:
-        return 0.0
-    return dot / (norm_a * norm_b)
-
-
-# Dense embeddings usually keep weak neighbors out of the path; with TF-IDF
-# on tiny fixtures we reject near-zero edges so clusters stay topically coherent.
-MIN_NEIGHBOR_SIM = 0.15
+def _as_normalized_matrix(embeddings: list[list[float]]) -> np.ndarray:
+    mat = np.asarray(embeddings, dtype=np.float32)
+    if mat.ndim != 2:
+        raise ValueError(f"Embeddings must be a 2D matrix; got shape {mat.shape}")
+    if mat.shape[0] == 0:
+        raise ValueError("Embeddings must be non-empty")
+    norms = np.linalg.norm(mat, axis=1, keepdims=True)
+    norms = np.maximum(norms, 1e-12)
+    return mat / norms
 
 
 def build_neighbor_lists(
-    chunks: list[Chunk],
+    embeddings: list[list[float]],
     *,
     topk: int,
-    min_sim: float = MIN_NEIGHBOR_SIM,
+    min_sim: float = 0.0,
 ) -> list[list[int]]:
-    """Return per-doc neighbor indices sorted by descending cosine similarity."""
-    vectors = _tfidf_vectors([chunk.text for chunk in chunks])
-    n = len(chunks)
+    """Return per-doc neighbor indices via FAISS IndexFlatIP (cosine on L2-normalized vectors)."""
+    if topk < 1:
+        raise ValueError(f"topk must be >= 1; got {topk}")
+    mat = _as_normalized_matrix(embeddings)
+    n, dim = mat.shape
+    if n == 1:
+        return [[]]
+
+    index = faiss.IndexFlatIP(dim)
+    index.add(mat)
+
+    search_k = min(topk + 1, n)  # +1 to allow dropping the self-hit
+    scores, indices = index.search(mat, search_k)
+
     neighbors: list[list[int]] = []
     for i in range(n):
-        scored: list[tuple[float, int]] = []
-        for j in range(n):
-            if i == j:
+        row: list[int] = []
+        for score, j in zip(scores[i], indices[i]):
+            j_int = int(j)
+            if j_int < 0 or j_int == i:
                 continue
-            sim = _cosine(vectors[i], vectors[j])
-            if sim < min_sim:
+            if float(score) < min_sim:
                 continue
-            scored.append((sim, j))
-        scored.sort(key=lambda row: row[0], reverse=True)
-        neighbors.append([idx for _, idx in scored[:topk]])
+            row.append(j_int)
+            if len(row) >= topk:
+                break
+        neighbors.append(row)
     return neighbors
 
 
 def greedy_traversal_cluster(
     chunks: list[Chunk],
+    embeddings: list[list[float]],
     *,
     cluster_size: int,
     max_clusters: int,
     topk: int | None = None,
+    min_sim: float = 0.0,
 ) -> list[Cluster]:
     """
     Paper embedding/cluster.py `sort_class`: walk nearest unvisited neighbors
     until each cluster reaches `cluster_size`, then start a new cluster.
+
+    ``embeddings`` must align 1:1 with ``chunks`` (same order / length).
     """
     if not chunks:
         return []
+    if len(embeddings) != len(chunks):
+        raise ValueError(
+            f"embeddings length {len(embeddings)} != chunks length {len(chunks)}"
+        )
     if len(chunks) < cluster_size:
         raise ValueError(
             f"Need at least cluster_size={cluster_size} chunks; got {len(chunks)}"
         )
 
     k = topk if topk is not None else max(cluster_size * 4, 8)
-    knns = build_neighbor_lists(chunks, topk=min(k, len(chunks) - 1))
+    knns = build_neighbor_lists(
+        embeddings,
+        topk=min(k, len(chunks) - 1),
+        min_sim=min_sim,
+    )
 
     unseen = set(range(len(chunks)))
     seen: set[int] = set()

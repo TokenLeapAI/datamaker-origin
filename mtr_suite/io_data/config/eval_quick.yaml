@@ -1,0 +1,20 @@
+# Point at a prior synthesis run's samples.jsonl (update path after each run).
+samples: ../output_data/run-20261118-115520/samples.jsonl
+eval_output: ../output_data/eval_mtr.json
+run_log: ../output_data/eval_run.log
+prompt_judge_query_evidence: judge_query_evidence
+prompt_judge_evidence_completeness: judge_evidence_completeness
+prompt_judge_answer_faithfulness: judge_answer_faithfulness
+prompt_judge_answer_quality: judge_answer_quality
+sample_size: 1
+# Small OpenRouter ensemble for fixture smoke tests (paper uses ~7 SOTA open-source judges).
+judge_models:
+  - qwen/qwen3.5-flash-02-23
+  - meta-llama/llama-3.1-8b-instruct
+judge_temperature: 0.0
+max_tokens: 512
+top_p: 0.95
+reasoning: none
+random_seed: 42
+max_llm_retries: 3
+max_candidate_docs: 3

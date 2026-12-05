@@ -16,6 +16,7 @@ PROMPT_TEMPLATES: dict[str, str] = {
     "query_w_history": "query_w_history.md",
     "response": "response.md",
     "humanize": "humanize.md",
+    "quality_edu": "quality_edu.md",
 }
 
 REQUIRED_KEYS = (
@@ -28,9 +29,14 @@ REQUIRED_KEYS = (
     "prompt_query_w_history",
     "prompt_response",
     "prompt_humanize",
+    "prompt_quality_edu",
     "chunk_size",
     "min_chunk_chars",
+    "dedup_method",
     "dedup_jaccard_threshold",
+    "minhash_num_perm",
+    "min_quality",
+    "min_edu_score",
     "cluster_size",
     "max_clusters",
     "docs_per_query",
@@ -38,10 +44,13 @@ REQUIRED_KEYS = (
     "switch_ratio",
     "min_response_chars",
     "model",
+    "embedding_model",
+    "quality_model",
     "temperature",
     "top_p",
     "max_tokens",
     "humanize_max_tokens",
+    "quality_max_tokens",
     "reasoning",
     "workers",
     "random_seed",
@@ -50,6 +59,7 @@ REQUIRED_KEYS = (
 ALLOWED_KEYS = REQUIRED_KEYS
 
 REASONING_EFFORTS = ("max", "xhigh", "high", "medium", "low", "minimal", "none")
+DEDUP_METHODS = ("jaccard", "minhash_lsh")
 
 
 @dataclass(frozen=True)
@@ -67,9 +77,15 @@ class MtrSuiteConfig:
     prompt_response_path: Path
     prompt_humanize: str
     prompt_humanize_path: Path
+    prompt_quality_edu: str
+    prompt_quality_edu_path: Path
     chunk_size: int
     min_chunk_chars: int
+    dedup_method: str
     dedup_jaccard_threshold: float
+    minhash_num_perm: int
+    min_quality: str
+    min_edu_score: int
     cluster_size: int
     max_clusters: int
     docs_per_query: int
@@ -77,10 +93,13 @@ class MtrSuiteConfig:
     switch_ratio: float
     min_response_chars: int
     model: str
+    embedding_model: str
+    quality_model: str
     temperature: float
     top_p: float
     max_tokens: int
     humanize_max_tokens: int
+    quality_max_tokens: int
     reasoning: bool | str | int | dict[str, Any] | None
     workers: int
     random_seed: int | None
@@ -213,6 +232,7 @@ def load_config(config_path: Path) -> MtrSuiteConfig:
     prompt_qh = _require_str(raw, "prompt_query_w_history")
     prompt_resp = _require_str(raw, "prompt_response")
     prompt_hum = _require_str(raw, "prompt_humanize")
+    prompt_qe = _require_str(raw, "prompt_quality_edu")
 
     cluster_size = _require_int(raw, "cluster_size", minimum=2)
     docs_per_query = _require_int(raw, "docs_per_query", minimum=2)
@@ -223,9 +243,25 @@ def load_config(config_path: Path) -> MtrSuiteConfig:
     if switch_ratio < 0.0 or switch_ratio > 1.0:
         raise ValueError("Config key 'switch_ratio' must be in [0, 1]")
 
+    dedup_method = _require_str(raw, "dedup_method")
+    if dedup_method not in DEDUP_METHODS:
+        raise ValueError(
+            "Config key 'dedup_method' must be one of: " + ", ".join(DEDUP_METHODS)
+        )
+
     dedup = _require_float(raw, "dedup_jaccard_threshold")
     if dedup < 0.0 or dedup > 1.0:
         raise ValueError("Config key 'dedup_jaccard_threshold' must be in [0, 1]")
+
+    minhash_num_perm = _require_int(raw, "minhash_num_perm", minimum=16)
+
+    min_quality = _require_str(raw, "min_quality")
+    if min_quality not in ("Low", "Medium", "High"):
+        raise ValueError("Config key 'min_quality' must be one of: Low, Medium, High")
+
+    min_edu_score = _require_int(raw, "min_edu_score", minimum=0)
+    if min_edu_score > 5:
+        raise ValueError("Config key 'min_edu_score' must be in [0, 5]")
 
     return MtrSuiteConfig(
         corpus=_resolve_path(config_dir, _require_str(raw, "corpus")),
@@ -241,9 +277,15 @@ def load_config(config_path: Path) -> MtrSuiteConfig:
         prompt_response_path=_resolve_prompt(prompt_resp),
         prompt_humanize=prompt_hum,
         prompt_humanize_path=_resolve_prompt(prompt_hum),
+        prompt_quality_edu=prompt_qe,
+        prompt_quality_edu_path=_resolve_prompt(prompt_qe),
         chunk_size=_require_int(raw, "chunk_size", minimum=64),
         min_chunk_chars=_require_int(raw, "min_chunk_chars", minimum=1),
+        dedup_method=dedup_method,
         dedup_jaccard_threshold=dedup,
+        minhash_num_perm=minhash_num_perm,
+        min_quality=min_quality,
+        min_edu_score=min_edu_score,
         cluster_size=cluster_size,
         max_clusters=_require_int(raw, "max_clusters", minimum=1),
         docs_per_query=docs_per_query,
@@ -251,10 +293,13 @@ def load_config(config_path: Path) -> MtrSuiteConfig:
         switch_ratio=switch_ratio,
         min_response_chars=_require_int(raw, "min_response_chars", minimum=1),
         model=_require_str(raw, "model"),
+        embedding_model=_require_str(raw, "embedding_model"),
+        quality_model=_require_str(raw, "quality_model"),
         temperature=_require_float(raw, "temperature"),
         top_p=_require_float(raw, "top_p"),
         max_tokens=_require_int(raw, "max_tokens", minimum=1),
         humanize_max_tokens=_require_int(raw, "humanize_max_tokens", minimum=1),
+        quality_max_tokens=_require_int(raw, "quality_max_tokens", minimum=1),
         reasoning=_parse_reasoning(raw),
         workers=_require_int(raw, "workers", minimum=1),
         random_seed=_parse_random_seed(raw),

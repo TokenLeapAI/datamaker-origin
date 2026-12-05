@@ -1,9 +1,20 @@
-"""Corpus curation: wiki strip, recursive chunk, Jaccard dedup, length filter."""
+"""Corpus curation: wiki strip, recursive chunk, near-dedup, length filter.
+
+Dedup backends: exact character 5-gram Jaccard, or MinHash-LSH (datasketch)
+with optional exact Jaccard verification on LSH candidates.
+
+Online NVIDIA / FineWeb-EDU stand-ins live in ``lib/quality.py`` and are applied
+in ``run.py`` after this module's length/dedup pass.
+"""
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from typing import Literal
+
+DEDUP_METHODS = ("jaccard", "minhash_lsh")
+DedupMethod = Literal["jaccard", "minhash_lsh"]
 
 WIKI_TAIL_MARKERS = (
     "\n\nSee also",
@@ -140,7 +151,7 @@ def dedup_chunks(
     *,
     threshold: float,
 ) -> list[Chunk]:
-    """Near-dedup via character 5-gram Jaccard (MinHash-LSH stand-in)."""
+    """Near-dedup via exact character 5-gram Jaccard (O(n²))."""
     kept: list[Chunk] = []
     kept_grams: list[set[str]] = []
     for chunk in chunks:
@@ -157,14 +168,85 @@ def dedup_chunks(
     return kept
 
 
+def _build_minhash(grams: set[str], *, num_perm: int):
+    from datasketch import MinHash
+
+    mh = MinHash(num_perm=num_perm)
+    for gram in grams:
+        mh.update(gram.encode("utf-8"))
+    return mh
+
+
+def dedup_chunks_minhash_lsh(
+    chunks: list[Chunk],
+    *,
+    threshold: float,
+    num_perm: int = 128,
+    verify_jaccard: bool = True,
+) -> list[Chunk]:
+    """Near-dedup via MinHash-LSH; optionally verify hits with exact Jaccard."""
+    from datasketch import MinHashLSH
+
+    if num_perm < 16:
+        raise ValueError("num_perm must be >= 16")
+    # datasketch LSH requires threshold in (0, 1]
+    lsh_threshold = min(max(threshold, 1e-6), 1.0)
+    lsh = MinHashLSH(threshold=lsh_threshold, num_perm=num_perm)
+    kept: list[Chunk] = []
+    kept_grams: dict[str, set[str]] = {}
+    for idx, chunk in enumerate(chunks):
+        grams = _char_ngrams(chunk.text)
+        if not grams:
+            continue
+        mh = _build_minhash(grams, num_perm=num_perm)
+        key = f"c{idx}"
+        candidates = lsh.query(mh)
+        duplicate = False
+        if candidates:
+            if not verify_jaccard:
+                duplicate = True
+            else:
+                for cand_key in candidates:
+                    if jaccard(grams, kept_grams[cand_key]) >= threshold:
+                        duplicate = True
+                        break
+        if duplicate:
+            continue
+        lsh.insert(key, mh)
+        kept.append(chunk)
+        kept_grams[key] = grams
+    return kept
+
+
+def dedup_chunks_by_method(
+    chunks: list[Chunk],
+    *,
+    method: str,
+    threshold: float,
+    num_perm: int = 128,
+) -> list[Chunk]:
+    """Dispatch near-dedup to exact Jaccard or MinHash-LSH."""
+    if method == "jaccard":
+        return dedup_chunks(chunks, threshold=threshold)
+    if method == "minhash_lsh":
+        return dedup_chunks_minhash_lsh(
+            chunks,
+            threshold=threshold,
+            num_perm=num_perm,
+        )
+    raise ValueError(f"Unknown dedup method '{method}'. Expected one of: {DEDUP_METHODS}")
+
+
 def curate_corpus(
     docs: list[dict],
     *,
     chunk_size: int,
     min_chunk_chars: int,
     dedup_jaccard_threshold: float,
+    dedup_method: str = "jaccard",
+    minhash_num_perm: int = 128,
 ) -> list[Chunk]:
-    """Full Stage-0 curation path for a tiny fixture corpus."""
+    """Full Stage-2 curation path (strip → chunk → length → near-dedup)."""
     chunks: list[Chunk] = []
     for doc in docs:
         source_id = doc["id"]
@@ -182,4 +264,9 @@ def curate_corpus(
                     text=piece,
                 )
             )
-    return dedup_chunks(chunks, threshold=dedup_jaccard_threshold)
+    return dedup_chunks_by_method(
+        chunks,
+        method=dedup_method,
+        threshold=dedup_jaccard_threshold,
+        num_perm=minhash_num_perm,
+    )
