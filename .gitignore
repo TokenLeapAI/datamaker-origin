@@ -3,3 +3,10 @@
 
 # Local working notes
 project_prompts.txt
+
+# Cursor local rules / IDE
+.cursor/
+
+# macOS
+.DS_Store
+**/.DS_Store
