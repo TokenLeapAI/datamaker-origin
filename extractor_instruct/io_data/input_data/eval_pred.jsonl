@@ -1,0 +1,6 @@
+{"uuid": "eval-int-001", "answer": "30000"}
+{"uuid": "eval-str-002", "answer": "iclr"}
+{"uuid": "eval-paper-003", "answer": "Self-Instruct: Aligning Language Models with Self-Generated Instructions"}
+{"uuid": "eval-bool-004", "answer": "yes"}
+{"uuid": "eval-list-005", "answer": "[82000, 52000]"}
+{"uuid": "eval-wrong-006", "answer": "2020"}

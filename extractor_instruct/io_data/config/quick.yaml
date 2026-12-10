@@ -1,0 +1,25 @@
+papers: ../input_data/papers.jsonl
+evaluations: ../input_data/evaluations.json
+output_dir: ../output_data
+examples_output: examples.jsonl
+sharegpt_output: sharegpt_instructions.jsonl
+run_log: run.log
+prompt_explorer_single: explorer_single
+prompt_explorer_retrieval: explorer_retrieval
+prompt_tracker_single: tracker_single
+prompt_actor_react: actor_react
+modes:
+  - single
+  - retrieval
+n_examples: 2
+explore_func: single_table
+explore_attempts: 2
+max_turns: 4
+window_size: 5
+retrieve_limit: 3
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 1024
+reasoning: none
+workers: 1
+random_seed: 42
