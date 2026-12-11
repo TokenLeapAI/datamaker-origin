@@ -1,0 +1,22 @@
+figures: ../input_data/figures.jsonl
+eval_stems: ../input_data/eval_stems.jsonl
+output_dir: ../output_data
+vqa_output: medsyn_vqa.jsonl
+completion_output: completion.jsonl
+run_log: run.log
+prompt_generate_mcq: generate_mcq
+prompt_verify_mcq: verify_mcq
+max_samples: 2
+# Paper τ = 0.9670; lowered for flash-VLM quick run
+min_score: 0.50
+require_pass: true
+decontam_overlap: 0.85
+ignore_image: false
+model: qwen/qwen3.5-flash-02-23
+generate_temperature: 0.3
+verify_temperature: 0.0
+generate_max_tokens: 1024
+verify_max_tokens: 2048
+reasoning: none
+workers: 1
+random_seed: 42
