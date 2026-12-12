@@ -10,3 +10,4 @@ project_prompts.txt
 # macOS
 .DS_Store
 **/.DS_Store
+**/io_data/output_data/**

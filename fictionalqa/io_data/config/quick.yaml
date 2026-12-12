@@ -1,0 +1,41 @@
+output_dir: ../output_data
+inspiration_words: ../input_data/inspiration_words.json
+seeds_output: seeds.jsonl
+fictsheets_output: fictsheets.jsonl
+fictions_output: fictions.jsonl
+fict_qa_output: fict_qa.jsonl
+blind_grades_output: blind_grades.jsonl
+informed_grades_output: informed_grades.jsonl
+filtered_qa_output: filtered_qa.jsonl
+mcq_output: mcq.jsonl
+completion_output: completion.jsonl
+run_log: run.log
+n_seeds: 1
+n_inspiration_words: 3
+year_min: 1900
+year_max: 2060
+documents_per_style:
+  news: 1
+  social: 0
+  encyclopedia: 0
+  corporate: 0
+  blog: 0
+qa_per_fiction: 2
+model: qwen/qwen3.5-flash-02-23
+seed_temperature: 1.0
+fictsheet_temperature: 0.7
+fiction_temperature: 1.0
+qa_temperature: 0.1
+attempt_temperature: 1.0
+grade_temperature: 0.1
+mcq_temperature: 1.0
+seed_max_tokens: 512
+fictsheet_max_tokens: 1024
+fiction_max_tokens: 1024
+qa_max_tokens: 1024
+attempt_max_tokens: 256
+grade_max_tokens: 256
+mcq_max_tokens: 512
+reasoning: none
+workers: 1
+random_seed: 6025336
