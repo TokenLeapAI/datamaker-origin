@@ -1,0 +1,31 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+corpus_output: mga_corpus.jsonl
+rejected_output: rejected.jsonl
+pairs_output: genre_audience_pairs.jsonl
+run_log: run.log
+prompt_genre_audience: genre_audience
+prompt_reformulate: reformulate_base
+prompt_judge: limited_consistency
+# Paper generates 5 pairs per document; quick run uses 2.
+pairs_per_document: 2
+min_consistency_score: 3
+# Stand-in for "extremely low" keyword coverage (formula is not in the paper).
+min_keyword_coverage: 0.08
+min_cleaned_chars: 40
+# Stand-in for the tool-model 4096-token prompt cap (~4 characters per token,
+# leaving room for the prompt template).
+max_source_chars: 12000
+# Within-batch stand-in for corpus-level high-frequency boilerplate mining.
+high_freq_min_docs: 2
+high_freq_min_fraction: 0.5
+high_freq_min_chars: 20
+model: qwen/qwen3.5-flash-02-23
+genre_temperature: 0.7
+reformulate_temperature: 0.7
+judge_temperature: 0.0
+genre_max_tokens: 1024
+reformulate_max_tokens: 1024
+judge_max_tokens: 1024
+reasoning: none
+workers: 1
