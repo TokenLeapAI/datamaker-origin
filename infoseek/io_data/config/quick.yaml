@@ -1,0 +1,26 @@
+wiki_pages: ../input_data/wiki_pages.jsonl
+output_dir: ../output_data
+trees_output: trees.jsonl
+qa_output: qa.jsonl
+rejected_output: rejected.jsonl
+run_log: run.log
+prompt_planner: planner
+prompt_browser: browser
+prompt_quality: quality
+max_items: 2
+max_iters: 5
+min_hops: 2
+min_page_chars: 80
+page_max_chars: 2500
+root_titles:
+  - Russet sparrow
+  - Scheutzian calculation engine
+model: qwen/qwen3.5-flash-02-23
+planner_temperature: 0.7
+browser_temperature: 0.7
+quality_temperature: 0.3
+planner_max_tokens: 2048
+browser_max_tokens: 2048
+quality_max_tokens: 768
+reasoning: none
+workers: 1
