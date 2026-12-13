@@ -1,0 +1,25 @@
+questions: ../input_data/questions.jsonl
+documents: ../input_data/documents.jsonl
+benchmarks: ../input_data/benchmarks.jsonl
+output_dir: ../output_data
+corpus_output: dlr_corpus.jsonl
+logics_output: design_logics.jsonl
+rejected_output: rejected.jsonl
+run_log: run.log
+prompt_extract_logic: extract_logic
+prompt_select_and_synthesize: select_and_synthesize
+prompt_synthesize_response: synthesize_response
+# Paper τ=0.85; Jaccard stand-in for embedding graph dedup.
+logic_dedup_threshold: 0.85
+retrieve_k: 2
+minhash_threshold: 0.9
+decontam_ngram: 13
+model: qwen/qwen3.5-flash-02-23
+extract_temperature: 0.4
+synth_temperature: 0.7
+response_temperature: 0.3
+extract_max_tokens: 1024
+synth_max_tokens: 1024
+response_max_tokens: 1536
+reasoning: none
+workers: 1
