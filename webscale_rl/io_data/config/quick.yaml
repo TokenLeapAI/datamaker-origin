@@ -1,0 +1,29 @@
+documents: ../input_data/documents.jsonl
+fewshot_dir: ../input_data/fewshot
+output_dir: ../output_data
+corpus_output: webscale_rl.jsonl
+rejected_output: rejected.jsonl
+run_log: run.log
+prompt_filter: filter
+prompt_identifier: identifier
+prompt_generator: generator
+prompt_checker: checker
+prompt_fewshot_example: fewshot_example
+# Paper: length > 50 tokens.
+min_tokens: 50
+# Paper: up to 3 personas; quick run uses 2.
+max_personas: 2
+# Upstream default 2; quick run uses 1.
+num_fewshot: 1
+seed: 42
+model: qwen/qwen3.5-flash-02-23
+filter_temperature: 0.7
+identifier_temperature: 0.7
+generator_temperature: 0.7
+checker_temperature: 0.0
+filter_max_tokens: 1024
+identifier_max_tokens: 1024
+generator_max_tokens: 1024
+checker_max_tokens: 1024
+reasoning: none
+workers: 1
