@@ -1,0 +1,4 @@
+{"id": "ref_math_1", "question": "What is 1/4 + 2/4?", "answer": "3/4"}
+{"id": "ref_math_2", "question": "What is 20% of 50?", "answer": "10"}
+{"id": "ref_code_1", "question": "How do you sort a list ascending in Python without modifying it?", "answer": "Use sorted(list)."}
+{"id": "ref_code_2", "question": "How do you get a dict value with a default if the key is missing?", "answer": "Use dict.get(key, default)."}
