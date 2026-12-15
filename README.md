@@ -10,6 +10,7 @@ Upstream open-source repos often include unrelated material—experiments, model
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`sbp/`](sbp/) | Synthetic Bootstrapped Pretraining | Zitong Yang, Aonan Zhang, Hong Liu, et al. | [arXiv:2509.15248](https://arxiv.org/abs/2509.15248) |
 | [`equal/`](equal/) | Not All Documents Are What You Need for Extracting Instruction Tuning Data | Chi Zhang, Huaping Zhong, Hongtao Li, Chengliang Chai, et al. | [arXiv:2505.12250](https://arxiv.org/abs/2505.12250) |
 | [`infoseek/`](infoseek/) | Open Data Synthesis for Deep Research | Ziyi Xia, Kun Luo, Hongjin Qian, Zheng Liu | [arXiv:2509.00375](https://arxiv.org/abs/2509.00375) |
 | [`synthetic_mixed_training/`](synthetic_mixed_training/) | Synthetic Mixed Training: Scaling Parametric Knowledge Acquisition Beyond RAG | Seungju Han, Konwoo Kim, Chanwoo Park, Benjamin Newman, Suhas Kotha, Jaehun Jung, James Zou, Yejin Choi | [arXiv:2603.23562](https://arxiv.org/abs/2603.23562) |
