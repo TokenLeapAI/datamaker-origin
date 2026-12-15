@@ -10,6 +10,7 @@ Upstream open-source repos often include unrelated material—experiments, model
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`spell/`](spell/) | SPELL: Self-Play Reinforcement Learning for Evolving Long-Context Language Models | Ziyi Yang, Weizhou Shen, et al. | [arXiv:2509.23863](https://arxiv.org/abs/2509.23863) |
 | [`nemotron_cc_math/`](nemotron_cc_math/) | Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset | Rabeeh Karimi Mahabadi, Sanjeev Satheesh, et al. | [arXiv:2508.15096](https://arxiv.org/abs/2508.15096) |
 | [`synthkg/`](synthkg/) | Scaling Knowledge Graph Construction through Synthetic Data Generation and Distillation | Prafulla Kumar Choubey et al. | [arXiv:2410.16597](https://arxiv.org/abs/2410.16597) |
 | [`sbp/`](sbp/) | Synthetic Bootstrapped Pretraining | Zitong Yang, Aonan Zhang, Hong Liu, et al. | [arXiv:2509.15248](https://arxiv.org/abs/2509.15248) |
