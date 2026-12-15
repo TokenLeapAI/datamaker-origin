@@ -10,6 +10,7 @@ Upstream open-source repos often include unrelated material—experiments, model
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`nemotron_cc_math/`](nemotron_cc_math/) | Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset | Rabeeh Karimi Mahabadi, Sanjeev Satheesh, et al. | [arXiv:2508.15096](https://arxiv.org/abs/2508.15096) |
 | [`sbp/`](sbp/) | Synthetic Bootstrapped Pretraining | Zitong Yang, Aonan Zhang, Hong Liu, et al. | [arXiv:2509.15248](https://arxiv.org/abs/2509.15248) |
 | [`equal/`](equal/) | Not All Documents Are What You Need for Extracting Instruction Tuning Data | Chi Zhang, Huaping Zhong, Hongtao Li, Chengliang Chai, et al. | [arXiv:2505.12250](https://arxiv.org/abs/2505.12250) |
 | [`infoseek/`](infoseek/) | Open Data Synthesis for Deep Research | Ziyi Xia, Kun Luo, Hongjin Qian, Zheng Liu | [arXiv:2509.00375](https://arxiv.org/abs/2509.00375) |

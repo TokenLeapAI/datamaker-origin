@@ -1,0 +1,5 @@
+{"id": "page_frac", "url": "https://example.edu/fractions", "text": "Home | Login | Ads\nFractions\nA fraction a/b represents a parts of b. Example: 1/2 + 1/3 = 5/6.\nAlso write $\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}$.\nSubscribe for more!"}
+{"id": "page_quad", "url": "https://example.edu/quadratic", "text": "Nav\nQuadratic formula\nFor ax^2+bx+c=0, x = (-b \u00b1 sqrt(b^2-4ac))/(2a).\nIn LaTeX: $x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$.\nCookie banner ignore this."}
+{"id": "page_frac_dup", "url": "https://mirror.example/fractions-copy", "text": "Home Login\nFractions guide\nA fraction a/b represents a parts of b. Example: 1/2 + 1/3 = 5/6.\nAlso write $\\frac{1}{2}+\\frac{1}{3}=\\frac{5}{6}$.\nBuy now"}
+{"id": "page_spam", "url": "https://spam.example/math-clickbait", "text": "CLICK HERE!!! Win free calculators. No real math content. Coupon code MATH100."}
+{"id": "page_linear", "url": "https://example.edu/linear", "text": "Linear equations\nSolve 2x+3=11 by subtracting 3 then dividing by 2 to get x=4.\nGeneral form ax+b=c implies x=(c-b)/a when a\u22600."}
