@@ -1,0 +1,6 @@
+pairs: ../input_data/pairs.jsonl
+metadata: ../input_data/metadata.jsonl
+output_dir: ../output_data
+run_log: run.log
+t: 2
+seed: 0
