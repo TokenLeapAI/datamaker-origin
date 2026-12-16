@@ -1,10 +1,28 @@
 # DataMaker-Origin
 
-A compilation of synthetic data generation algorithms.
+A comprehensive, up-to-date collection of synthetic data generation (SDG) and data curation algorithms—implemented in one consistent style.
 
-When a paper provides an open-source implementation, we reimplement from that code. Otherwise, we implement from the paper’s description.
+## Why this project?
 
-Upstream open-source repos often include unrelated material—experiments, model training, and so on. This project includes only the synthetic data generation pipeline.
+High-quality data curation and SDG are central to building and supervised fine-tuning (SFT) your own models. Many of the strongest methods appear only in research papers, often with mismatched open-source code—or none at all. DataMaker-Origin gathers those methods into a single, uniform codebase.
+
+## How to use it
+
+- Learn SDG and data curation pipelines without digging through fragmented research repositories.
+- When you train or SFT an LLM, reuse a pipeline here as-is, drop it into your own stack, or treat it as a reference for new designs.
+
+## How it is built
+
+We reproduce each paper’s SDG and data curation pipeline as closely as practical:
+
+- **Open-source available** — extract and adapt the data-generation and curation code from the upstream repository.
+- **No open-source release** — implement from the paper’s method description.
+
+Upstream projects often ship far more than the data pipeline (training loops, experiments, evaluation harnesses). We keep only the SDG and data curation path.
+
+Pipeline packages live under [`algorithms/`](algorithms/). For the shared directory layout (`run.py`, `lib/`, `io_data/`, …), see [`STRUCTURE.md`](STRUCTURE.md).
+
+Questions or suggestions: TokenLeapAI@gmail.com
 
 ## Algorithms
 
