@@ -1,0 +1,5 @@
+{"id":"m1","domain":"math.stackexchange.example","text":"Theorem: For any matrix A, the integral of det(A) relates to eigenvalues. Proof uses algebra. $$ \\sum_i \\lambda_i $$"}
+{"id":"m2","domain":"blog.example.com","text":"My vacation photos and restaurant reviews from Italy last summer"}
+{"id":"m3","domain":"profiles.example.com","text":"User profile: likes calculus and algebra homework help"}
+{"id":"m4","domain":"arxiv.example","text":"Lemma on derivative of quadratic forms. Equation (1) shows the matrix calculus identity."}
+{"id":"m5","domain":"arxiv.example","text":"Lemma on derivative of quadratic forms. Equation (1) shows the matrix calculus identity. nearly duplicate"}

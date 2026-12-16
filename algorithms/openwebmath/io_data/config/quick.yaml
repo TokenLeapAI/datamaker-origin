@@ -1,0 +1,7 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+math_threshold_latex: 0.05
+math_threshold_plain: 0.15
+ppl_threshold: 50.0
+dedup_jaccard: 0.7
