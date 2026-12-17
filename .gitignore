@@ -4,8 +4,10 @@
 # Local working notes
 project_prompts.txt
 
-# Cursor local rules / IDE
-.cursor/
+# Cursor local rules / IDE — keep project skills shareable
+.cursor/*
+!.cursor/skills/
+!.cursor/skills/**
 
 # macOS
 .DS_Store

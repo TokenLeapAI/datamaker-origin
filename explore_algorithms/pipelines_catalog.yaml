@@ -1,0 +1,46 @@
+# Brief algorithm catalog for recommend / compare.
+# Infer package docs from id: algorithms/<id>/README.md and data_docs/
+# Controlled vocab: see explore_algorithms/PIPELINE_SKILL_PLAN.md
+#   (task_family, training_stage, modality)
+
+- id: synthetic_mixed_training
+  paper_title: "Synthetic Mixed Training: Scaling Parametric Knowledge Acquisition Beyond RAG"
+  task_family: domain_adapt   # also synth_qa + rewrite; primary use is domain CPT mixing
+  training_stage: cpt
+  modality: text
+  application_domains: [rag, general_web]
+  required_input: >
+    Source docs (id, text; optional metadata) plus replay docs (id, text).
+  when_to_use: >
+    Domain continued pretraining when you have source documents and want
+    synthetic QA + focal rewriting mixed with a small replay fraction.
+  brief_description: >
+    Synthesize explained QA and focal-rewrite Active Reading docs from
+    domain sources, mix 1:1, inject ~10% replay, write a CPT JSONL corpus.
+
+- id: noise_robust_dedup
+  paper_title: "Noise-Robust De-Duplication at Scale"
+  task_family: dedup
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Documents JSONL with id, text."
+  when_to_use: >
+    De-duplicating noisy OCR / abridged news-like text where n-gram LSH fails.
+  brief_description: >
+    BoW bi-encoder candidates, LLM cross-encoder re-rank, union-find
+    clusters, keep one doc per cluster.
+
+- id: wrap
+  paper_title: "Rephrasing the Web: A Recipe for Compute & Data-Efficient Language Modeling"
+  task_family: rewrite
+  training_stage: pretrain   # CPT-style mixture of real + rephrased web text
+  modality: text
+  application_domains: [general_web]
+  required_input: "Web documents JSONL with id, text (optional url)."
+  when_to_use: >
+    Pretraining / CPT data efficiency: rephrase C4-style web docs into
+    WRAP styles and mix real + synthetic 1:1.
+  brief_description: >
+    Truncate web docs, LLM-rephrase into easy/medium/hard/QA styles,
+    filter preambles, mix real + synthetic for pretraining.
