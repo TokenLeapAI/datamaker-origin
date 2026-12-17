@@ -1,0 +1,26 @@
+[
+  [
+    "chief_complaint",
+    "Includes at least one of the following: symptom, examination result, or disease name."
+  ],
+  [
+    "chief_complaint",
+    "Includes the onset time of the main symptom or sign."
+  ],
+  [
+    "history_of_present_illness",
+    "Includes the main symptoms or signs."
+  ],
+  [
+    "hospital_course",
+    "Includes examinations or laboratory tests performed for the patient."
+  ],
+  [
+    "hospital_course",
+    "Includes treatments received by the patient."
+  ],
+  [
+    "discharge_instructions",
+    "Provides dosage and administration instructions for each medication mentioned."
+  ]
+]
