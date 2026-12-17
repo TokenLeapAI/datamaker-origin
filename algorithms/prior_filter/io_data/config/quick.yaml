@@ -1,0 +1,14 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+scores_output: doc_scores.jsonl
+kept_output: kept.jsonl
+filtered_output: filtered.jsonl
+run_log: run.log
+# retain approximately this fraction via median-band intersection of mu/sigma ranks
+retain_ratio: 0.5
+# use tf | tfdf (paper formula is TF; upstream default metric used for scoring is tfdf)
+prior_mode: tf
+# simple whitespace tokenizer (stand-in for GPT-2 tokenizer; no model download)
+tokenizer: whitespace
+subsample_ratio: 1.0
+min_tokens: 5

@@ -1,0 +1,8 @@
+{"id": "clean_essay", "text": "The history of mathematics shows that careful reasoning and clear definitions help students learn. Teachers often use examples, practice problems, and step-by-step explanations so that learners can build intuition about fractions, algebra, and geometry over time."}
+{"id": "clean_news", "text": "City officials announced a new public library branch that will offer evening classes, community workshops, and free internet access. Residents said the project could improve education opportunities for families across several neighborhoods."}
+{"id": "clean_science", "text": "Photosynthesis converts light energy into chemical energy in plants. Chlorophyll absorbs sunlight while carbon dioxide and water are transformed into glucose and oxygen through a series of enzymatic reactions in the chloroplast."}
+{"id": "noisy_spam", "text": "BUY NOW!!! CLICK CLICK CLICK $$$$ http://xxxx.spam http://yyyy.spam FREE FREE FREE !!!!!!!!! 999999999 @@@@@@@"}
+{"id": "noisy_gibberish", "text": "xqz vrmm plkq zzzz asdfjkl; qwertyuiop zxcvbnm lthpxq mnbvcxz plmoknijb uhbygvtfcrdxeszwaq"}
+{"id": "noisy_list", "text": "item1\nitem2\nitem3\nitem4\nitem5\nitem6\nitem7\nitem8\nitem9\nitem10\na\nb\nc\nd\ne\nf\ng\nh"}
+{"id": "noisy_repeat", "text": "the the the the the the the the the the the the the the the the the the the the the the the the"}
+{"id": "code_snippet", "text": "def add(a, b):\n    return a + b\n\nclass Counter:\n    def __init__(self):\n        self.n = 0\n    def inc(self):\n        self.n += 1\n        return self.n\n"}
