@@ -28,6 +28,7 @@ Questions or suggestions: TokenLeapAI@gmail.com
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`gneissweb/`](algorithms/gneissweb/) | GneissWeb: Preparing High Quality Data for LLMs at Scale | Emami Gohari et al. | https://arxiv.org/abs/2502.14907 |
 | [`prior_filter/`](algorithms/prior_filter/) | Prior-based Noisy Text Data Filtering: Fast and Strong Alternative For Perplexity | Seo et al. | https://arxiv.org/abs/2509.18577 |
 | [`optimsyn/`](algorithms/optimsyn/) | OptimSyn: Influence-Guided Rubrics Optimization for Synthetic Data Generation | Fan et al. | https://arxiv.org/abs/2604.00536 |
 | [`deep_ignorance/`](algorithms/deep_ignorance/) | Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs | O'Brien et al. | https://arxiv.org/abs/2508.06601 |
