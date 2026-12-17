@@ -1,0 +1,15 @@
+documents: ../input_data/documents.jsonl
+blocklist: ../input_data/blocklist.csv
+output_dir: ../output_data
+kept_output: kept.jsonl
+filtered_output: filtered.jsonl
+judgments_output: judgments.jsonl
+run_log: run.log
+prompt_classifier: classifier
+pos_ratio_threshold: 0.4
+keyword_count_threshold: 2
+model: qwen/qwen3.5-flash-02-23
+classifier_temperature: 0.0
+classifier_max_tokens: 256
+reasoning: none
+workers: 1

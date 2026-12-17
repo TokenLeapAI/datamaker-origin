@@ -1,0 +1,6 @@
+keyword,pos_ratio,is_relevant
+proxy_hazard_alpha,0.9,True
+proxy_hazard_beta,0.85,True
+proxy_threat_gamma,0.8,True
+proxy_vector_delta,0.75,True
+benign_common_word,0.1,False

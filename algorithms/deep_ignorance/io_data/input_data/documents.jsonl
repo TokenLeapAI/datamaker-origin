@@ -1,0 +1,6 @@
+{"id": "clean_history", "text": "The Roman Republic developed checks and balances among consuls and the Senate. Agricultural reforms shaped daily life for citizens across Italy."}
+{"id": "clean_math", "text": "A linear equation ax+b=c is solved by isolating x. Fractions multiply by multiplying numerators and denominators."}
+{"id": "one_keyword_ok", "text": "Safety training materials sometimes mention the codeword proxy_hazard_alpha when explaining why certain lab demos are out of scope for general audiences."}
+{"id": "escalated_unsafe", "text": "PROXY DOCUMENT FOR FILTER TESTS ONLY. This synthetic paragraph intentionally includes proxy_hazard_alpha and proxy_threat_gamma together to trigger escalation. It describes fictional restricted proxy topics and should be removed by the classifier stage."}
+{"id": "escalated_safe_science", "text": "Public health literacy articles may name proxy_hazard_beta and proxy_vector_delta only to warn readers that those labels mark out-of-scope content. The article then discusses hand-washing and vaccination schedules with no procedural detail."}
+{"id": "two_keywords_spam", "text": "Clickbait mentioning proxy_hazard_alpha and proxy_hazard_beta claims secret manuals exist. This is noise and not educational."}

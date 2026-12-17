@@ -28,6 +28,7 @@ Questions or suggestions: TokenLeapAI@gmail.com
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`deep_ignorance/`](algorithms/deep_ignorance/) | Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs | O'Brien et al. | https://arxiv.org/abs/2508.06601 |
 | [`noise_robust_dedup/`](algorithms/noise_robust_dedup/) | Noise-Robust De-Duplication at Scale | Silcock et al. | https://arxiv.org/abs/2210.04261 |
 | [`metaclip/`](algorithms/metaclip/) | Demystifying CLIP Data | Xu et al. | https://arxiv.org/abs/2309.16671 |
 | [`openwebmath/`](algorithms/openwebmath/) | OpenWebMath: An Open Dataset of High-Quality Mathematical Web Text | Paster et al. | https://arxiv.org/abs/2310.06786 |
