@@ -28,6 +28,7 @@ Questions or suggestions: TokenLeapAI@gmail.com
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`pds/`](algorithms/pds/) | Data Selection via Optimal Control for Language Models | Gu et al. | https://arxiv.org/abs/2410.07064 |
 | [`agent_trek/`](algorithms/agent_trek/) | AgentTrek | Xu et al. | https://arxiv.org/abs/2412.09605 |
 | [`miniplm/`](algorithms/miniplm/) | MiniPLM: Knowledge Distillation for Pre-training Language Models | Gu et al. | https://arxiv.org/abs/2410.17215 |
 | [`swallow_rewrite/`](algorithms/swallow_rewrite/) | Rewriting Pre-Training Data Boosts LLM Performance in Math and Code | Fujii et al. | https://arxiv.org/abs/2505.02881 |
