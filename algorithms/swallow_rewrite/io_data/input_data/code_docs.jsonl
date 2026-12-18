@@ -1,0 +1,3 @@
+{"id": "fib_ok", "domain": "code", "text": "def f(n):\n  a=0\n  b=1\n  for i in range(n):\n    a,b=b,a+b\n  return a\n"}
+{"id": "syntax_bad", "domain": "code", "text": "def broken(\n  return 1\n"}
+{"id": "add_simple", "domain": "code", "text": "def add(x,y):\n    return x+y\n"}

@@ -28,6 +28,7 @@ Questions or suggestions: TokenLeapAI@gmail.com
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`swallow_rewrite/`](algorithms/swallow_rewrite/) | Rewriting Pre-Training Data Boosts LLM Performance in Math and Code | Fujii et al. | https://arxiv.org/abs/2505.02881 |
 | [`ask_llm_density/`](algorithms/ask_llm_density/) | How to Train Data-Efficient LLMs | Sachdeva et al. | https://arxiv.org/abs/2402.09668 |
 | [`llm_care/`](algorithms/llm_care/) | Critic–Adviser–Reviser Cyclic Refinement: Towards High-Quality EMR Corpus Generation with LLMs | Ning et al. | https://openreview.net/forum?id=7y11BdJIOp |
 | [`gneissweb/`](algorithms/gneissweb/) | GneissWeb: Preparing High Quality Data for LLMs at Scale | Emami Gohari et al. | https://arxiv.org/abs/2502.14907 |
