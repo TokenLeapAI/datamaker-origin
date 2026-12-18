@@ -1,0 +1,8 @@
+{"id": "d1", "text": "Transformer language models learn hierarchical syntax and long-range dependencies by attending over token sequences during pre-training on diverse web text."}
+{"id": "d2", "text": "asdf qwer zxcv 12345 !!!! spam buy now click http://junk.example/xyz raw html <div>garbage</div>"}
+{"id": "d3", "text": "Knowledge distillation transfers predictive distributions from a large teacher network to a smaller student, often reducing compute while preserving accuracy."}
+{"id": "d4", "text": "The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy dog."}
+{"id": "d5", "text": "Difference sampling ranks corpus instances by the gap between teacher and reference log-likelihoods, up-weighting hard informative examples."}
+{"id": "d6", "text": "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua"}
+{"id": "d7", "text": "Cross-entropy pre-training on carefully curated corpora improves zero-shot accuracy on reasoning and reading-comprehension benchmarks."}
+{"id": "d8", "text": "###|||@@@ random bytes ~~~~ 0000 null null null malformed encoding fragment"}
