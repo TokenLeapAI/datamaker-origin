@@ -1,0 +1,8 @@
+{"id": "good_wiki", "text": "The mitochondrion is a double-membrane-bound organelle found in most eukaryotic organisms. Mitochondria generate most of the cell's supply of adenosine triphosphate (ATP), used as a source of chemical energy."}
+{"id": "good_news", "text": "Researchers published a study showing that carefully curated pretraining data can improve language model quality while reducing the number of tokens needed for training."}
+{"id": "niche_ok", "text": "The Manchester art installation 'Cloud Gate North' opened in 2018 near the canal, featuring brushed steel panels that reflect the surrounding warehouses and invite visitors to walk underneath."}
+{"id": "no_context_q", "text": "What is the capital of France?\nWhat is 2+2?\nWho invented the telephone?"}
+{"id": "nonsense_repeat", "text": "the the the the the the the the the the the the the the the the the the the the the the the the"}
+{"id": "spam", "text": "CLICK HERE BUY NOW FREE MONEY $$$$ CLICK HERE BUY NOW FREE MONEY $$$$"}
+{"id": "dup_a", "text": "Python is a popular programming language used for web development, data analysis, and machine learning applications across many industries worldwide today."}
+{"id": "dup_b", "text": "Python is a popular programming language used for web development, data analysis, and machine learning applications across many industries worldwide today!"}
