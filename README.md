@@ -28,6 +28,7 @@ Questions or suggestions: TokenLeapAI@gmail.com
 
 | Directory | Paper | Authors | arXiv |
 | --- | --- | --- | --- |
+| [`agent_trek/`](algorithms/agent_trek/) | AgentTrek | Xu et al. | https://arxiv.org/abs/2412.09605 |
 | [`miniplm/`](algorithms/miniplm/) | MiniPLM: Knowledge Distillation for Pre-training Language Models | Gu et al. | https://arxiv.org/abs/2410.17215 |
 | [`swallow_rewrite/`](algorithms/swallow_rewrite/) | Rewriting Pre-Training Data Boosts LLM Performance in Math and Code | Fujii et al. | https://arxiv.org/abs/2505.02881 |
 | [`ask_llm_density/`](algorithms/ask_llm_density/) | How to Train Data-Efficient LLMs | Sachdeva et al. | https://arxiv.org/abs/2402.09668 |
