@@ -1,0 +1,4 @@
+{"id": "t1", "formal": "theorem add_comm (a b : Nat) : a + b = b + a", "deps": []}
+{"id": "t2", "formal": "theorem add_assoc (a b c : Nat) : (a + b) + c = a + (b + c)", "deps": ["t1"]}
+{"id": "t3", "formal": "theorem zero_add (a : Nat) : 0 + a = a", "deps": ["t1"]}
+{"id": "t4", "formal": "theorem two_mul (n : Nat) : 2 * n = n + n", "deps": ["t1", "t2"]}
