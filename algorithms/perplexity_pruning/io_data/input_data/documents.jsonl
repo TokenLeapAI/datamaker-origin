@@ -1,0 +1,8 @@
+{"id": "d1", "text": "Neural networks learn hierarchical representations from large unlabeled text corpora during pre-training."}
+{"id": "d2", "text": "asdf qwer spam buy now !!!! http://junk"}
+{"id": "d3", "text": "Perplexity measures how well a language model predicts a sample; lower values indicate better fit."}
+{"id": "d4", "text": "The cat sat on the mat. The cat sat on the mat."}
+{"id": "d5", "text": "Reference models trained on a data split can score remaining documents for pruning decisions."}
+{"id": "d6", "text": "lorem ipsum dolor sit amet consectetur"}
+{"id": "d7", "text": "Domain composition strongly affects whether low or high perplexity subsets transfer best."}
+{"id": "d8", "text": "###|||@@@ garbage bytes null fragment"}

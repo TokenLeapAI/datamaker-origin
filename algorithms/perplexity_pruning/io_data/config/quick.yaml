@@ -1,0 +1,7 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+ref_fraction: 0.25
+selection_rate: 0.5
+criterion: low
+seed: 42
