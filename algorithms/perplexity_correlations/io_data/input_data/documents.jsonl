@@ -1,0 +1,8 @@
+{"id": "p1", "domain": "wiki", "text": "Encyclopedic article on photosynthesis with clear scientific exposition.", "n_tokens": 40}
+{"id": "p2", "domain": "wiki", "text": "Another wiki page about Roman history and aqueducts.", "n_tokens": 30}
+{"id": "p3", "domain": "spam", "text": "Buy cheap pills now click here!!!!", "n_tokens": 20}
+{"id": "p4", "domain": "spam", "text": "Casino lottery winner claim prize asap", "n_tokens": 18}
+{"id": "p5", "domain": "code", "text": "Python tutorial on list comprehensions and generators.", "n_tokens": 35}
+{"id": "p6", "domain": "code", "text": "Rust ownership and borrowing explained with examples.", "n_tokens": 32}
+{"id": "p7", "domain": "forum", "text": "Random chat about weekend plans and memes.", "n_tokens": 25}
+{"id": "p8", "domain": "arxiv", "text": "Abstract on transformer scaling laws and compute-optimal training.", "n_tokens": 38}

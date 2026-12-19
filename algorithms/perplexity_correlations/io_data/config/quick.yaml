@@ -1,0 +1,7 @@
+documents: ../input_data/documents.jsonl
+model_matrix: ../input_data/model_matrix.json
+benchmarks: ../input_data/benchmarks.json
+output_dir: ../output_data
+run_log: run.log
+token_budget: 120
+seed: 42
