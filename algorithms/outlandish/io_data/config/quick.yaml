@@ -1,0 +1,9 @@
+keywords: ../input_data/keywords.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.8
+max_tokens: 180
+reasoning: none
+samples_per_keyword: 1
+categories: [real_fact, plausible_fiction, random_story]
