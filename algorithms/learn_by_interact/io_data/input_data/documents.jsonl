@@ -1,0 +1,2 @@
+{"id": "doc1", "text": "FileManager API: list_files(dir), read_file(path), write_file(path, content), mkdir(path). Working directory starts at /workspace."}
+{"id": "doc2", "text": "Browser tools: open(url), click(selector), type(selector, text), get_text(selector). Use for web form filling."}
