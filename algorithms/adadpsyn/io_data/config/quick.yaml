@@ -1,0 +1,12 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 128
+reasoning: none
+n_synthetic: 3
+subset_size: 2
+n_subsets: 3
+noise_sigma: 0.5
+seed: 42
