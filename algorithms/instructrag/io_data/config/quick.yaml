@@ -1,0 +1,9 @@
+qa: ../input_data/qa.jsonl
+corpus: ../input_data/corpus.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.2
+max_tokens: 400
+reasoning: none
+top_k: 2
