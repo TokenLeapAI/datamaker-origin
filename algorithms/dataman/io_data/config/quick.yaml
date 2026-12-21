@@ -1,0 +1,8 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.0
+max_tokens: 64
+reasoning: none
+keep_ratio: 0.5
