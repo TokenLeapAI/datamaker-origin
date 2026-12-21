@@ -1,0 +1,9 @@
+documents: ../input_data/documents.jsonl
+reference: ../input_data/reference.jsonl
+output_dir: ../output_data
+run_log: run.log
+n_clusters: 3
+iterations: 2
+top_clusters: 2
+tau: 0.0
+seed: 42
