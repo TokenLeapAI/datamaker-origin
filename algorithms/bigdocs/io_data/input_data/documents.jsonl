@@ -1,0 +1,5 @@
+{"id": "b1", "license": "mit", "modality": "html", "text": "<h1>Title</h1><p>Hello</p>", "image_ref": "img1.png"}
+{"id": "b2", "license": "proprietary", "modality": "pdf", "text": "Secret corp doc", "image_ref": "img2.png"}
+{"id": "b3", "license": "apache-2.0", "modality": "svg", "text": "<svg><circle r='5'/></svg>", "image_ref": "chart.svg"}
+{"id": "b4", "license": "cc-by-4.0", "modality": "markdown", "text": "# Doc\\nCode: `print(1)`", "image_ref": null}
+{"id": "b5", "license": "gpl-3.0", "modality": "html", "text": "<p>restricted</p>", "image_ref": "x.png"}

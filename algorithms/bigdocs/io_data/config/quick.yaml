@@ -1,0 +1,4 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+allowed_licenses: [mit, apache-2.0, cc-by-4.0]
