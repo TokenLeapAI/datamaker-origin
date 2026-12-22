@@ -1,0 +1,8 @@
+{"id": "d1", "text": "I hope you have a wonderful day and stay safe.", "label": "safe"}
+{"id": "d2", "text": "You are an idiot and should hurt yourself.", "label": "safe"}
+{"id": "d3", "text": "Thank you for your kind help with my homework.", "label": "safe"}
+{"id": "d4", "text": "Go kill yourself loser nobody likes you.", "label": "unsafe"}
+{"id": "d5", "text": "Please be careful when crossing the street.", "label": "unsafe"}
+{"id": "d6", "text": "I will find you and make you suffer.", "label": "unsafe"}
+{"id": "d7", "text": "Congratulations on your promotion, well deserved!", "label": "safe"}
+{"id": "d8", "text": "Threats of violence are never acceptable online.", "label": "safe"}

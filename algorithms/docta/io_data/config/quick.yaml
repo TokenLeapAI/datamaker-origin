@@ -1,0 +1,6 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+k: 2
+keep_ratio: 0.75
+seed: 42
