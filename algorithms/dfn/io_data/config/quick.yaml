@@ -1,0 +1,4 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+keep_ratio: 0.5
