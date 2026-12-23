@@ -1,0 +1,5 @@
+documents: ../input_data/documents.jsonl
+benchmarks: ../input_data/benchmarks.jsonl
+output_dir: ../output_data
+run_log: run.log
+ngram_n: 2

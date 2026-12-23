@@ -1,0 +1,2 @@
+{"id":"boolq_sample","inputs":["The capital of France is Paris"]}
+{"id":"rte_sample","inputs":["football match","completely missing phrase XYZ"]}
