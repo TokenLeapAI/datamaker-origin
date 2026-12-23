@@ -1,0 +1,5 @@
+target: ../input_data/target.jsonl
+candidates: ../input_data/candidates.jsonl
+output_dir: ../output_data
+run_log: run.log
+select_k: 2
