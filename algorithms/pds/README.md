@@ -7,7 +7,7 @@ Proxy LLM scores (stand-in for PMP-Solver) → BoW ridge scorer → Gumbel-Top-K
 
 Does **not** train proxy LMs or run full Algorithm 1 on 125B tokens.
 
-See [data_docs/](data_docs/README.md).
+See [data_docs/](data_docs/).
 
 ## Run
 

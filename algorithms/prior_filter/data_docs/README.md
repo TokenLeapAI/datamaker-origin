@@ -1,5 +1,0 @@
-Schemas for prior_filter I/O.
-
-- [config_doc.md](config_doc.md)
-- [input_data_doc.md](input_data_doc.md)
-- [output_data_doc.md](output_data_doc.md)

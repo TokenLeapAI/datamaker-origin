@@ -2,7 +2,7 @@
 
 Lean-like formal→informal NL pairs with dependency order, paraphrase aug, NLI filter.
 
-See [data_docs/](data_docs/README.md).
+See [data_docs/](data_docs/).
 
 ```bash
 export OPENAI_API_KEY=your_key_here

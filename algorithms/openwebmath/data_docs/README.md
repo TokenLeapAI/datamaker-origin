@@ -1,1 +1,0 @@
-# openwebmath data docs

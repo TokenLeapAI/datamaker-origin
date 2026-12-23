@@ -14,7 +14,7 @@ From tiny documents, this project:
 
 It does **not** train Qwen teacher/ref/student models, process The Pile, or run LM eval harnesses.
 
-See [data_docs/](data_docs/README.md) for schemas.
+See [data_docs/](data_docs/) for schemas.
 
 ## Supported tasks
 

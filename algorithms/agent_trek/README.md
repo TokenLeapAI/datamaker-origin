@@ -7,7 +7,7 @@ Pipeline: rule pre-filter → LLM tutorial label → standardize → **LLM-simul
 
 Does **not** run BrowserGym, capture screenshots, train FastText on RedPajama, or fine-tune Qwen agents.
 
-See [data_docs/](data_docs/README.md).
+See [data_docs/](data_docs/).
 
 ## Prerequisites
 
