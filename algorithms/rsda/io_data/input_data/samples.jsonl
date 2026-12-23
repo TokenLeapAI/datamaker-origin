@@ -1,0 +1,5 @@
+{"id": "alpaca_01", "instruction": "Solve the math problem.", "input": "A store sold 12 apples in the morning and 9 in the afternoon. How many apples were sold?", "output": "21"}
+{"id": "alpaca_02", "instruction": "Explain the result with reasoning.", "input": "If a train travels 60 km in 1.5 hours, what is its average speed?", "output": "Speed equals distance divided by time. 60 / 1.5 = 40 km/h. Therefore the average speed is 40 km/h."}
+{"id": "alpaca_03", "instruction": "Rewrite.", "input": "", "output": "ok"}
+{"id": "alpaca_04", "instruction": "Give a short answer.", "input": "Tom has 3 boxes with 4 pencils each. He gives away 5 pencils. How many remain?", "output": "7"}
+{"id": "alpaca_05", "instruction": "asdf qwerty ???", "input": "n/a", "output": "idk lol"}
