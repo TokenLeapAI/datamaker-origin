@@ -1,0 +1,8 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+allowed_licenses: [public_domain, permissive, attribution]
+ngram_n: 3
+dedup_jaccard: 0.8
+rare_domain_threshold: 0.25
+upsample: 2.0
