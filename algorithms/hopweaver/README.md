@@ -139,9 +139,9 @@ python3 run.py --config io_data/config/wiki100k.yaml
 - **`--include-extra-fields`** — include provenance / intermediate fields in output JSONL
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the run log; off by default
 
-Resume: within a run directory, existing `resume_key` rows in each output JSONL are skipped.
+Each invocation writes a fresh `run-<timestamp>/` directory. Inside a run dir, existing `resume_key` rows in each output JSONL are skipped.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

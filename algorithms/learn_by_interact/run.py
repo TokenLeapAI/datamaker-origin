@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Learn-by-interact agent data synthesis (quick run; env stand-in)."""
 from __future__ import annotations
-import argparse, json, logging, re, sys
+import argparse, json, logging, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 _PROJECT=Path(__file__).resolve().parent

@@ -49,7 +49,12 @@ Below is one real path from `quick.yaml` for a GSM8K-style mixture problem, thro
     "math word problems",
     "mathematical word problems",
     "math story problems",
-    "arithmetic word problems"
+    "mathematics word problems",
+    "arithmetic word problems",
+    "story problems in mathematics",
+    "word problems in math",
+    "math word-problem exercises",
+    "mathematical story problems"
   ]
 }
 ```
@@ -142,11 +147,11 @@ python3 run.py --config io_data/config/quick.yaml --print-llm-io
 - **`--include-extra-fields`** — provenance fields in `selected.jsonl`
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the timestamped run log; off by default
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 
-The sample config above is a **smoke fixture** (2 initial samples, 3 passages, tiny vote/score budgets). The paper’s data-generation recipe uses **N = M = 500** samples with a large Wikipedia / WikiHow / Stack Exchange passage pool. To approximate that **data-generation** pipeline (not GRPO training), do the following.
+The sample config above is a **smoke fixture** (2 initial samples, 6 fixture passages with `passage_top_k: 3`, tiny vote/score budgets). The paper’s data-generation recipe uses **N = M = 500** samples with a large Wikipedia / WikiHow / Stack Exchange passage pool. To approximate that **data-generation** pipeline (not GRPO training), do the following.
 
 ### 1. Prepare a full passage corpus
 

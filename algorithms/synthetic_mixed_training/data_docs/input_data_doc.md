@@ -14,9 +14,9 @@ Domain documents used as grounding for synthetic QA and Focal Rewriting AR.
 
 Seeds under `io_data/input_data/`:
 - `quick.jsonl` — quick-run fictional stories (`quick.yaml`)
-- `quality3.jsonl` — 3 QuaLITY articles (`quality3.yaml`; full corpus under `quality/`)
-- `longhealth3.jsonl` — 3 LongHealth cases (`longhealth3.yaml`; full corpus under `longhealth/`)
-- `financebench3.jsonl` — 3 FinanceBench filings (`financebench3.yaml`; corpus under `financebench/`)
+- `quality3.jsonl` — 3 QuaLITY articles (`quality3.yaml`; full QuaLITY corpus is not shipped)
+- `longhealth3.jsonl` — 3 LongHealth cases (`longhealth3.yaml`; full LongHealth corpus is not shipped)
+- `financebench3.jsonl` — 3 FinanceBench filings (`financebench3.yaml`; full FinanceBench corpus is not shipped)
 
 
 ## `fineweb10.jsonl`

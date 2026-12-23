@@ -1,23 +1,27 @@
 # Input data
 
-## documents.jsonl
+## `documents.jsonl`
 
-Each line is a JSON object:
+One JSON object per line.
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| `id` | yes | Unique document id |
-| `text` | yes | Pretraining material text |
-| `source` | no | Corpus tag (default `unknown`) |
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | yes | Unique document id |
+| `text` | string | yes | Pretraining material text |
+| `source` | string | no | Corpus tag (default `unknown`) |
 
-## fewshot/*.jsonl
+Quick fixture: three documents under `io_data/input_data/documents.jsonl` (Wikipedia biography, Linux HOWTO, textbook photosynthesis paragraph).
+
+## `fewshot/*.jsonl`
 
 One file per domain (see `lib/domains.py`). Each line:
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| `original_material` | yes | Example source text |
-| `persona` | yes | Example persona |
-| `question` | yes | Example question |
-| `answer` | yes | Example answer |
-| `domain` | no | Informational; file path selects the domain |
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `original_material` | string | yes | Example source text |
+| `persona` | string | yes | Example persona |
+| `question` | string | yes | Example question |
+| `answer` | string | yes | Example answer |
+| `domain` | string | no | Informational; file path selects the domain |
+
+Quick fixture: truncated domain files under `io_data/input_data/fewshot/`.

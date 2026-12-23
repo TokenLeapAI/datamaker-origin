@@ -11,7 +11,7 @@ io_data/output_data/run-YYYYMMDD-HHMMSS/
 
 ## `synthetic.jsonl`
 
-Filtered WRAP rephrases. Written incrementally (append + flush). Resume skips existing `(source_id, style)` within the same run dir.
+Filtered WRAP rephrases. Written incrementally (append + flush). Each invocation writes a fresh `run-<timestamp>/` directory; inside a run dir, resume skips existing `(source_id, style)`.
 
 **Minimum schema**
 
@@ -36,7 +36,7 @@ Rewritten each successful mix stage. Approximates paper 1:1 real:synthetic by do
 | `text` | Document text |
 | `source_type` | `real` or `synthetic` |
 
-**Extra**: `style` (synthetic rows), `source_id`.
+**Extra** (`--include-extra-fields`): `style` (synthetic rows), `source_id`.
 
 ## `run.log`
 

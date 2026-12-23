@@ -11,7 +11,15 @@ All keys are required. Paths are resolved relative to the config file directory 
 | `bridge_output` | filename | Bridge questions JSONL basename |
 | `comparison_output` | filename | Comparison questions JSONL basename |
 | `run_log` | filename | Run log basename |
-| `prompt_*` | str | Prompt template names under `prompts/` |
+| `prompt_entity_extraction` | str | `entity_extraction` (`prompts/entity_extraction.md`) |
+| `prompt_sub_question` | str | `sub_question` |
+| `prompt_multi_hop_synthesis` | str | `multi_hop_synthesis` |
+| `prompt_bridge_polisher` | str | `bridge_polisher` |
+| `prompt_compare_entity_extraction` | str | `compare_entity_extraction` |
+| `prompt_compare_entity_filter` | str | `compare_entity_filter` |
+| `prompt_compare_query_generator` | str | `compare_query_generator` |
+| `prompt_compare_question_builder` | str | `compare_question_builder` |
+| `prompt_comparison_polisher` | str | `comparison_polisher` |
 | `bridge_count` | int | Target bridge questions (≥0) |
 | `comparison_count` | int | Target comparison questions (≥0) |
 | `max_attempts_multiplier` | int | Attempts = count × this |

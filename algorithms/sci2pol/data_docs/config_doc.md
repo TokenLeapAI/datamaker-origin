@@ -23,4 +23,4 @@ All keys are required. Paths are relative to the config file directory unless ab
 | `polish_max_tokens` | int (≥1) | Polish max tokens |
 | `reasoning` | null / bool / str / int / map | Reasoning control; OpenRouter object or OpenAI `reasoning_effort` (`none` for quick run) |
 | `workers` | int (≥1) | Thread pool size |
-| `random_seed` | int / null | Reserved RNG seed; null → generate at run time |
+| `random_seed` | int / null | Loaded and stored on the config object; the quick-run loop does not currently sample with it |

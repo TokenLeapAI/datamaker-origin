@@ -18,12 +18,25 @@ All keys are required. Paths are relative to the config file directory unless ab
 | `run_log` | filename | Log file name |
 | `n_seeds` | int | Number of fictional event seeds (≥1) |
 | `n_inspiration_words` | int | Words sampled per seed |
-| `year_min` / `year_max` | int | Inclusive year range for seeds |
-| `documents_per_style` | map | Counts per style: `news` / `social` / `encyclopedia` / `corporate` / `blog` |
+| `year_min` | int | Inclusive lower bound of the seed year range |
+| `year_max` | int | Inclusive upper bound of the seed year range (`year_max` ≥ `year_min`) |
+| `documents_per_style` | map | Counts per style: `news` / `social` / `encyclopedia` / `corporate` / `blog` (each ≥ 0; total ≥ 1) |
 | `qa_per_fiction` | int | Short-answer QA pairs requested per fiction |
 | `model` | string | Provider model id (OpenAI / OpenRouter / etc.) |
-| `seed_temperature` … `mcq_temperature` | float | Per-stage temperatures |
-| `seed_max_tokens` … `mcq_max_tokens` | int | Per-stage max generation tokens |
+| `seed_temperature` | float | Seed-generation chat temperature |
+| `fictsheet_temperature` | float | Fictsheet-expansion chat temperature |
+| `fiction_temperature` | float | Fiction-writing chat temperature |
+| `qa_temperature` | float | Fict-QA chat temperature |
+| `attempt_temperature` | float | Blind / informed attempt chat temperature |
+| `grade_temperature` | float | Answer-grade chat temperature |
+| `mcq_temperature` | float | MCQ-distractor chat temperature |
+| `seed_max_tokens` | int | Seed-generation max tokens |
+| `fictsheet_max_tokens` | int | Fictsheet-expansion max tokens |
+| `fiction_max_tokens` | int | Fiction-writing max tokens |
+| `qa_max_tokens` | int | Fict-QA max tokens |
+| `attempt_max_tokens` | int | Blind / informed attempt max tokens |
+| `grade_max_tokens` | int | Answer-grade max tokens |
+| `mcq_max_tokens` | int | MCQ-distractor max tokens |
 | `reasoning` | null/bool/str/int/map | Reasoning control; OpenRouter object or OpenAI `reasoning_effort` |
 | `workers` | int | Reserved concurrency knob (≥1) |
 | `random_seed` | int | RNG seed for word/year sampling |

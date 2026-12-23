@@ -16,6 +16,7 @@ One object per synthesized conversation.
 | `generated_at` | `--include-extra-fields` | UTC ISO timestamp |
 | `switch_turn` | `--include-extra-fields` | `-1` if no hard switch |
 | `ctxs` | `--include-extra-fields` | Cluster passages |
+| `cluster_idx_b` | `--include-extra-fields` | Second cluster index after a topic-switch splice |
 
 ## `samples.jsonl`
 

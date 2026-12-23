@@ -141,7 +141,7 @@ python3 eval_run.py --config io_data/config/eval_quick.yaml --enable-llm --print
 
 Quick config defaults to **objective-only** (no LLM judge calls). `--enable-llm` turns on the 6 LLM-based evaluators. `--self-grade` scores each gold `answer` against itself.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

@@ -26,7 +26,12 @@ All keys are required. Paths are relative to the config file unless absolute. Ou
 | `max_chunks` | int | `6` | Cap passages |
 | `top_k` | int | `3` | BM25 passages |
 | `passage_char_limit` | int | `1024` | Truncate context in prompt |
-| `prompt_*` | str | template names | Must match `prompts/*.md` |
+| `prompt_keyword_extraction` | str | `keyword_extraction` | `prompts/keyword_extraction.md` |
+| `prompt_pattern_generation` | str | `pattern_generation` | `prompts/pattern_generation.md` |
+| `prompt_sample_generation` | str | `sample_generation` | `prompts/sample_generation.md` |
+| `prompt_harder_sample` | str | `harder_sample` | `prompts/harder_sample.md` |
+| `prompt_simpler_sample` | str | `simpler_sample` | `prompts/simpler_sample.md` |
+| `prompt_llm_judge_comparison` | str | `llm_judge_comparison` | `prompts/llm_judge_comparison.md` |
 | `model` | str | `qwen/qwen3.5-flash-02-23` | Generator |
 | `base_model` | str | same | Difficulty scorer |
 | `generation_temperature` | float | `1.0` | Sample gen |

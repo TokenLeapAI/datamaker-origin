@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """LLM-CARe: Critic–Adviser–Reviser cyclic refinement for synthetic EMR corpus (quick run)."""
 from __future__ import annotations
-import argparse, json, logging, re, sys
+import argparse, json, logging, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,7 +34,7 @@ def make_client():
 def log_io(kind,name,text,enabled):
     if enabled: logger.info("=== %s %s BEGIN ===\n%s\n=== %s %s END ===", name.upper(), kind, text, name.upper(), kind)
 
-def chat(client,*,config,prompt,prompt_name,temperature,max_tokens,print_llm_io,parse_fn):
+def chat(client,*,config,prompt,prompt_name,temperature,max_tokens,print_llm_io,parse_fn,**_ignored):
     last=None
     for attempt in range(1,_ATTEMPTS+1):
         log_io("PROMPT",prompt_name,prompt,print_llm_io)

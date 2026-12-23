@@ -126,7 +126,7 @@ python3 run.py --config io_data/config/quick.yaml --print-llm-io
 
 A failed model call or unparseable reply is retried once. A second failure is logged and that document or pair is skipped. Scores below the threshold and heuristic-cleaning rejects go to `rejected.jsonl` and do not count as generation failures. Exit code is 1 when nothing is kept or any generation failure occurred.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

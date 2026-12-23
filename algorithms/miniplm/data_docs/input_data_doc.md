@@ -1,10 +1,12 @@
 # Input data
 
-`io_data/input_data/documents.jsonl` — one JSON object per line:
+## `documents.jsonl`
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Document id |
-| `text` | string | Raw pre-training text |
+One JSON object per line.
 
-Minimal fixture has 8 short docs (mix of clean LM prose and noisy/spam text).
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | yes | Stable document id |
+| `text` | string | yes | Raw pretraining text (`{text}` in the teacher prompt) |
+
+Quick fixture: eight short docs under `io_data/input_data/documents.jsonl` (`d1`–`d8`) mixing clean LM / distillation prose with spam, repetition, lorem, and malformed fragments.

@@ -34,7 +34,7 @@ def make_client():
 def log_io(kind,name,text,enabled):
     if enabled: logger.info("=== %s %s BEGIN ===\n%s\n=== %s %s END ===", name.upper(), kind, text, name.upper(), kind)
 
-def chat(client,*,config,prompt,prompt_name,temperature,max_tokens,print_llm_io,parse_fn):
+def chat(client,*,config,prompt,prompt_name,temperature,max_tokens,print_llm_io,parse_fn,**_ignored):
     last=None
     for attempt in range(1,_ATTEMPTS+1):
         log_io("PROMPT",prompt_name,prompt,print_llm_io)

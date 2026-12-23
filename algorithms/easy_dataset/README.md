@@ -146,9 +146,9 @@ To chain after DOCX or PDF parse, point `documents` in a synthesis YAML at the p
 - **`--include-extra-fields`** — provenance fields in synthesis output (or `judge_raw` in eval)
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the run log; off by default
 
-Resume: within a run dir, existing QA / eval `id` values are skipped.
+Each invocation writes a fresh `run-<timestamp>/` directory. Inside a run dir, existing QA / eval `id` values are skipped.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

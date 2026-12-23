@@ -150,10 +150,10 @@ python3 evaluate.py --config io_data/config/eval_quick.yaml --print-llm-io
 
 Writes `eval_mtr.json` / `eval_mtr.jsonl` under `io_data/output_data/`.
 
-- **`--include-extra-fields`** — include `model`, `generated_at`, `ctxs`, `switch_turn` in synthesis JSONL
+- **`--include-extra-fields`** — include `model`, `generated_at`, `ctxs`, `switch_turn`, and `cluster_idx_b` in synthesis JSONL
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the run log; off by default
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

@@ -36,7 +36,7 @@ Below is one real path from `quick.yaml` for source `book_patricians_excerpt`, t
 
 ### 2. Hierarchical split
 
-With `small_chunk_tokens: 80` and `medium_chunk_tokens: 240`, the short fixture fits in one medium chunk with one small chunk (whitespace-token stand-in for the paper’s 4K / 12K tokenizer split).
+With `small_chunk_tokens: 80` and `medium_chunk_tokens: 240`, the 132-token fixture fits in one medium chunk that splits into two small chunks of 80 and 52 whitespace tokens (stand-in for the paper’s 4K / 12K tokenizer split).
 
 ### 3. Hierarchical summarization → global summary
 
@@ -113,7 +113,7 @@ export OPENAI_API_KEY=your_key_here
 
 ## Run
 
-From `hierarchical_synth/`:
+From `hierarchical_synth/`, pick the sample config. Each run writes under a new `io_data/output_data/run-<timestamp>/` directory.
 
 ```bash
 # Tiny smoke test (2 short book fixtures)
@@ -129,9 +129,9 @@ python3 run.py --config io_data/config/quick.yaml --print-llm-io
 - **`--include-extra-fields`** — provenance fields (`model`, `generated_at`, counts, summaries) in outputs
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the timestamped run log; off by default
 
-Resume: within a run dir, skips document ids already present in `per_doc_qa.jsonl`.
+Each invocation writes a fresh `run-<timestamp>/` directory. Inside a run dir, generation skips document ids already present in `per_doc_qa.jsonl`.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

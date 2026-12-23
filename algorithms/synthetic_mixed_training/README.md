@@ -145,13 +145,17 @@ python3 run.py --config io_data/config/financebench3.yaml
 # LongHealth clinical cases (3 docs)
 python3 run.py --config io_data/config/longhealth3.yaml
 
+# Include provenance fields on mixed_training.jsonl (source_id, question, …)
+python3 run.py --config io_data/config/quick.yaml --include-extra-fields
+
 # Optional: print full LLM prompts and responses to stdout and the run log
 python3 run.py --config io_data/config/quick.yaml --print-llm-io
 ```
 
+- **`--include-extra-fields`** — extra fields on `mixed_training.jsonl` (`source_id`, `question`, `strategy`, `query`, metadata, `model`, `generated_at`)
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the timestamped run log; off by default
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

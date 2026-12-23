@@ -134,7 +134,7 @@ python3 run.py --config io_data/config/quick.yaml --print-llm-io
 
 Resume: existing corpus `id`s in the **current** run dir are skipped (fresh run dir each invocation).
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

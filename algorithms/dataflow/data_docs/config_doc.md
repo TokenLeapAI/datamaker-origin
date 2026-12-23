@@ -22,7 +22,7 @@ Every YAML must list **all** keys for its pipeline (unknown/missing keys raise).
 
 ## `text_sft_quick.yaml`
 
-`mode` (`condor`\|`seed`\|`filter`), `documents`, `corpus`, `sft_input`, `condor_tags`, optional pins `condor_topic`/`condor_domain`/`condor_theme`/`condor_task` (`null` = sample), Condor/Alpagasus/seed prompt keys, `num_samples` (`>= 3`), `use_task_diversity`, `apply_alpagasus`, `alpagasus_min_score`/`max_score`, `min_instruction_chars`, `min_output_chars` (+ common).
+`mode` (`condor`\|`seed`\|`filter`), `documents`, `corpus`, `sft_input`, `condor_tags`, optional pins `condor_topic` / `condor_domain` / `condor_theme` / `condor_task` (`null` = sample), `prompt_condor_question`, `prompt_condor_answer`, `prompt_condor_critique`, `prompt_condor_refine`, `prompt_alpagasus`, `prompt_sft_seed`, `num_samples` (`>= 3`), `use_task_diversity`, `apply_alpagasus`, `alpagasus_min_score`, `alpagasus_max_score`, `min_instruction_chars`, `min_output_chars` (+ common).
 
 ## `reasoning_quick.yaml`
 
@@ -34,4 +34,4 @@ Every YAML must list **all** keys for its pipeline (unknown/missing keys raise).
 
 ## `agentic_rag_quick.yaml`
 
-`rag_docs`, seven `prompt_rag_*` keys, `max_question`, `max_per_task`, `compute_token_f1` (+ common).
+`rag_docs`, `prompt_rag_identifier`, `prompt_rag_conclusion`, `prompt_rag_question`, `prompt_rag_clean_qa`, `prompt_rag_answer`, `prompt_rag_recall_score`, `prompt_rag_golden_doc_answer`, `max_question`, `max_per_task`, `compute_token_f1` (+ common).

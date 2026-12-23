@@ -138,7 +138,7 @@ Resume: existing `id`s in the **current** run dir’s `medsyn_vqa.jsonl` are ski
 
 Image binaries are not shipped under `io_data/input_data/`. Missing paths are skipped at attach time; for caption/context-only smoke tests set `ignore_image: true` in the YAML. For multimodal runs, place files at the `image_paths` listed in `figures.jsonl` (or absolute paths).
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

@@ -24,6 +24,8 @@ Same keys as pairs, plus `response` (explained answer text).
 | `source_id` | Source document id |
 | `strategy_index` | Index within the document |
 | `strategy` | Learning strategy text |
+| `doc_name` / `company` / `author` | Metadata copies |
+| `model` / `generated_at` | Provenance |
 
 ### `focal_ar_docs.jsonl`
 
@@ -34,6 +36,8 @@ Same keys as pairs, plus `response` (explained answer text).
 | `strategy` | Strategy used |
 | `query` | Focal question |
 | `synthetic_document` | Rewritten document text |
+| `doc_name` / `company` / `author` | Metadata copies |
+| `model` / `generated_at` | Provenance |
 
 ## Final: `mixed_training.jsonl`
 
@@ -51,4 +55,4 @@ Same keys as pairs, plus `response` (explained answer text).
 
 ## Logs
 
-Timestamped files matching `run-<YYYYMMDD-HHMMSS>.log` under `io_data/output_data/`.
+Each sample writes under `io_data/output_data/<sample>/`. Run logs are timestamped as `run-<YYYYMMDD-HHMMSS>.log` next to that sample’s JSONL files.

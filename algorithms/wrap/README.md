@@ -89,7 +89,7 @@ export OPENAI_API_KEY=your_key_here
 
 ## Run
 
-From `wrap/`:
+From `wrap/`, pick the sample config. Each run writes under a new `io_data/output_data/run-<timestamp>/` directory.
 
 ```bash
 # Tiny smoke test (3 short C4-style fixtures)
@@ -111,9 +111,9 @@ python3 eval_analysis.py --config io_data/config/analysis_quick.yaml
 - **`--include-extra-fields`** — provenance fields (`model`, `generated_at`, `source_text`) in outputs
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the timestamped run log; off by default
 
-Resume: within a run dir, skips existing `(source_id, style)` pairs already present in `synthetic.jsonl`.
+Each invocation writes a fresh `run-<timestamp>/` directory. Inside a run dir, rephrase skips `(source_id, style)` pairs already present in `synthetic.jsonl`.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 

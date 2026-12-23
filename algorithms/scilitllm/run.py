@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SciLitLLM CPT/SFT data curation (quick run)."""
 from __future__ import annotations
-import argparse, json, logging, re, sys
+import argparse, json, logging, os, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 _PROJECT=Path(__file__).resolve().parent

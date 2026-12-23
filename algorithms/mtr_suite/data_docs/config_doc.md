@@ -52,7 +52,7 @@ All keys required. Paths relative to the config file unless absolute.
 | `prompt_judge_evidence_completeness` | name | `judge_evidence_completeness` | Discriminability |
 | `prompt_judge_answer_faithfulness` | name | `judge_answer_faithfulness` | Answer Faithfulness |
 | `prompt_judge_answer_quality` | name | `judge_answer_quality` | Answer Quality |
-| `sample_size` | int/null | `null` | Subsample size (`null` = all) |
+| `sample_size` | int/null | `1` | Subsample size (`null` = all) |
 | `judge_models` | list[str] | 2 provider model ids | Ensemble judges |
 | `judge_temperature` | float | `0.0` | Judge sampling temperature |
 | `max_tokens` | int | `512` | Judge max tokens |

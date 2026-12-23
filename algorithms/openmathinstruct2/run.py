@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OpenMathInstruct-2 style math instruction synthesis (quick run)."""
 from __future__ import annotations
-import argparse, logging, re, sys
+import argparse, logging, os, re, sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path

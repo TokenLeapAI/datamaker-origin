@@ -168,7 +168,7 @@ Shared flags:
 
 Resume: existing output `id`s in the **current** run dir are skipped (fresh run dir each invocation). Per-record failures are skipped; exit `1` if any failures remain after partial success.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale / upstream run
 

@@ -89,9 +89,9 @@ python3 run.py --config io_data/config/quick.yaml --print-llm-io
 - **`--include-extra-fields`** — provenance fields in JSONL outputs
 - **`--print-llm-io`** — print full LLM prompts and responses to stdout and the run log; off by default
 
-Resume: within a run dir, skips existing `(source_id, strategy_index)` pairs already present in `synthetic.jsonl`.
+Each invocation writes a fresh `run-<timestamp>/` directory. Inside a run dir, instantiation skips `(source_id, strategy_index)` pairs already present in `synthetic.jsonl`.
 
-For YAML config keys, input schemas, and output formats, see [data_docs/](data_docs/).
+For YAML config keys, input schemas, output formats, and when to use this pipeline, see [data_docs/](data_docs/).
 
 ## Full paper-scale run
 
