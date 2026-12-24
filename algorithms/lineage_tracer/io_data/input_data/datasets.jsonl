@@ -1,0 +1,5 @@
+{"id": "org/toy-sft-mix", "name": "Toy SFT Mix", "release_date": "2024-03", "domain": "General", "available": true, "docs": "Toy SFT Mix aggregates Stanford Alpaca and GSM8K. Evaluation uses MMLU only. ```python\nprint('ignore')\n```"}
+{"id": "tatsu-lab/alpaca", "name": "Stanford Alpaca", "release_date": "2023-03", "domain": "General", "available": true, "docs": "Alpaca is distilled from text-davinci-003 using self-instruct seeds. No public parent instruction corpus is released."}
+{"id": "openai/gsm8k", "name": "GSM8K", "release_date": "2021-10", "domain": "Math", "available": true, "docs": "GSM8K is an original grade-school math word problem dataset created by human writers."}
+{"id": "legacy/old-qa", "name": "Old QA", "release_date": "2018-01", "domain": "General", "available": true, "docs": "A 2018 QA dump that should be filtered by the 2020 cutoff."}
+{"id": "org/wiki-dump", "name": "Wiki Dump", "release_date": "2022-01", "domain": "Other", "available": true, "docs": "Raw Wikipedia passages, not QA instruction data.", "format": "non-qa"}

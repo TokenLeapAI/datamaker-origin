@@ -1,0 +1,7 @@
+{"id": "a1", "dataset_id": "tatsu-lab/alpaca", "instruction": "Name three primary colors.", "input": "", "output": "Red, blue, and yellow."}
+{"id": "a2", "dataset_id": "tatsu-lab/alpaca", "instruction": "Name three primary colors.", "input": "", "output": "The primary colors are red, blue, and yellow."}
+{"id": "a3", "dataset_id": "tatsu-lab/alpaca", "instruction": "Hi", "input": "", "output": "Hello"}
+{"id": "g1", "dataset_id": "openai/gsm8k", "instruction": "Solve the math problem.", "input": "A box has 4 red balls and 5 blue balls. How many balls are there?", "output": "4 + 5 = 9"}
+{"id": "g2", "dataset_id": "openai/gsm8k", "instruction": "Solve the math problem.", "input": "Tom has 3 bags with 4 apples each. How many apples?", "output": "3 * 4 = 12"}
+{"id": "m1", "dataset_id": "org/toy-sft-mix", "instruction": "Name three primary colors.", "input": "", "output": "Red, blue, yellow."}
+{"id": "w1", "dataset_id": "org/wiki-dump", "instruction": "Wikipedia passage about rivers.", "input": "", "output": "A river is a natural flowing watercourse."}
