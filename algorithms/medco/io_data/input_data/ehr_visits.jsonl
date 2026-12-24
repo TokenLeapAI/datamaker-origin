@@ -1,0 +1,10 @@
+{"patient_id": "p1", "visit_id": "p1_v1", "visit_index": 1, "codes": ["dx:108", "dx:98", "rx:C09AA", "dx:108"]}
+{"patient_id": "p1", "visit_id": "p1_v2", "visit_index": 2, "codes": ["dx:108", "rx:C09AA"]}
+{"patient_id": "p2", "visit_id": "p2_v1", "visit_index": 1, "codes": ["dx:108", "dx:98", "rx:C09AA"]}
+{"patient_id": "p2", "visit_id": "p2_v2", "visit_index": 2, "codes": ["dx:108", "rx:C09AA"]}
+{"patient_id": "p3", "visit_id": "p3_v1", "visit_index": 1, "codes": ["dx:49", "rx:A10BA"]}
+{"patient_id": "p3", "visit_id": "p3_v2", "visit_index": 2, "codes": ["dx:49", "rx:A10BA"]}
+{"patient_id": "p4", "visit_id": "p4_v1", "visit_index": 1, "codes": ["dx:108", "px:45", "rx:C09AA"]}
+{"patient_id": "p4", "visit_id": "p4_v2", "visit_index": 2, "codes": ["dx:108", "rx:C09AA"]}
+{"patient_id": "p5", "visit_id": "p5_v1", "visit_index": 1, "codes": ["dx:98"]}
+{"patient_id": "p5", "visit_id": "p5_v2", "visit_index": 2, "codes": ["dx:259"]}

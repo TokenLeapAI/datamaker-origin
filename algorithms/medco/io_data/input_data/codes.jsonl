@@ -1,0 +1,7 @@
+{"id": "dx:108", "type": "dx", "name": "Congestive heart failure; nonhypertensive", "parent_id": "7", "parent_name": "Diseases of the circulatory system"}
+{"id": "dx:98", "type": "dx", "name": "Essential hypertension", "parent_id": "7", "parent_name": "Diseases of the circulatory system"}
+{"id": "dx:49", "type": "dx", "name": "Diabetes mellitus without complication", "parent_id": "3", "parent_name": "Endocrine, nutritional, and metabolic diseases"}
+{"id": "rx:C09AA", "type": "rx", "name": "ACE inhibitors, plain", "parent_id": "C09A", "parent_name": "ACE inhibitors, plain"}
+{"id": "rx:A10BA", "type": "rx", "name": "Biguanides", "parent_id": "A10B", "parent_name": "Blood glucose lowering drugs, excl. insulins"}
+{"id": "px:45", "type": "px", "name": "Percutaneous transluminal coronary angioplasty (PTCA)", "parent_id": "7", "parent_name": "Operations on the cardiovascular system"}
+{"id": "dx:259", "type": "dx", "name": "Residual codes; unclassified", "parent_id": "18", "parent_name": "Symptoms, signs, and ill-defined conditions"}
