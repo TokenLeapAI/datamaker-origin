@@ -1,0 +1,13 @@
+english: ../input_data/english.jsonl
+noisy: ../input_data/noisy.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.0
+max_tokens: 1024
+reasoning: none
+target_lang: Swahili
+max_tokens_doc: 512
+keep_fraction: 0.5
+promote_k: 1
+ngram_max: 3
