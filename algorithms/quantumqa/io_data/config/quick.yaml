@@ -1,0 +1,10 @@
+sources: ../input_data/sources.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.2
+max_tokens: 2048
+reasoning: none
+dedup_cosine: 0.85
+hitl_tau: 0.05
+topics_per_seed: 1
