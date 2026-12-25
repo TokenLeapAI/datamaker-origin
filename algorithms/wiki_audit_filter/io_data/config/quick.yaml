@@ -1,0 +1,10 @@
+articles: ../input_data/articles.jsonl
+wiki_mappings: ../input_data/wiki_mappings.json
+output_dir: ../output_data
+run_log: run.log
+jaccard_threshold: 0.85
+minhash_perms: 64
+n_shingles: 1
+kmeans_k: 4
+kmeans_iters: 12
+seed: 0

@@ -1,0 +1,6 @@
+{
+  "ceb": {"alpha3": "ceb", "scripts": ["Latn"], "language": "Cebuano"},
+  "yo": {"alpha3": "yor", "scripts": ["Latn"], "language": "Yoruba"},
+  "chr": {"alpha3": "chr", "scripts": ["Cher"], "language": "Cherokee"},
+  "de": {"alpha3": "deu", "scripts": ["Latn"], "language": "German"}
+}
