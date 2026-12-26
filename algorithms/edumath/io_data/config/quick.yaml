@@ -1,0 +1,14 @@
+seeds: ../input_data/seeds.jsonl
+asdiv: ../input_data/asdiv.jsonl
+targets: ../input_data/targets.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+gen_temperature: 1.0
+judge_temperature: 0.0
+max_tokens: 1536
+reasoning: none
+fewshot_k: 2
+max_gen_attempts: 2
+interest: dinosaurs
+random_seed: 7
