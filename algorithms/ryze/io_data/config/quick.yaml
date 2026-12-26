@@ -1,0 +1,11 @@
+documents: ../input_data/documents.jsonl
+forbidden: ../input_data/forbidden.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.0
+max_tokens: 2048
+reasoning: none
+questions_per_paper: 2
+weak_category: FigQA
+min_text_length: 50
