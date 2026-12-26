@@ -1,0 +1,14 @@
+instructions: ../input_data/instructions.jsonl
+bench: ../input_data/bench.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 2048
+reasoning: none
+retention: 0.9
+sim_threshold: 0.85
+min_difficulty: 5
+max_difficulty: 9
+n_responses: 2
+random_seed: 7

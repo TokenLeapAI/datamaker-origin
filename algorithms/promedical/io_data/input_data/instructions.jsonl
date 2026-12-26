@@ -1,0 +1,5 @@
+{"id": "medqa_acs", "source": "MedQA", "instruction": "A 58-year-old man has sudden crushing chest pain radiating to the left arm, diaphoresis, and ST elevation in leads II, III, and aVF. What is the most likely diagnosis and immediate next management priority?"}
+{"id": "medqa_acs_dup", "source": "MedInstruct-52k", "instruction": "A 58-year-old man develops sudden crushing chest pain radiating to the left arm with diaphoresis and ST elevation in II, III, and aVF. What is the most likely diagnosis and the immediate management priority?"}
+{"id": "trivial_bp", "source": "MedQuad", "instruction": "What does the abbreviation BP stand for in vital signs?"}
+{"id": "drug_warfarin", "source": "Medical-Instruction-120k", "instruction": "A patient stable on warfarin starts trimethoprim-sulfamethoxazole for a UTI. Explain the interaction risk and what monitoring change is required."}
+{"id": "lab_hyperkalemia", "source": "PubMedQA", "instruction": "A hemolyzed sample reports potassium 6.4 mmol/L, but the ECG is normal and the patient is asymptomatic. How should the laboratory result be interpreted and what follow-up is appropriate?"}
