@@ -1,0 +1,3 @@
+{"id": "seed-1", "concepts": ["bicycle", "ride", "street"], "references": ["A man rides a bicycle down the street."]}
+{"id": "seed-2", "concepts": ["dog", "catch", "frisbee"], "references": ["The dog leaps to catch the frisbee."]}
+{"id": "seed-3", "concepts": ["chef", "chop", "onion"], "references": ["The chef chops an onion on the cutting board."]}

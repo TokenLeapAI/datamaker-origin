@@ -1,0 +1,16 @@
+seeds: ../input_data/seeds.jsonl
+fewshot: ../input_data/fewshot.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 1.0
+max_tokens: 512
+reasoning: none
+num_to_add: 1
+n_candidates: 2
+fewshot_k: 2
+max_words: 22
+quality_threshold: 4
+local_k: 2
+final_k: 4
+random_seed: 7
