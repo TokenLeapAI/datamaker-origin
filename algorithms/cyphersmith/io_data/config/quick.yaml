@@ -1,0 +1,9 @@
+schemas: ../input_data/schemas.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+max_tokens: 2048
+score_max_tokens: 512
+reasoning: none
+n_examples: 3
+random_seed: 7
