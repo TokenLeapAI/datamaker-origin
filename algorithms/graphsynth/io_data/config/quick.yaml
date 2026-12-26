@@ -1,0 +1,15 @@
+kg: ../input_data/kg.json
+schema: ../input_data/schema.json
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 1024
+reasoning: none
+n_samples: 3
+mh_steps: 24
+sample_temp: 1.5
+beta: 1.0
+gamma: 0.5
+max_resample: 2
+random_seed: 7

@@ -1,0 +1,35 @@
+{
+  "entities": [
+    "Viral Pneumonia",
+    "Influenza",
+    "Asthma",
+    "Airborne Droplets",
+    "Diffused Wheezing",
+    "Tachypnea",
+    "Oseltamivir",
+    "Inhaled Corticosteroid"
+  ],
+  "attributes": [
+    "infectious",
+    "respiratory",
+    "chronic",
+    "acute",
+    "viral"
+  ],
+  "entity_attributes": {
+    "Viral Pneumonia": ["infectious", "respiratory", "acute", "viral"],
+    "Influenza": ["infectious", "respiratory", "acute", "viral"],
+    "Asthma": ["respiratory", "chronic"]
+  },
+  "triples": [
+    ["Viral Pneumonia", "transmission", "Airborne Droplets"],
+    ["Viral Pneumonia", "lung_sounds", "Diffused Wheezing"],
+    ["Viral Pneumonia", "breathing", "Tachypnea"],
+    ["Influenza", "transmission", "Airborne Droplets"],
+    ["Influenza", "treated_with", "Oseltamivir"],
+    ["Asthma", "breathing", "Tachypnea"],
+    ["Asthma", "treated_with", "Inhaled Corticosteroid"]
+  ],
+  "exclusive_groups": [["acute", "chronic"]],
+  "functional_relations": ["transmission", "treated_with"]
+}
