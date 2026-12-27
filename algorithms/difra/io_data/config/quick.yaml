@@ -1,0 +1,11 @@
+contexts: ../input_data/contexts.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 1024
+reasoning: none
+n_qa: 2
+top_topics: 3
+top_keywords: 5
+seed: 7
