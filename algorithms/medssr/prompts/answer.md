@@ -1,0 +1,2 @@
+You are a professional medical expert to answer the # Question. Please first think step-by-step and then answer the question (only one option can be chosen). Your responses will be used for research purposes only, so please have a definite answer and keep your response complete. Please format the final answer at the end of your response as: The answer is [LETTER]. Example: "The answer is A".
+Question: {question}
