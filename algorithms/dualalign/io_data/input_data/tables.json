@@ -1,0 +1,75 @@
+{
+  "age": [
+    {"value": "72", "weight": 0.3},
+    {"value": "79", "weight": 0.5},
+    {"value": "86", "weight": 0.2}
+  ],
+  "sex": [
+    {"value": "female", "weight": 0.65},
+    {"value": "male", "weight": 0.35}
+  ],
+  "race": [
+    {"value": "White", "weight": 0.6},
+    {"value": "Black", "weight": 0.2},
+    {"value": "Hispanic", "weight": 0.2}
+  ],
+  "risk_factors": [
+    {"name": "hypertension", "prevalence": 0.55},
+    {"name": "diabetes", "prevalence": 0.25},
+    {"name": "family history of dementia", "prevalence": 0.2},
+    {"name": "depression", "prevalence": 0.18},
+    {"name": "housing instability", "prevalence": 0.08}
+  ],
+  "years": [-8, -4, -1],
+  "visit_types": {
+    "early": [
+      {"value": "primary care", "weight": 0.8},
+      {"value": "emergency", "weight": 0.2}
+    ],
+    "mid": [
+      {"value": "primary care", "weight": 0.55},
+      {"value": "neurology", "weight": 0.25},
+      {"value": "psychiatry", "weight": 0.2}
+    ],
+    "late": [
+      {"value": "memory clinic", "weight": 0.4},
+      {"value": "neurology", "weight": 0.35},
+      {"value": "primary care", "weight": 0.25}
+    ]
+  },
+  "keyword_count": {"early": 1, "mid": 1.5, "late": 2},
+  "category_prop": {
+    "early": [
+      {"value": "memory", "weight": 0.5},
+      {"value": "neuropsychiatric", "weight": 0.3},
+      {"value": "physiological", "weight": 0.2}
+    ],
+    "mid": [
+      {"value": "memory", "weight": 0.35},
+      {"value": "assistance", "weight": 0.25},
+      {"value": "neuropsychiatric", "weight": 0.25},
+      {"value": "speech", "weight": 0.15}
+    ],
+    "late": [
+      {"value": "memory", "weight": 0.25},
+      {"value": "assistance", "weight": 0.3},
+      {"value": "neuropsychiatric", "weight": 0.25},
+      {"value": "physiological", "weight": 0.2}
+    ]
+  },
+  "lexicon": {
+    "speech": ["word-finding difficulty", "impaired comprehension"],
+    "memory": ["forgetfulness", "memory loss", "misplacing items"],
+    "learning": ["impaired attention", "executive dysfunction"],
+    "assistance": ["needs help with finances", "difficulty with medications"],
+    "physiological": ["gait instability", "sleep disturbance"],
+    "neuropsychiatric": ["apathy", "agitation", "anxiety"]
+  },
+  "annotation_labels": [
+    "cognitive impairment",
+    "concerns raised by others",
+    "functional impairment",
+    "physiological changes",
+    "neuropsychiatric symptoms"
+  ]
+}
