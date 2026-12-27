@@ -1,0 +1,14 @@
+seeds: ../input_data/seeds.jsonl
+probe: ../input_data/probe.jsonl
+benchmark: ../input_data/benchmark.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.6
+refine_temperature: 0.1
+max_tokens: 4096
+reasoning: none
+n_expand: 1
+sim_threshold: 0.6
+ngram: 10
+seed: 7
