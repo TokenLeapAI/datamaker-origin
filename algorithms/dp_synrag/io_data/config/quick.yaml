@@ -1,0 +1,19 @@
+documents: ../input_data/private_docs.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.2
+max_tokens: 512
+reasoning: none
+keywords_k: 4
+clusters_r: 3
+overlap_l: 2
+retrieve_k: 2
+synth_tokens: 40
+tau: 1.0
+clip_c: 2.0
+sigma_h: 0.4
+sigma_mu: 0.2
+eps_theta: 0.4
+task: Identify the fictitious disease name and recommended treatment from the synthetic medical note.
+seed: 7
