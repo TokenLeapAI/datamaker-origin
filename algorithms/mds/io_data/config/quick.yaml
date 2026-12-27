@@ -1,0 +1,14 @@
+dialogues: ../input_data/dialogues.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.0
+max_tokens: 512
+reasoning: none
+n_clusters: 2
+retain_ratio: 0.5
+min_keep_per_cluster: 1
+lambda_mmr: 0.5
+tau_form: 1.0
+budget: 4
+seed: 7
