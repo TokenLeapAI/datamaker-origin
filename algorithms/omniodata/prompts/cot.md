@@ -1,0 +1,23 @@
+Produce a seven-step reasoning chain that maps the question to an OData query.
+Steps: requirement analysis, entity set identification, predicate determination, property selection, expansion planning, query construction, syntactic validation.
+
+SCHEMA:
+{schema}
+
+QUESTION:
+{question}
+
+GOLD QUERY:
+{query}
+
+Return exactly:
+<think>
+1. ...
+2. ...
+3. ...
+4. ...
+5. ...
+6. ...
+7. ...
+</think>
+<answer>/EntitySet?...</answer>
