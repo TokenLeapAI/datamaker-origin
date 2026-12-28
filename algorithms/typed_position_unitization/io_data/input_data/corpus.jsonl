@@ -1,0 +1,8 @@
+{"id": "g1", "split": "gold", "text": "The NF-kappa B protein binds the interleukin-2 promoter in activated T cells.", "spans": [{"start": 4, "end": 14, "type": "protein", "text": "NF-kappa B"}, {"start": 33, "end": 46, "type": "DNA", "text": "interleukin-2"}, {"start": 69, "end": 76, "type": "cell type", "text": "T cells"}]}
+{"id": "g2", "split": "gold", "text": "Human immunodeficiency virus type 1 RNA was detected in the Jurkat cell line after stimulation.", "spans": [{"start": 0, "end": 39, "type": "RNA", "text": "Human immunodeficiency virus type 1 RNA"}, {"start": 60, "end": 76, "type": "cell line", "text": "Jurkat cell line"}]}
+{"id": "g3", "split": "gold", "text": "Expression of the p53 protein increased in irradiated fibroblasts.", "spans": [{"start": 18, "end": 29, "type": "protein", "text": "p53 protein"}, {"start": 54, "end": 65, "type": "cell type", "text": "fibroblasts"}, {"start": 0, "end": 10, "type": "protein", "text": "Expression", "discontinuous": true}]}
+{"id": "g4", "split": "gold", "text": "No coding sequence was recovered from the control sample.", "spans": []}
+{"id": "g5", "split": "gold", "text": "The assay failed and no biological material remained.", "spans": []}
+{"id": "m1", "split": "mass", "text": "Interferon gamma activated the STAT1 protein in macrophages.", "positions": [{"index": 33, "type": "protein"}, {"index": 50, "type": "cell type"}]}
+{"id": "m2", "split": "mass", "text": "The BRCA1 DNA repair gene was sequenced from the HeLa cell line.", "positions": [{"index": 6, "type": "DNA"}, {"index": 52, "type": "cell line"}]}
+{"id": "u1", "split": "unlabeled", "text": "Tumor necrosis factor alpha induced apoptosis in cultured hepatocytes.", "spans": []}
