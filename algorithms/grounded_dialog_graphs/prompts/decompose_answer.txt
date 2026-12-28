@@ -1,0 +1,14 @@
+You will be given the raw text of a question and answer from a forum site. You are to split and rephrase the answer text into a sequence of statements with the following constraints:
+- The statements should cover all of the information from the original answer
+- You should not invent any new statements that are not directly stated in the text, even if they are implied/presupposed by the raw answer
+- If there are multiple similar statements, only output a single one. Feel free to combine multiple statements into a single one.
+- If there is a direct quote from some source, do not split it up into multiple statements. Instead, create a single statement that includes the direct quote, and prefix the quoted part with Markdown quotes >.
+Please output a list of statements, where each statement has two fields:
+- The "text" of the statement. The text should be close to the original text, but may be rephrased so it can stand on its own.
+- The "type" of statement. Statements should either be "claim", "anecdote", "meta", "belief", "question".
+
+Question: {question}
+Answer: {answer}
+
+Return JSON only:
+{"statements": [{"text": "...", "type": "claim"}]}

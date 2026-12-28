@@ -1,0 +1,33 @@
+You are helping to create an acyclic directed graph representing information flow in a post from a question answering forum. I will give you a list of nodes, which represent the statements that make up the question and answer. I will also give you a list of directed edges between these nodes that represents the relations between the question and statements in the answer.
+Specifically, a directed edge from node A to node B means that node A should always come before node B in a conversation because the information introduced by node A must be introduced to the common ground prior to the information in node B.
+Edges may use any of the following rhetorical relation labels:
+Answer, After, Before, Motivation, Result, Condition, Manner, Similarity, Contrast, Instantiation, Level_of_Detail, Exception, Substitution, Concession, Excerpt
+I will give you the raw question and answer, the list of nodes in the graph, and a list of edges in the format i -- Relation --> j.
+Then I will give you two lists of new nodes that have yet to be added. Background nodes are concrete, verifiable information about the user's situation. Belief nodes are statements about the user's beliefs or attitude towards the question.
+Return a new list of edges that connects these Background and Belief nodes to the existing graph and to each other.
+
+First, create edges using the rhetorical relations that connect Background and Belief nodes to one another:
+1. Every Background or Belief node should have zero or one parent node.
+2. Nodes may have any number of children.
+
+Next, connect Background and Belief nodes to the existing graph:
+1. A Background or Belief node may have any number of children in the existing graph.
+2. Every edge connecting a background node to a question or answer node should be labeled Background.
+3. Every edge connecting a belief node to a question or answer node should be labeled Belief.
+4. If a Background or Belief node is a parent of some question or answer node, you do not need extra edges to each downstream answer node.
+5. Some Background or Belief nodes are not necessary for any claim. In this case, do not add outgoing edges.
+6. Only use Background and Belief labels for edges connecting those nodes to the existing graph. Edges between background/belief nodes should use the standard rhetorical relations.
+
+Question: {question}
+Plaintext Answer: {answer}
+Nodes:
+{nodes}
+Existing Graph:
+{graph}
+Background:
+{background_nodes}
+Belief:
+{belief_nodes}
+
+Output only the NEW edges, one per line:
+i -- Relation --> j

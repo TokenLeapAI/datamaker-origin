@@ -1,0 +1,12 @@
+You are simulating a user interacting with an AI chatbot. I will give you a transcript of the chat so far, where the last turn is a question asked by the user. The question requires some additional context. Write two turns: the assistant clarifying question, and the user's response that provides that context.
+
+Transcript:
+{transcript}
+Additional Context:
+{background}
+
+Respond with:
+Assistant:
+...
+User:
+...

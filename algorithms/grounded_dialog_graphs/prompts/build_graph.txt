@@ -1,0 +1,34 @@
+You are creating a directed graph representing information flow in a post from a question answering forum. I will give you a list of nodes, which represent the statements that make up the question and answer. You are to create labeled directed edges between nodes. A directed edge from node A to node B means that node A should always come before node B in a conversation because the information introduced by node A must be introduced to the common ground prior to the information in node B.
+
+Edges may use any of the following rhetorical relation labels:
+Answer - a single statement that best answers the parent question.
+After - the child statement happens after the parent statement temporally.
+Before - the child statement precedes the parent statement temporally.
+Motivation - the child statement motivates, justifies, or describes a purpose for the parent statement.
+Result - the child statement is a result of the parent statement.
+Condition - the child statement is a conditional with both an antecedent and a consequent.
+Manner - the child statement describes the manner in which the parent statement should or does occur.
+Similarity - the child statement describes a similar situation to the parent statement.
+Contrast - the child statement describes a contrasting situation to the parent statement.
+Instantiation - the child statement provides a specific example of a general claim made by the parent statement.
+Level_of_Detail - the child statement provides more or less specific information about the parent statement.
+Exception - the child statement presents instances in which the parent statement does not hold.
+Substitution - the child statement presents some alternative to the parent statement.
+Concession - the child statement denies or contradicts some assertion made in the parent statement.
+Excerpt - the child statement provides a quoted excerpt from an external source.
+
+Constraints:
+1. The question node should have exactly one outgoing edge to a node from the answer. This node should be the most important statement in the answer. Label it Answer.
+2. Every other node will be a descendant of this main answer node.
+3. Directed edges should represent information precedence.
+4. Every answer node must have a single parent but may have multiple children.
+
+Question:
+{question}
+Plaintext Answer:
+{answer}
+Nodes:
+{nodes}
+
+Output only edges, one per line, in the format:
+i -- Relation --> j

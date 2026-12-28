@@ -1,0 +1,8 @@
+Decide whether the candidate follow-up target is on-topic for the overall goal of the dialog so far.
+Return JSON only: {"keep": true, "reason": "..."}
+
+Dialog goal / main question: {question}
+Transcript:
+{transcript}
+Candidate target statement: {target}
+Relation: {relation}

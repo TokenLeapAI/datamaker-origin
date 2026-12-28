@@ -1,0 +1,20 @@
+You are constructing a simulated dialog between a user and an AI assistant where the trajectory of dialog turns is guided by the structure of an answer tree. I will give you the transcript of the dialog so far, which ends in a question asked by the user. In addition, I will give you an answer tree with a single top-level node, where each node represents a statement that makes a discrete contribution to the dialog. Edges represent information precedence, where the parent node must be entered into the discourse before the child.
+
+You are to identify the subgraph that is necessary to answer the question by providing a list of node indices. Consider Grice's conversational maxims: you should select all of the nodes which are necessary to answer the stated question comprehensively, but should not select any nodes which are not necessary. Furthermore, you can only select a node if all of its parents are also selected. You may consider the relation label, which often gives clues as to whether the edge should be included. The top-level answer node must be included. Do not automatically include every descendant.
+
+Common reasons that a node would not be necessary include:
+- The node provides a motivation/justification, but the question only asks a "what" or "how" question.
+- The node provides historical context, but the user only cares about a practical, current topic.
+- The node provides a specific example, but the question is general and can be answered without one.
+- The node provides information that was already mentioned earlier in the dialog.
+- The node describes a related situation, but one that is distinct from the situation under discussion.
+
+Transcript:
+{transcript}
+Nodes:
+{nodes}
+Edges:
+{edges}
+
+Return JSON only:
+{"chosen_nodes": [{"idx": "1", "justification": "Top-level answer"}]}

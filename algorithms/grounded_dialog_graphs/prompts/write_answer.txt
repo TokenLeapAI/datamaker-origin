@@ -1,0 +1,18 @@
+I will give you a dialog transcript between an AI assistant and a human user. I will give you a list of statements (distinct discourse contributions) that make up the answer, which you will rewrite to sound more natural in the context of the conversation. You should keep the content the same but may rewrite, combine sentences, and add transitional phrases. You should also omit any of the provided statements if they have already been stated in the dialog transcript.
+For example, given the following:
+User:
+Does my Acura MDX always need premium gas?
+Assistant:
+<Missing>
+Required statements:
+- You may use non-premium gas if necessary
+- Using non-premium gas can damage the engine over time
+You should respond with:
+Using non-premium gas can be damaging to your engine over time. However, if necessary, it's fine to use non-premium gas.
+Please respond only with the answer. The real transcript and statements are below.
+
+{transcript}
+Assistant:
+<Missing>
+Required statements:
+{answer_statements}

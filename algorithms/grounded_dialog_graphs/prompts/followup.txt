@@ -1,0 +1,50 @@
+I will give you a dialog transcript between an AI assistant and a human user. The dialog will end with a missing user turn that you are guessing. I will give you a short bullet-point summary of the AI's response, which will not include all of the details. Your goal is to write a general question in the context of the dialog that would elicit the AI response. The question should be a leading question that is clearly written with knowledge of the answer, but should be realistic based on the information so far in the dialog. The question should also be as simple and general as possible, and not multiple question clauses connected with commas. Questions should be neutral instead of leading questions that suggest the user already knows the answer.
+
+To guide your generation, I will give you three additional pieces of information:
+1. "Required Background" - a list of background statements that should be included in the user's turn in addition to the question that you write, which will describe the user's beliefs about the question.
+2. "Target Statement" - The specific piece of information from the existing dialog that the user is asking a follow-up question about.
+3. "Question Type" - A label for the type of question you should ask. The possible labels are as follows:
+After - What happens after the target statement?
+Before - What happens before the target statement?
+Motivation - Why / what is the purpose of the target statement?
+Result - What is the result of the target statement?
+Condition - Under what conditions does the target statement hold?
+Manner - How is the target statement done?
+Similarity - What is a similar situation to the target statement?
+Contrast - What is a contrasting situation to the target statement?
+Instantiation - What is a specific example of the target statement?
+Level_of_Detail - Can you give more detail about the target statement?
+Exception - When does the target statement not hold?
+Substitution - What is an alternative to the target statement?
+Concession - What limits or contradicts the target statement?
+Excerpt - Is there a source excerpt supporting the target statement?
+
+For example, given the following:
+User:
+How much creatine can I take safely?
+Assistant:
+Generally, it is recommended to take up to 5 grams of creatine daily. You can load more creatine for a short period of time, but should be careful since there are potential side effects.
+User:
+<Missing>
+Assistant:
+- You can load up to 20-25 grams per day safely
+- You should only load for 5-7 days.
+Required Background:
+- The asker thinks they could take up to 100g of creatine
+Target Statement: You can load more creatine for a short period of time.
+Question Type: Manner
+You might predict the missing turn as:
+Okay for loading can i take like 100g?
+
+Please use the exact format I showed above, and only output the follow-up question. The follow-up question should be realistic, natural, and human-like, with possible typos or non-standard capitalization or punctuation. The real transcript is as follows:
+
+Transcript:
+{transcript}
+User:
+<Missing>
+Assistant:
+{next_turn}
+Required Background:
+{beliefs}
+Target Statement: {target_statement}
+Question Type: {question_type}
