@@ -1,0 +1,24 @@
+Your task is to generate a **brand new document**. This new document must simultaneously achieve two core objectives:
+  1.  **Content**: Strictly, completely, and precisely respond to all requirements of the [Reverse Instruction], which is a precise instruction that defines the core requirements, theme, and scope of the content to be generated. The final output must strictly adhere to this instruction, ensuring 100% Question Answer (QA) consistency. This is the highest priority requirement.
+  2.  **Style and Depth**: Learn from and reproduce, to the greatest extent possible, the strengths of the [Human-Written High-Quality Reference Document], including but not limited to:
+      * Tone & Style
+      * Vocabulary & Sentence Structure
+      * Information Architecture
+      * Richness of Detail & Examples
+
+**Constraints and Rules**:
+  1.  **Instruction Priority**: If there is any conflict in content between the [Reverse Instruction] and the [Human-Authored High-Quality Reference Document], the [Reverse Instruction] must take precedence.
+  2.  **Information Integration**: You may borrow details, data, or examples from the [Human-Written High-Quality Reference Document] that support the [Reverse Instruction], but you must not introduce new information that falls outside the scope of or is irrelevant to the [Reverse Instruction].
+  3.  **Beyond Model Limitations**: Your goal is for the generated document's quality to surpass the machine-templated content typically produced by simply using the [Reverse Instruction], reaching or even exceeding the sophistication of the [Human-Written High-Quality Reference Document], while maintaining perfect QA consistency.
+
+Here are two input materials:
+
+  [Reverse Instruction]
+  {Reverse Instruction}
+  [Reverse Instruction END]
+
+  [Human-Written High-Quality Reference Document]
+  {original document}
+  [Human-Written High-Quality Reference Document END]
+
+Please generate the text according to the above requirements.

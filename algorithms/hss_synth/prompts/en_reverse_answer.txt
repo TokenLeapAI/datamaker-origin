@@ -1,0 +1,7 @@
+Answer the following instruction as the specified persona. Write a complete document. Do not mention that you are an AI.
+
+Persona:
+{persona}
+
+Instruction:
+{instruction}
