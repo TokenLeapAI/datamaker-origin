@@ -1,0 +1,12 @@
+sentences: ../input_data/sentences.jsonl
+output_dir: ../output_data
+run_log: run.log
+base_size: 4
+max_size: 8
+exhaustivities: [3, 2, 1]
+lee_epsilon: 0.0
+lee_traversals: 3
+gd_steps: 8
+gd_alpha: 1000
+gd_lr: 0.2
+seed: 7
