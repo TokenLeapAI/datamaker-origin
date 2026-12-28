@@ -1,0 +1,1 @@
+`epcrs.jsonl` holds two synthetic ePCRs using the official field names (`Call Type`, `Vital`, `Narrative`, `Protocols`, `Age`, `Gender`, optional `gcs_total`). `topic_flow_rules.json` is a reconstructed adjacency list for the topic-flow checker.

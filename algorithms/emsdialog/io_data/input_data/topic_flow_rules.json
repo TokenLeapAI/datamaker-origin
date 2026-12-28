@@ -1,0 +1,16 @@
+{
+  "Dispatch": ["Dispatch", "Introduction"],
+  "Introduction": ["Introduction", "Chief Complaint"],
+  "Chief Complaint": ["Chief Complaint", "Responsiveness Exam", "Take Vital Signs"],
+  "Responsiveness Exam": ["Responsiveness Exam", "History of Present Illness", "Pain Assessment", "Primary Assessment", "Take Vital Signs", "Take Interventions"],
+  "Primary Assessment": ["Primary Assessment", "Secondary Assessment", "History of Present Illness", "Pain Assessment", "Take Vital Signs", "Take Interventions", "Exit to Protocol"],
+  "History of Present Illness": ["History of Present Illness", "Pain Assessment", "Primary Assessment", "Secondary Assessment", "Take Vital Signs", "Take Interventions", "Exit to Protocol"],
+  "Pain Assessment": ["Pain Assessment", "History of Present Illness", "Primary Assessment", "Secondary Assessment", "Take Vital Signs", "Take Interventions", "Exit to Protocol"],
+  "Secondary Assessment": ["Secondary Assessment", "History of Present Illness", "Pain Assessment", "Take Vital Signs", "Take Interventions", "Exit to Protocol"],
+  "Take Vital Signs": ["Take Vital Signs", "Take Interventions", "Primary Assessment", "History of Present Illness", "Pain Assessment", "Secondary Assessment", "Exit to Protocol", "Reassessments"],
+  "Take Interventions": ["Take Interventions", "Take Vital Signs", "Primary Assessment", "History of Present Illness", "Pain Assessment", "Secondary Assessment", "Exit to Protocol", "Reassessments"],
+  "Exit to Protocol": ["Exit to Protocol", "Reassessments", "Take Interventions", "Take Vital Signs", "Transport"],
+  "Reassessments": ["Reassessments", "Take Interventions", "Take Vital Signs", "Transport", "Handoff"],
+  "Transport": ["Transport", "Reassessments", "Take Interventions", "Take Vital Signs", "Handoff"],
+  "Handoff": ["Handoff"]
+}

@@ -1,0 +1,12 @@
+epcrs: ../input_data/epcrs.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.3
+max_tokens: 2048
+reasoning: none
+max_iterations: 1
+critic_passes: 1
+min_turns: 12
+max_turns: 24
+concept_verifier_limit: 4
