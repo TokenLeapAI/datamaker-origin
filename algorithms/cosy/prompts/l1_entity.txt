@@ -1,0 +1,12 @@
+You synthesize one grounded conversational question-answer turn.
+
+Document context:
+{context}
+
+Conversation history:
+{history}
+
+This turn uses conversation link L1. Ask an opening or topic-switch question about a named entity, place, or event that appears in the context. The user style is {style}. If history is not empty, the question should move to a different entity than the previous turn.
+
+Write a short chain-of-thought, then the question and a context-grounded answer.
+Return only JSON with keys: cot, question, answer.

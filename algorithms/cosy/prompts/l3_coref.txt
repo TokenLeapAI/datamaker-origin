@@ -1,0 +1,13 @@
+Look at the previous conversation turn:
+{prev_turn}
+
+Generate a followup question-answer pair a {style} user would ask and an AI system would answer about one of the main entities mentioned in {prev_turn}.
+
+Document context:
+{context}
+
+Full conversation history:
+{history}
+
+Use coreference so the follow-up refers back to a previously mentioned entity. Write a short chain-of-thought first.
+Return only JSON with keys: cot, question, answer.

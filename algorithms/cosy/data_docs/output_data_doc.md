@@ -1,0 +1,1 @@
+Each run writes `loaded_docs.jsonl`, `filter_decisions.jsonl`, `filtered_docs.jsonl`, `graph.json`, `chains.jsonl`, `turns_raw.jsonl`, `conversations_raw.jsonl`, `curation_decisions.jsonl`, `final.jsonl`, `run_summary.json`, and `run.log`.

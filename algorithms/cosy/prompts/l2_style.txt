@@ -1,0 +1,10 @@
+Look at the context:
+{context}
+
+Generate a question-answer pair a {style} user would ask and an AI system would answer.
+
+Conversation history:
+{history}
+
+The question and answer must stay grounded in the context. Write a short chain-of-thought first.
+Return only JSON with keys: cot, question, answer.

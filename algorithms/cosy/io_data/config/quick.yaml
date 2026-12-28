@@ -1,0 +1,12 @@
+docs: ../input_data/docs.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.4
+max_tokens: 1024
+reasoning: none
+conversation_length: 3
+num_conversations: 2
+min_context_chars: 80
+max_answer_words: 80
+seed: 42
