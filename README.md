@@ -2,6 +2,8 @@
 
 An open collection of synthetic data generation (SDG) and data curation pipelines from research papers, implemented in one consistent style.
 
+If this collection is useful, please star the repository on GitHub.
+
 ## Why this project?
 
 High-quality data curation and SDG are central to building and training LLMs. Many strong methods appear only in papers, often with mismatched open-source code, or none at all. DataMaker-Origin gathers those **data pipelines** into a single, uniform codebase so researchers and engineers can study and run them without reconstructing each paper’s repository.
