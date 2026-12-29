@@ -2,7 +2,7 @@
 
 An open collection of synthetic data generation (SDG) and data curation pipelines from research papers, implemented in one consistent style.
 
-If this collection is useful, please star the repository on GitHub.
+If this collection is useful, please give it a star.
 
 ## Why this project?
 
