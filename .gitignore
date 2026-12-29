@@ -3,7 +3,10 @@
 
 # Local working notes
 project_prompts.txt
+TODO.md
 explore_algorithms/PIPELINE_SKILL_PLAN.md
+ALGORITHMS_PAPERS.local.md
+ALGORITHMS_INDEX.local.md
 
 # Cursor local rules / IDE — keep project skills shareable
 .cursor/*

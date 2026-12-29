@@ -8,8 +8,11 @@ Pipeline-specific behavior (stages, prompts, schemas) lives in that package’s 
 
 ```text
 datamaker-origin/
-├── README.md                 # Project intro + algorithm index
+├── README.md                 # Project intro
+├── ALGORITHMS_INDEX.md       # Use-case index of committed packages
+├── ALGORITHMS_PAPERS.md      # Paper citations for packages
 ├── STRUCTURE.md              # This file — shared layout conventions
+├── LICENSE                   # Apache-2.0
 ├── .gitignore                # Ignores **/output_data/** and local notes
 ├── common_lib/               # Optional thin shared helpers (not a framework)
 │   └── llm.py                # OpenAI-compatible client, chat retries, --print-llm-io
@@ -125,4 +128,4 @@ When upstream open-source code exists, we extract the data path from it. Otherwi
 3. Document config / I/O schemas under `data_docs/`.
 4. Mirror an existing package’s README structure (paper metadata → pipeline → example → prerequisites → run → full-scale notes).
 5. For LLM stages, prefer [`common_lib/llm.py`](common_lib/llm.py) (see `noise_robust_dedup` / `error_norm_truncation`) unless the pipeline needs custom reasoning or parse-retry logic.
-6. Add a row to the algorithms table in the root [`README.md`](README.md).
+6. Add a row to the papers table in [`ALGORITHMS_PAPERS.md`](ALGORITHMS_PAPERS.md), and add the package to [`ALGORITHMS_INDEX.md`](ALGORITHMS_INDEX.md).

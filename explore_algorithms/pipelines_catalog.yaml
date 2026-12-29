@@ -2,21 +2,1005 @@
 # Infer package docs from id: algorithms/<id>/README.md and data_docs/
 # Controlled vocab: see explore_algorithms/PIPELINE_SKILL_PLAN.md
 #   (task_family, training_stage, modality)
+# Scope: algorithms committed in git (HEAD); uncommitted packages omitted.
 
-- id: synthetic_mixed_training
-  paper_title: "Synthetic Mixed Training: Scaling Parametric Knowledge Acquisition Beyond RAG"
-  task_family: domain_adapt   # also synth_qa + rewrite; primary use is domain CPT mixing
+- id: active_reading
+  paper_title: "Learning Facts at Scale with Active Reading"
+  task_family: rewrite
   training_stage: cpt
   modality: text
   application_domains: [rag, general_web]
-  required_input: >
-    Source docs (id, text; optional metadata) plus replay docs (id, text).
+  required_input: "Source docs plus replay docs."
   when_to_use: >
-    Domain continued pretraining when you have source documents and want
-    synthetic QA + focal rewriting mixed with a small replay fraction.
+    Domain CPT / factual finetuning when you want document-specific
+    Active Reading study rewrites mixed with a small replay fraction.
   brief_description: >
-    Synthesize explained QA and focal-rewrite Active Reading docs from
-    domain sources, mix 1:1, inject ~10% replay, write a CPT JSONL corpus.
+    From source documents and a small pretraining-replay pool, generates
+    document-specific learning strategies, instantiates each as
+    synthetic study text, mixes synthetics with ~10% replay, and writes
+    completion-format JSONL for continued pretraining.
+
+- id: adadpsyn
+  paper_title: "Data-adaptive Differentially Private Prompt Synthesis for In-Context Learning"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Labeled private texts with id, text, and label."
+  when_to_use: >
+    Private few-shot ICL when you cannot put real labeled examples in
+    the prompt and instead want a small set of synthetic demonstrations.
+  brief_description: >
+    Privately summarizes labeled docs, picks a target class from a noisy
+    center, LLM-synthesizes few-shot demos for that class, and writes an
+    ICL prompt of Text/Label pairs.
+
+- id: agent_trek
+  paper_title: "AgentTrek: Agent Trajectory Synthesis via Guiding Replay with Web Tutorials"
+  task_family: agent_traj
+  training_stage: sft
+  modality: text
+  application_domains: [agents]
+  required_input: "Web-like candidate texts (id, text, optional url)."
+  when_to_use: >
+    GUI / web-agent trajectory synthesis when public how-to pages are
+    cheaper than human demonstration labeling.
+  brief_description: >
+    Rule-filters tutorial candidates, LLM-labels and standardizes kept
+    tutorials, LLM-simulates guided replay, and keeps trajectories an
+    evaluator marks successful.
+
+- id: annohid
+  paper_title: "AnnoHID: LLM-Assisted Annotation Framework for Low-Resource Medical Texts"
+  task_family: other
+  training_stage: sft
+  modality: medical
+  application_domains: [medical]
+  required_input: "Low-resource clinical posts with id and text."
+  when_to_use: >
+    Low-resource medical annotation when you want overlapping NER spans
+    plus SNOMED concept links rather than sentence-level labels only.
+  brief_description: >
+    LLM-preannotates overlapping NER spans, verifies them against the
+    source text, maps SYMPTOM / DISEASE / MEDICATION / PROCEDURE entities
+    through concept normalization, and keeps or revises SNOMED-CT hits.
+
+- id: ask_llm_density
+  paper_title: "How to Train Data-Efficient LLMs"
+  task_family: select
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Unlabeled pretraining documents."
+  when_to_use: >
+    Select high-quality and/or diverse subsets when pretraining should
+    use fewer tokens without giving up coverage.
+  brief_description: >
+    LLM-scores each doc as informative yes/no and keeps the top Ask-LLM
+    slice; independently estimates bag-of-words density and inverse-
+    density samples a second coverage slice of the same pool.
+
+- id: bigdocs
+  paper_title: "BigDocs: An Open Dataset for Training Multimodal Models on Document and Code Tasks"
+  task_family: filter
+  training_stage: pretrain
+  modality: doc-code
+  application_domains: [general_web]
+  required_input: "Document rows with id, license, modality, text, and image_ref."
+  when_to_use: >
+    License-gated document curation when you need an openly reusable
+    multimodal or structured-document pool before training.
+  brief_description: >
+    Keeps allowed-license rows with non-empty text and rewrites
+    survivors to a fixed bigdocs_v1 schema. Default quick run is LLM-
+    free.
+
+- id: biomed_enriched
+  paper_title: "Biomed-Enriched: Data-Efficient Biomedical Pretraining via Paragraph-Level Annotation"
+  task_family: select
+  training_stage: pretrain
+  modality: science
+  application_domains: [science, medical]
+  required_input: "PMC-style articles already split into paragraphs."
+  when_to_use: >
+    Biomedical continued pretraining when you want paragraph-level
+    educational, domain, and document-type labels instead of keeping
+    or dropping whole papers.
+  brief_description: >
+    Keeps textual paragraphs above a token floor, annotates educational
+    score / domain / document type, tags language, builds BE corpus
+    variants, and writes the upsampled BE-All split.
+
+- id: boostqa
+  paper_title: "Large-Scale Diverse Synthesis for Mid-Training"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web, math, science]
+  required_input: "Seed QA, web, or book rows plus a tiny probe set."
+  when_to_use: >
+    Mid-training QA synthesis when you want multi-grade or
+    high-difficulty items rather than one paraphrase per seed.
+  brief_description: >
+    Annotates discipline and difficulty, probes a tiny eval set,
+    upsamples STEM / weak / hard seeds, generates multi-grade and
+    high-difficulty items, refines answers, and decontaminates.
+
+- id: common_corpus
+  paper_title: "Common Corpus: The Largest Collection of Ethical Data for LLM Pre-Training"
+  task_family: filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Openly licensed seed docs with collection, license, and language."
+  when_to_use: >
+    Curating ethical / openly licensed pretraining text with rights
+    checks, OCR triage, PII, toxicity, and dedup.
+  brief_description: >
+    Cleans multi-collection openly licensed seeds: rights verification,
+    collection filters, OCR triage/correction, editorial segmentation,
+    PII replacement, toxicity filtering, and dedup into a curated
+    pretraining JSONL plus rejects.
+
+- id: commonsyn
+  paper_title: "Synthetic Data Generation for Training Diversified Commonsense Reasoning Models"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "CommonGen-style concept seeds plus few-shot exemplars."
+  when_to_use: >
+    Commonsense sentence synthesis when you want diverse,
+    keyword-covering sentences rather than paraphrases of one reference.
+  brief_description: >
+    Expands each concept seed, generates candidate sentences with
+    several strategies, drops misses and over-length rows, scores
+    quality, then keeps locally diverse and globally ranked sentences.
+
+- id: cosy
+  paper_title: "CoSy: Conversational Synthesis for Grounded Question Answering"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web, rag]
+  required_input: "Grounded passages with self-contained context."
+  when_to_use: >
+    Multi-turn grounded QA synthesis when you want conversational
+    chains rather than independent single-turn questions.
+  brief_description: >
+    Drops short contexts, builds a Markov conversation graph, samples
+    chains, generates each turn with style and coreference constraints,
+    and keeps conversations whose answers stay short and grounded.
+
+- id: cqf_pitfalls
+  paper_title: "Is a Document Educational or Just Wikipedia-Style? — Pitfalls of Classifier-Based Quality Filtering"
+  task_family: corpus_eval
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Web documents with id and text."
+  when_to_use: >
+    Classifier-based quality-filter audits when you want to know
+    whether Wikipedia-style rephrasing would flip an educational
+    keep / drop decision.
+  brief_description: >
+    Rephrases surviving pages in Wikipedia style, scores raw /
+    rephrased / formatting-stripped text with an educational rubric,
+    and flags threshold reversals.
+
+- id: cyphersmith
+  paper_title: "CypherSmith: Transforming Text-to-Cypher Generation for LLMs with Synthetic Data"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Relational schemas with tables, columns, and foreign keys."
+  when_to_use: >
+    Text-to-Cypher synthesis when you want ontology, question,
+    reasoning, and query tuples without a live graph execution check.
+  brief_description: >
+    Samples ontology format, query complexity, question type, and
+    temperature, synthesizes Text-to-Cypher tuples, then filters by
+    syntax, ontology alignment, and a token-F1 likelihood proxy.
+
+- id: dataarc
+  paper_title: "DataArc-SynData-Toolkit: A Unified Closed-Loop Framework for Multi-Path, Multimodal, and Multilingual Data Synthesis"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Domain documents plus optional few-shot demos."
+  when_to_use: >
+    Closed-loop domain QA synthesis with difficulty rewrite and
+    solved/learnable/unsolved categorization for fine-tuning.
+  brief_description: >
+    Chunks domain docs, retrieves BM25 context, generates QA samples,
+    majority-vote validates, rewrites by difficulty from base-model
+    solvability, and categorizes into solved / learnable / unsolved
+    JSONL.
+
+- id: dataflow
+  paper_title: "DataFlow: An LLM-Driven Framework for Unified Data Preparation and Workflow Automation in the Era of Data-Centric AI"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [rag, math, agents]
+  required_input: "Varies by sub-pipeline (docs, SFT rows, math QA, Text2SQL seeds, or RAG docs)."
+  when_to_use: >
+    Unified LLM data-prep when you need one toolkit for KB multi-hop QA,
+    Condor SFT, math CoT, Text2SQL, or agentic-RAG synthesis.
+  brief_description: >
+    Minimal DataFlow quick runs covering kb_qa, text_sft
+    (Condor/Alpagasus), reasoning (math CoT), text2sql, and
+    agentic_rag—turning small JSONL fixtures into cleaned chunks and
+    training rows.
+
+- id: dataman
+  paper_title: "DataMan: Data Manager for Pre-training Large Language Models"
+  task_family: select
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web, code, science]
+  required_input: "Unlabeled pretraining documents."
+  when_to_use: >
+    Pretraining-data selection when you want an LLM to score quality
+    and tag domain, then keep a balanced high-quality slice.
+  brief_description: >
+    LLM-rates quality 1–5 and names a domain, then round-robins domains
+    and keeps a top-quality slice at keep_ratio.
+
+- id: deep_ignorance
+  paper_title: "Deep Ignorance: Filtering Pretraining Data Builds Tamper-Resistant Safeguards into Open-Weight LLMs"
+  task_family: safety_filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Documents plus a keyword blocklist."
+  when_to_use: >
+    Two-stage safety filtering of pretraining data (blocklist escalate
+    then classifier) to reduce hazardous knowledge.
+  brief_description: >
+    Escalates docs with enough blocklist hits, classifies escalated docs
+    with an LLM stand-in for ModernBERT, and emits kept / filtered
+    corpora plus judgments.
+
+- id: deepmed
+  paper_title: "DeepMed: Building a Medical DeepResearch Agent via Multi-hop Med-Search Data and Turn-Controlled Agentic Training & Inference"
+  task_family: synth_qa
+  training_stage: sft
+  modality: medical
+  application_domains: [medical, agents]
+  required_input: "Seed medical entities, cached pages, and existing QA."
+  when_to_use: >
+    Medical multi-hop search QA synthesis when you want obfuscated
+    questions that hide entity names, plus a hard subset of existing
+    medical QA.
+  brief_description: >
+    Summarizes seed entities, builds multi-hop chains, obfuscates
+    names, generates questions, filters by quality and pass@k, and
+    writes ASFT-style rows plus hard RL items.
+
+- id: designer
+  paper_title: "DESIGNER: Design-Logic-Guided Multidisciplinary Data Synthesis for LLM Reasoning"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [science]
+  required_input: "Seed exam questions, raw documents, and benchmark strings for decontamination."
+  when_to_use: >
+    Synthesizing multidisciplinary reasoning QA with reusable Design
+    Logics grounded in retrieved documents.
+  brief_description: >
+    Reverse-engineers Design Logics from seed questions, matches them to
+    documents, synthesizes grounded reasoning questions with long CoT,
+    then MinHash-dedups and n-gram-decontaminates.
+
+- id: dfn
+  paper_title: "Data Filtering Networks"
+  task_family: filter
+  training_stage: pretrain
+  modality: image-text
+  application_domains: [general_web]
+  required_input: "Image-text pairs with image_caption and text."
+  when_to_use: >
+    Image-text pool filtering when you want to drop weakly aligned
+    caption / alt-text pairs before CLIP-style training.
+  brief_description: >
+    Scores bag-of-words cosine alignment between caption and text and
+    keeps the top keep_ratio fraction. Default quick run is LLM-free.
+
+- id: difra
+  paper_title: "DiFRa: A Unified Framework for Harmonizing Semantic Diversity and Factual Consistency in Question-Answer Generation"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Short source passages."
+  when_to_use: >
+    Context-grounded QA synthesis when you want diverse questions
+    that still stay faithful to the source passage.
+  brief_description: >
+    Extracts topics and keywords, diversifies concepts, builds and
+    refines a knowledge graph, generates QA pairs, and keeps answers
+    that overlap the context and pass a fact check.
+
+- id: diversity_diet
+  paper_title: "A Diversity Diet for a Healthier Model: A Case Study of French ModernBERT"
+  task_family: select
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "A shuffled sentence pool."
+  when_to_use: >
+    Pretraining-corpus reduction when you want a smaller high-entropy
+    sentence subset instead of a random slice of the same size.
+  brief_description: >
+    Normalizes surface noise, splits a shared BASE from an EXTENSION
+    pool, grows a high-entropy DIVERSE set, and writes same-size
+    random and comparison samples.
+
+- id: diversity_selection
+  paper_title: "Harnessing Diversity for Important Data Selection in Pretraining Large Language Models"
+  task_family: select
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Candidate documents plus a small reference set."
+  when_to_use: >
+    Pretraining subset selection when you want both reference-set
+    usefulness and coverage across clusters, rather than a global top-k.
+  brief_description: >
+    Clusters bag-of-words vectors, iteratively visits top clusters,
+    scores a cosine influence proxy against the reference mean, and
+    keeps docs whose proxy meets tau.
+
+- id: docta
+  paper_title: "Unmasking and Improving Data Credibility: A Study with Datasets for Training Harmless Language Models"
+  task_family: filter
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Labeled texts with possibly noisy labels."
+  when_to_use: >
+    Cleaning a labeled classification set whose observed labels may be
+    wrong, via cheap k-NN agreement, optional label correction, and
+    per-class credibility keep.
+  brief_description: >
+    Embeds labeled rows, scores k-NN label agreement, optionally
+    corrects disagreeing labels, and keeps a per-class fraction of
+    high-credibility rows.
+
+- id: dp_synrag
+  paper_title: "Differentially Private Synthetic Text Generation for Retrieval-Augmented Generation (RAG)"
+  task_family: rag_synth
+  training_stage: sft
+  modality: text
+  application_domains: [rag, medical]
+  required_input: "Private notes with id and text."
+  when_to_use: >
+    Private RAG database synthesis when sensitive notes should become
+    a reusable synthetic corpus rather than query-time noise.
+  brief_description: >
+    Extracts keywords, builds a noisy histogram, soft-clusters
+    documents, privately aggregates rephrases, and keeps texts that
+    pass an LLM self-filter.
+
+- id: dualalign
+  paper_title: "DualAlign: Generating Clinically Grounded Synthetic Data"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: medical
+  application_domains: [medical]
+  required_input: "Cohort prevalence tables, a visit calendar, and a symptom lexicon."
+  when_to_use: >
+    Synthetic clinical-note generation when you want SOAP notes plus
+    sentence-level symptom labels rather than unconstrained prose.
+  brief_description: >
+    Samples personas, visit trajectories, and density-scaled keywords,
+    generates SOAP-style notes, and keeps sentence-level symptom labels.
+
+- id: easy_dataset
+  paper_title: "Easy Dataset: A Unified and Extensible Framework for Synthesizing LLM Fine-Tuning Data from Unstructured Documents"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Unstructured documents (JSONL text, or DOCX/PDF to parse)."
+  when_to_use: >
+    Turning unstructured docs into fine-tuning QA / Alpaca / ShareGPT
+    with optional persona and CoT modes.
+  brief_description: >
+    Optionally parses DOCX/PDF, hybrid-chunks documents, optionally
+    synthesizes Genre–Audience personas, generates knowledge-enhanced QA
+    (naive or persona-conditioned), optional CoT post-process, and
+    exports common SFT formats.
+
+- id: edumath
+  paper_title: "EDUMATH: Generating Standards-aligned Educational Math Word Problems"
+  task_family: synth_qa
+  training_stage: sft
+  modality: math
+  application_domains: [math]
+  required_input: "Solved seed MWPs plus grade / standard / topic targets."
+  when_to_use: >
+    Standards-aligned math word-problem synthesis when you want
+    readable solutions rather than bare numeric answers.
+  brief_description: >
+    Writes readable solutions, checks standards, generates new MWPs,
+    deduplicates, judges criteria, retries failures, and optionally
+    customizes a target to a student interest.
+
+- id: emsdialog
+  paper_title: "EMSDialog: Synthetic Multi-person Emergency Medical Service Dialogue Generation from Electronic Patient Care Reports via Multi-LLM Agents"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: medical
+  application_domains: [medical]
+  required_input: "Structured ePCR rows with vitals, interventions, and narratives."
+  when_to_use: >
+    EMS dialogue synthesis when you want multi-speaker transcripts
+    grounded in patient-care report fields.
+  brief_description: >
+    Extracts concepts and GCS, plans a topic-flow dialogue, generates
+    a multi-speaker transcript, and refines it with concept, topic-flow,
+    and style checks.
+
+- id: entigraph
+  paper_title: "Synthetic continued pretraining"
+  task_family: rewrite
+  training_stage: cpt
+  modality: text
+  application_domains: [rag, general_web]
+  required_input: "Source documents."
+  when_to_use: >
+    Domain CPT when a small source corpus needs more diverse synthetic
+    relation text than the raw documents provide.
+  brief_description: >
+    LLM-extracts salient entities from each source doc, then writes a
+    grounded relation paragraph used as synthetic continued-pretraining
+    text.
+
+- id: equal
+  paper_title: "Not All Documents Are What You Need for Extracting Instruction Tuning Data"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Candidate documents plus a reference QA set."
+  when_to_use: >
+    Selecting which docs to mine for instruction QA when you have a
+    target reference distribution.
+  brief_description: >
+    Warm-up extracts, clusters documents, selects clusters via MAB DS-
+    scores aligned to a reference set, then extracts and refines
+    instruction QA pairs until a budget is met.
+
+- id: error_norm_truncation
+  paper_title: "Error Norm Truncation: Robust Training in the Presence of Data Noise for Text Generation Models"
+  task_family: filter
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Supervised generation pairs with context and target."
+  when_to_use: >
+    Offline cleanup of supervised generation pairs when you want to drop
+    the noisiest fraction before training.
+  brief_description: >
+    LLM-rates how noisy each (context, target) pair looks and truncates
+    the highest-scoring drop_ratio of examples.
+
+- id: extractor_instruct
+  paper_title: "AirQA: A Comprehensive QA Dataset for AI Research with Instance-Level Evaluation"
+  task_family: agent_traj
+  training_stage: sft
+  modality: text
+  application_domains: [science, agents]
+  required_input: "Mock paper corpus (sections/tables/formulas/chunks) plus evaluator catalog."
+  when_to_use: >
+    Synthesizing tool-use ShareGPT trajectories for AI-paper QA agents
+    (Explorer → Tracker → Actor).
+  brief_description: >
+    Synthesizes AirQA-style examples from papers, collects ReAct tool-
+    use trajectories against a mock vectorstore/metadata DB, filters
+    invalid-ending windows, and emits sliding-window ShareGPT JSONL.
+
+- id: fictionalqa
+  paper_title: "FictionalQA: A Dataset for Studying Memorization and Knowledge Acquisition"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Inspiration-word bank (no external seed corpus)."
+  when_to_use: >
+    Building fictional knowledge corpora and blind-infeasible QA/MCQs to
+    study memorization vs acquisition.
+  brief_description: >
+    From inspiration words, generates fictional event seeds and
+    fictsheets, projects them into styled webtext, synthesizes short-
+    answer QA, keeps blind-infeasible items, and reformulates survivors
+    as 4-choice MCQs.
+
+- id: gainrag
+  paper_title: "GainRAG: Preference Alignment in Retrieval-Augmented Generation through Gain Signal Synthesis"
+  task_family: rag_synth
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "QA items with pre-retrieved passages."
+  when_to_use: >
+    Synthesizing soft gain labels / selector KD data for RAG passage
+    selection preference alignment.
+  brief_description: >
+    Builds pseudo-passages, scores per-passage RAG answers with
+    contrastive gain, filters by EM, and emits selector KD JSONL with
+    soft scores for positives and negatives.
+
+- id: gem_text2traj
+  paper_title: "Unlocking Implicit Experience: Synthesizing Tool-Use Trajectories from Text"
+  task_family: agent_traj
+  training_stage: sft
+  modality: text
+  application_domains: [agents]
+  required_input: "Unstructured procedural or how-to text."
+  when_to_use: >
+    Tool-use SFT synthesis when you want multi-turn trajectories with
+    invented tools rather than a fixed API catalog.
+  brief_description: >
+    Filters multi-step workflows, extracts workflows and OpenAI-style
+    tools, generates and refines a multi-turn trajectory, then applies
+    rule checks and an LLM judge.
+
+- id: genie
+  paper_title: "Genie: Achieving Human Parity in Content-Grounded Datasets Generation"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Grounding passages."
+  when_to_use: >
+    Content-grounded QA SFT rows from passages when you cannot human-
+    annotate and faithfulness matters.
+  brief_description: >
+    Drops very short passages, generates one QA pair per remaining
+    passage, then filters on parse/length, faithfulness, and quality.
+
+- id: gneissweb
+  paper_title: "GneissWeb: Preparing High Quality Data for LLMs at Scale"
+  task_family: filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Web documents."
+  when_to_use: >
+    Large-scale pretraining corpus filtering balancing quantity and
+    quality (FineWeb-style).
+  brief_description: >
+    Exact-substring dedup stand-in, annotates category / readability /
+    quality scores, applies Ensemble Rule 5 thresholds, and emits kept /
+    filtered JSONL. Default quick run can be LLM-free.
+
+- id: got_d
+  paper_title: "Get More for Less: Principled Data Selection for Warming Up Fine-Tuning in LLMs"
+  task_family: select
+  training_stage: warmup
+  modality: text
+  application_domains: [general_web]
+  required_input: "A candidate text pool plus a small target-task sample."
+  when_to_use: >
+    Warm-up data selection when you want a cheap top-k subset that
+    sits closer to a small target-task distribution.
+  brief_description: >
+    Embeds candidates and targets, scores each candidate by distance
+    to the targets, and keeps the top-k rows for a later warm-up
+    fine-tune.
+
+- id: graph_s3_instruct
+  paper_title: "Enhancing Agentic Textual Graph Retrieval with Synthetic Stepwise Supervision"
+  task_family: agent_traj
+  training_stage: rl
+  modality: text
+  application_domains: [agents, rag]
+  required_input: "Textual knowledge-graph triples plus MetaQA-style QA seeds."
+  when_to_use: >
+    Synthesizing stepwise SFT/RL supervision for agentic textual-graph
+    retrieval (Explore / Choose / Finish).
+  brief_description: >
+    Rolls out graph-retrieval trajectories, keeps answer-consistent
+    paths, emits SFT step instances, refines golden subsequences,
+    attaches rule-based stepwise rewards, and writes SFT + RL JSONL.
+
+- id: graphsynth
+  paper_title: "GraphSynth: Resolving the Diversity-Reliability Trade-off with Probabilistic Factor Graphs"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "A knowledge graph plus a JSON schema."
+  when_to_use: >
+    Knowledge-grounded JSON synthesis when you want diverse but
+    fact-checked records rather than unconstrained generation.
+  brief_description: >
+    Builds a PMI factor graph, samples attribute subspaces, compiles
+    a 2-hop neighborhood, generates schema-shaped JSON, and verifies
+    grounding plus functional contradictions.
+
+- id: grounded_dialog_graphs
+  paper_title: "A First Step towards Dialog Simulation with Grounded Dialog Graphs"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Stack Exchange-style posts with questions and voted answers."
+  when_to_use: >
+    Multi-turn information-seeking dialog synthesis when transcripts
+    should follow information precedence rather than dump the whole
+    answer in one turn.
+  brief_description: >
+    Keeps high-vote, long-answer threads, decomposes questions and
+    answers into typed statements, builds a dialog graph, and
+    traverses it into a multi-turn transcript.
+
+- id: herald
+  paper_title: "Herald: A Natural Language Annotated Lean 4 Dataset"
+  task_family: rewrite
+  training_stage: sft
+  modality: math
+  application_domains: [math]
+  required_input: "Lean-like formal statements with optional dependency ids."
+  when_to_use: >
+    Informalizing formal math statements into natural language, with an
+    optional NLI-checked paraphrase, for theorem-proving data.
+  brief_description: >
+    Translates statements in dependency order, paraphrases the informal
+    text, NLI-checks the paraphrase, and keeps original informal rows
+    when the check fails.
+
+- id: hierarchical_synth
+  paper_title: "Scaling Instruction-Tuned LLMs to Million-Token Contexts via Hierarchical Synthetic Data Generation"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Long book-like documents."
+  when_to_use: >
+    Long-context instruction data from hierarchical summarization and
+    multi-document conversation assembly.
+  brief_description: >
+    Hierarchically splits long docs, summarizes small/medium/global
+    levels, generates hierarchical and diverse (+ optional multi-hop)
+    QA, and assembles multi-document long-context instruction
+    conversations.
+
+- id: hopweaver
+  paper_title: "HopWeaver: Cross-Document Synthesis of High-Quality and Authentic Multi-Hop Questions"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "Unstructured corpus with id, title, and contents."
+  when_to_use: >
+    Cross-document multi-hop QA synthesis (bridge and comparison) over
+    an unstructured corpus.
+  brief_description: >
+    Retrieves complementary docs, builds bridge or comparison multi-hop
+    questions via LLM stage chains, polishes
+    (PASS/ADJUST/REWORKED/REJECTED), and emits authentic multi-hop QA.
+
+- id: hspd
+  paper_title: "Detoxification for LLM: From Dataset Itself"
+  task_family: rewrite
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Raw texts that may contain toxic spans."
+  when_to_use: >
+    Corpus detoxification when you want to rewrite toxic text in
+    place, keep meaning, and choose among candidate rewrites.
+  brief_description: >
+    Localizes toxic spans, derives a disparity signal, samples
+    rewrites at several temperatures, and fusion-ranks candidates by
+    non-toxicity plus semantic similarity.
+
+- id: hss_synth
+  paper_title: "HSS-Synth: Humanities and Social Sciences Data Synthesis for LLMs"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Web-style documents with doc_id, source, and text."
+  when_to_use: >
+    Humanities and social-science instruction tuning when you want
+    persona-conditioned SFT pairs rather than generic instruction dumps.
+  brief_description: >
+    Filters seed pages into HSS domains, scores expert rubrics,
+    backtranslates a persona-plus-instruction pair, checks reverse-
+    answer alignment, and writes teacher-forced SFT rows.
+
+- id: infoseek
+  paper_title: "Open Data Synthesis for Deep Research"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [rag, agents]
+  required_input: "Hyperlinked Wikipedia-style pages."
+  when_to_use: >
+    Multi-hop deep-research tree synthesis and difficulty/verifiability-
+    filtered QA from linked wiki pages.
+  brief_description: >
+    Indexes wiki pages, runs Planner + Browser agents to build a
+    Research Tree, filters by hop count, applies difficulty and
+    verifiability checks, and emits research trees plus QA pairs.
+
+- id: instruction_backtranslation
+  paper_title: "Self-Alignment with Instruction Backtranslation"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "A small seed of instruction-output pairs plus unlabeled text."
+  when_to_use: >
+    Instruction-data synthesis when unlabeled human-written text can
+    serve as the output of a newly invented instruction.
+  brief_description: >
+    Drops short unlabeled segments, invents an instruction for each
+    remaining segment, scores candidate pairs 1-5, and keeps seeds
+    plus candidates above a score threshold.
+
+- id: instructrag
+  paper_title: "InstructRAG: Instructing Retrieval-Augmented Generation via Self-Synthesized Rationales"
+  task_family: rag_synth
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "QA pairs plus a retrieval corpus."
+  when_to_use: >
+    Synthesizing denoising rationales for RAG when you already have QA
+    pairs and a passage corpus.
+  brief_description: >
+    Retrieves top-k passages, LLM-writes a rationale that derives the
+    gold answer, and keeps the row only if the gold answer string
+    appears in the rationale.
+
+- id: learn_by_interact
+  paper_title: "Learn-by-interact: A Data-Centric Framework for Self-Adaptive Agents in Realistic Environments"
+  task_family: agent_traj
+  training_stage: sft
+  modality: text
+  application_domains: [agents]
+  required_input: "Environment documentation snippets."
+  when_to_use: >
+    Agent SFT or ICL demos when you have environment docs and want
+    synthetic instruction–trajectory pairs without human labels.
+  brief_description: >
+    Self-instructs tasks from docs, simulates short textual
+    trajectories, backward-constructs instructions from those traces,
+    and keeps committee-aligned pairs.
+
+- id: legaldrill
+  paper_title: "LegalDrill: Diagnosis-Driven Synthesis for Legal Reasoning in Small Language Models"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [legal]
+  required_input: "Yes/No legal items plus optional long documents."
+  when_to_use: >
+    Legal preference-pair synthesis when rejected / chosen traces
+    should target diagnosed student errors.
+  brief_description: >
+    Retrieves long-document snippets when needed, explores with a
+    student-style CoT, builds an error-instruction bank, synthesizes
+    preference pairs, and keeps pairs above a difficulty threshold.
+
+- id: lineage_tracer
+  paper_title: "Tracing the Roots: A Multi-Agent Framework for Uncovering Data Lineage in Post-Training LLMs"
+  task_family: select
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Dataset documentation plus instruction samples keyed by dataset id."
+  when_to_use: >
+    Post-training instruction curation when you want to sample from
+    upstream leaf sources instead of concatenating overlapping dumps.
+  brief_description: >
+    Validates candidate datasets, traces upstream sources, builds a
+    lineage graph, samples instructions from selected leaves, and
+    applies length / language / duplicate filters.
+
+- id: linkqa
+  paper_title: "LinkQA: Synthesizing Diverse QA from Multiple Seeds Strongly Linked by Knowledge Points"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web, math]
+  required_input: "Seed QA rows plus a small eval set for decontamination."
+  when_to_use: >
+    Multi-seed QA synthesis when seed questions share knowledge points
+    and you want novel items with steerable difficulty and discipline.
+  brief_description: >
+    Annotates knowledge points, consolidates them into a co-occurrence
+    graph, samples KP paths, picks attribute-matched seeds, diffuses
+    novel QA, refines answers, and decontaminates.
+
+- id: llm_care
+  paper_title: "Critic–Adviser–Reviser Cyclic Refinement: Towards High-Quality EMR Corpus Generation with LLMs"
+  task_family: rewrite
+  training_stage: sft
+  modality: medical
+  application_domains: [medical]
+  required_input: "Condition ids plus reference targets and completeness criteria."
+  when_to_use: >
+    Synthesize/refine EMR corpora with staged critic-adviser-reviser
+    loops.
+  brief_description: >
+    Generates draft EMR JSON fields, applies demographic typicality
+    nudges, then runs section-level Critic → Adviser → Reviser on
+    completeness criteria to emit refined EMR records.
+
+- id: mds
+  paper_title: "Data Selection for Multi-turn Dialogue Instruction Tuning"
+  task_family: select
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Multi-turn conversations with alternating user and assistant messages."
+  when_to_use: >
+    Multi-turn dialogue selection when you want a smaller set that
+    still covers user-intent bins and keeps consistent turns.
+  brief_description: >
+    Embeds user-query trajectories, bins them, keeps MMR candidates,
+    scores form and entity signals, and writes a budgeted subset
+    unrolled into context / answer rows.
+
+- id: medco
+  paper_title: "Text-Attributed Knowledge Graph Enrichment with Large Language Models for Medical Concept Representation"
+  task_family: other
+  training_stage: sft
+  modality: medical
+  application_domains: [medical]
+  required_input: "Visit-level EHR codes plus a code catalog."
+  when_to_use: >
+    Medical concept KG construction when visit-level codes should
+    become type-constrained, evidence-grounded edges plus node text.
+  brief_description: >
+    Computes co-occurrence and next-visit statistics, keeps supported
+    pairs, assigns type-constrained relations, generates node
+    descriptions, and drops invalid or low-confidence edges.
+
+- id: medssr
+  paper_title: "Eliciting Medical Reasoning with Knowledge-enhanced Data Synthesis: A Semi-Supervised Reinforcement Learning Approach"
+  task_family: synth_qa
+  training_stage: sft
+  modality: medical
+  application_domains: [medical]
+  required_input: "Seed medical questions, a small corpus, and a rare-disease list."
+  when_to_use: >
+    Medical multiple-choice synthesis when you want new reasoning
+    items, optionally steered toward rare diseases, plus majority-vote
+    labels.
+  brief_description: >
+    Keeps reasoning seeds, optionally retrieves rare-disease notes,
+    synthesizes multiple-choice questions, and writes majority-vote
+    pseudo-labels from offline rollouts.
+
+- id: medvl_synther
+  paper_title: "Synthesizing High-Quality Visual Question Answering from Medical Documents with Generator-Verifier LMMs"
+  task_family: multimodal
+  training_stage: sft
+  modality: image-text
+  application_domains: [medical]
+  required_input: "Biomedica-style figure records (caption, context, labels, optional images)."
+  when_to_use: >
+    High-quality medical VQA (5-option MCQ) from document figures with
+    generator–verifier LMMs.
+  brief_description: >
+    Pre-filters clinical/microscopy figures, generates rubric-guided
+    5-option MCQs, multi-stage verifies, filters by score, rebalances
+    answer letters, lightly decontaminates, and emits MedSynVQA-style
+    JSONL.
+
+- id: metaclip
+  paper_title: "Demystifying CLIP Data"
+  task_family: select
+  training_stage: pretrain
+  modality: image-text
+  application_domains: [general_web]
+  required_input: "Image-text pairs plus curated metadata concepts."
+  when_to_use: >
+    When balancing image-text pairs over curated metadata concepts.
+  brief_description: >
+    Substring-matches pairs to metadata concepts, counts coverage, and
+    independently samples with a per-concept cap to build a balanced
+    CLIP-style pretraining set.
+
+- id: mgareformulate
+  paper_title: "Reformulation for Pretraining Data Augmentation"
+  task_family: rewrite
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "High-quality source documents."
+  when_to_use: >
+    Pretraining augmentation via Massive Genre–Audience reformulation of
+    high-quality docs.
+  brief_description: >
+    Asks an LLM for diverse (genre, audience) pairs, reformulates each
+    document per pair, keeps rewrites with Limited Consistency ≥ 3,
+    strips boilerplate, and writes an augmented pretraining JSONL.
+
+- id: microtheories
+  paper_title: "From Models to Microtheories: Distilling a Model's Topical Knowledge for Grounded Question Answering"
+  task_family: other
+  training_stage: sft
+  modality: science
+  application_domains: [science, medical]
+  required_input: "Topical QA items with question and answer."
+  when_to_use: >
+    Topical grounded QA when you want a short list of generic facts
+    distilled from training questions rather than raw model traces.
+  brief_description: >
+    LLM-extracts generic facts from topical QA, soft-dedups paraphrases,
+    condenses entailed facts, and keeps a short top_n microtheory.
+
+- id: mind
+  paper_title: "MIND: Math Informed syNthetic Dialogues for Pretraining LLMs"
+  task_family: rewrite
+  training_stage: cpt
+  modality: math
+  application_domains: [math]
+  required_input: "Short math passages."
+  when_to_use: >
+    Math continued pretraining when you want raw passages rewritten as
+    short instructional dialogues rather than unstructured web text.
+  brief_description: >
+    Generates conversations in configured styles from math seeds, drops
+    short generations, and writes a blend listing of kept synthetics
+    plus raw seeds.
+
+- id: miniplm
+  paper_title: "MiniPLM: Knowledge Distillation for Pre-training Language Models"
+  task_family: select
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Unlabeled pretraining documents."
+  when_to_use: >
+    Offline refined pretraining subsets that up-sample hard informative
+    text and drop noise, without online KD during student training.
+  brief_description: >
+    Samples a reference subset, fits a unigram stand-in, scores teacher
+    quality with an LLM, and keeps the top sampling_ratio of non-
+    reference docs with positive difference-sampling reward.
+
+- id: mtr_suite
+  paper_title: "MTR-Suite: A Framework for Evaluating and Synthesizing Conversational Retrieval Benchmarks"
+  task_family: rag_synth
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "Wikipedia-style corpus documents."
+  when_to_use: >
+    Synthesizing multi-turn conversational retrieval benchmarks (and
+    optional MTR-EVAL auditing) from a corpus.
+  brief_description: >
+    Curates and clusters passages, synthesizes multi-turn
+    Questioner/Responder/Polisher dialogues with optional hard topic
+    switches, expands to per-turn retrieval samples, and can LLM-judge
+    dialogue quality.
+
+- id: nemotron_cc_math
+  paper_title: "Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset"
+  task_family: filter
+  training_stage: pretrain
+  modality: math
+  application_domains: [math]
+  required_input: "Math web page texts plus benchmark refs for decontamination."
+  when_to_use: >
+    Cleaning and quality-filtering web math pages into a high-quality
+    math pretraining corpus.
+  brief_description: >
+    LLM-cleans pages (boilerplate/LaTeX stand-in), scores FineMath-like
+    quality, MinHash near-dedups, decontaminates against benchmark refs,
+    and emits a curated math corpus JSONL.
 
 - id: noise_robust_dedup
   paper_title: "Noise-Robust De-Duplication at Scale"
@@ -24,12 +1008,592 @@
   training_stage: pretrain
   modality: text
   application_domains: [general_web]
-  required_input: "Documents JSONL with id, text."
+  required_input: "Documents."
   when_to_use: >
-    De-duplicating noisy OCR / abridged news-like text where n-gram LSH fails.
+    De-duplicating noisy OCR / abridged news-like text where n-gram LSH
+    fails.
   brief_description: >
-    BoW bi-encoder candidates, LLM cross-encoder re-rank, union-find
-    clusters, keep one doc per cluster.
+    Builds near-duplicate clusters for noisy news-like text where n-gram
+    LSH breaks down. A bag-of-words bi-encoder proposes candidate pairs,
+    then an LLM cross-encoder re-ranks them for semantic match under OCR
+    or abridgment noise. Union-find merges accepted pairs into clusters
+    and keeps one representative document per cluster. The quick package
+    is a stand-in and does not train S-BERT/RoBERTa or run FAISS at
+    paper scale.
+
+- id: omniodata
+  paper_title: "OmniOData: Unleashing Small Language Models for OData Query Generation with Synthetic Data and Reinforcement Learning"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Flat web or enterprise tables."
+  when_to_use: >
+    Text-to-OData synthesis when you want execution-checked queries,
+    stylized questions, and reasoning traces.
+  brief_description: >
+    Builds mock OData services, synthesizes complexity-tiered queries,
+    executes them, writes multi-style questions, and keeps CoT traces
+    whose extracted query matches the gold result.
+
+- id: openmathinstruct2
+  paper_title: "OpenMathInstruct-2: Accelerating AI for Math with Massive Open-Source Instruction Data"
+  task_family: synth_qa
+  training_stage: sft
+  modality: math
+  application_domains: [math]
+  required_input: "Seed math problems with gold answers plus a test-bank of questions."
+  when_to_use: >
+    Math SFT when you have seed problems and want extra solutions plus
+    newly written questions with majority-voted answers.
+  brief_description: >
+    Solves each seed, writes one new question per seed, decontaminates
+    against the test bank, majority-votes multi-solve answers, and
+    emits math instruction JSONL.
+
+- id: openwebmath
+  paper_title: "OpenWebMath: An Open Dataset of High-Quality Mathematical Web Text"
+  task_family: filter
+  training_stage: pretrain
+  modality: math
+  application_domains: [math]
+  required_input: "Web documents with domain and text."
+  when_to_use: >
+    When building math pretraining text from web HTML.
+  brief_description: >
+    Math prefilter, score/perplexity-style heuristics, near-dup removal,
+    and domain blacklist to curate mathematical web text for
+    pretraining.
+
+- id: optimsyn
+  paper_title: "OptimSyn: Influence-Guided Rubrics Optimization for Synthetic Data Generation"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Seed documents plus a tiny validation set."
+  when_to_use: >
+    Rubric-guided synthetic QA with influence-proxy refinement from seed
+    documents.
+  brief_description: >
+    Generates seed-specific rubrics, synthesizes teacher QA under those
+    rubrics, applies validity checks plus an influence-proxy refine
+    loop, and emits synthetic QA JSONL.
+
+- id: outlandish
+  paper_title: "How new data permeates LLM knowledge and how to dilute it"
+  task_family: rewrite
+  training_stage: cpt
+  modality: text
+  application_domains: [general_web]
+  required_input: "Keywords with optional themes."
+  when_to_use: >
+    Keyword-centered synthetic paragraphs when you want controlled
+    contexts that share a token, plus a stepping-stone rewrite.
+  brief_description: >
+    For each keyword and outlandishness category, generates a short
+    paragraph, then elaborates it to add contextual support for the
+    same keyword.
+
+- id: pds
+  paper_title: "Data Selection via Optimal Control for Language Models"
+  task_family: select
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Pretraining documents plus a small downstream guide set."
+  when_to_use: >
+    Offline quality selection for pretraining corpora guided by
+    downstream tasks, rather than generating new synthetic text.
+  brief_description: >
+    LLM-scores a proxy subset against downstream guides, fits a bag-of-
+    words ridge scorer, infers scores on the full corpus, and keeps a
+    Gumbel-Top-K subset.
+
+- id: perplexity_correlations
+  paper_title: "Improving Pretraining Data Using Perplexity Correlations"
+  task_family: select
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Domain-labeled pages, a public-model BPB matrix, and a benchmark-error vector."
+  when_to_use: >
+    Domain mixture selection without training new proxy models, using
+    public-LM bits-per-byte and a target benchmark error vector.
+  brief_description: >
+    Rank-correlates each domain’s BPB with benchmark error, projects
+    scores onto a token-capped simplex, and keeps pages from positive-
+    weight domains until a token budget is filled.
+
+- id: perplexity_pruning
+  paper_title: "Perplexed by Perplexity: Perplexity-Based Data Pruning With Small Reference Models"
+  task_family: filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Unlabeled documents."
+  when_to_use: >
+    Cheap perplexity-band pruning of a pretraining pool using a tiny
+    held-out reference split.
+  brief_description: >
+    Fits a unigram LM on a reference subset, scores remaining docs by
+    perplexity, and keeps a low / medium / high band at selection_rate.
+
+- id: prior_filter
+  paper_title: "Prior-based Noisy Text Data Filtering: Fast and Strong Alternative For Perplexity"
+  task_family: filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web, math, code]
+  required_input: "Documents."
+  when_to_use: >
+    Fast statistical pretraining-data filter when PPL filtering is too
+    expensive; good for noisy web/code/math corpora without a reference
+    model.
+  brief_description: >
+    Estimates corpus token priors, scores each doc with prior-mean and
+    prior-std, and keeps the median-band intersection on μ/σ ranks
+    (~retain_ratio). LLM-free.
+
+- id: promedical
+  paper_title: "ProMedical: Hierarchical Fine-Grained Criteria Modeling for Medical LLM Alignment via Explicit Injection"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: medical
+  application_domains: [medical]
+  required_input: "Medical instructions plus a small decontamination holdout."
+  when_to_use: >
+    Medical preference-data construction when you want rubric-scored
+    chosen / rejected answers rather than a single reference response.
+  brief_description: >
+    Deduplicates instructions, keeps a difficulty window, classifies
+    a clinical taxonomy, synthesizes candidate answers, builds
+    rubrics, and labels preference pairs with a safety-first rule.
+
+- id: quantumqa
+  paper_title: "QuantumQA: Enhancing Scientific Reasoning via Physics-Consistent Dataset and Verification-Aware Reinforcement Learning"
+  task_family: synth_qa
+  training_stage: sft
+  modality: science
+  application_domains: [science]
+  required_input: "Textbook-style scientific notes."
+  when_to_use: >
+    Scientific QA synthesis when you want task-typed items with
+    physics checks rather than unconstrained question generation.
+  brief_description: >
+    Extracts theorem seeds, generates five task types, verifies with
+    an execution-suite stand-in plus an LLM critic, filters PII and
+    near-duplicates, and runs a HITL stand-in with one regeneration.
+
+- id: quest
+  paper_title: "Quest: Query-centric Data Synthesis Approach for Long-context Scaling of Large Language Model"
+  task_family: other
+  training_stage: cpt
+  modality: text
+  application_domains: [general_web]
+  required_input: "Short documents."
+  when_to_use: >
+    Synthesizing coherent long-context packs from short docs by grouping
+    pages that share predicted-query keywords.
+  brief_description: >
+    Predicts search-like queries per doc, builds a keyword inverted
+    index, oversamples rare keys, and concatenates docs that share a
+    sampled keyword into character-budgeted packs.
+
+- id: raft
+  paper_title: "RAFT: Adapting Language Model to Domain Specific RAG"
+  task_family: rag_synth
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "Domain documents (JSONL/PDF) or Gorilla API Zoo JSON."
+  when_to_use: >
+    Domain-specific RAG SFT data with oracle ± distractor contexts and
+    oracle-grounded answers.
+  brief_description: >
+    Chunks domain docs, synthesizes questions per chunk, builds noisy
+    RAG contexts with oracle-inclusion probability P, generates oracle-
+    grounded CoT/API answers, and writes RAFT triplets plus completion
+    JSONL.
+
+- id: ragen
+  paper_title: "Domain-Specific Data Generation Framework for RAG Adaptation"
+  task_family: rag_synth
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "Domain documents that can be split into evidence chunks."
+  when_to_use: >
+    Domain RAG adaptation when you want questions with supportive
+    evidence plus distractor contexts rather than single-chunk QA.
+  brief_description: >
+    Chunks documents, extracts and fuses concepts, builds evidence
+    stems, generates single- and multi-stem QA, attaches distractor
+    contexts, and writes a train / eval split.
+
+- id: rlpt
+  paper_title: "Reinforcement Learning on Pre-Training Data"
+  task_family: domain_adapt
+  training_stage: rl
+  modality: text
+  application_domains: [general_web]
+  required_input: "Pretraining-style documents plus optional eval items."
+  when_to_use: >
+    Continual-pretraining data construction when you want next-segment
+    RL prompts from unlabeled text rather than human instruction pairs.
+  brief_description: >
+    Near-deduplicates, masks PII, drops harmful and contaminated text,
+    splits documents into sentence segments, and writes next-segment
+    reasoning prompts.
+
+- id: rsda
+  paper_title: "RSDA: Restoring Stale Data Affinity via Dynamic Renovation Strategy for Mitigating Data Scarcity"
+  task_family: rewrite
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Alpaca-style rows with instruction, input, and output."
+  when_to_use: >
+    Stale instruction-data renovation when older SFT rows should be
+    rewritten instead of only filtered.
+  brief_description: >
+    Scores uncertainty and strategy alignment, stratifies rows into
+    renovate / reserve / discard, rewrites renovated components, and
+    merges them with reserved originals.
+
+- id: ryze
+  paper_title: "Ryze: Evidence-Enriched Data Synthesis from Biomedical Papers"
+  task_family: synth_qa
+  training_stage: sft
+  modality: medical
+  application_domains: [medical, science]
+  required_input: "Extracted biomedical papers with figures, tables, and captions."
+  when_to_use: >
+    Evidence-enriched biomedical QA synthesis when questions should
+    be grounded in figures, tables, captions, and referring paragraphs.
+  brief_description: >
+    Drops near-duplicate titles, binds figure / table evidence, runs
+    three-pass cleansing, synthesizes grounded QA, filters ungrounded
+    items, and adds one extra item for a weak category.
+
+- id: sbp
+  paper_title: "Synthetic Bootstrapped Pretraining"
+  task_family: rewrite
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Documents."
+  when_to_use: >
+    Synthesizing related companion documents for synthetic bootstrapped
+    pretraining corpora.
+  brief_description: >
+    Finds nearest-neighbor document pairs, conditionally synthesizes
+    related documents with an LLM, filters by repetition and
+    relevance/factuality judges, and emits synthetic companion-document
+    JSONL.
+
+- id: sci2pol
+  paper_title: "Sci2Pol: Evaluating and Fine-tuning LLMs on Scientific-to-Policy Brief Generation"
+  task_family: domain_adapt
+  training_stage: sft
+  modality: science
+  application_domains: [science, legal]
+  required_input: "Science–policy citation candidates plus expert paper–brief references."
+  when_to_use: >
+    Curating scientific-to-policy brief SFT data from Overton-style
+    citation-linked pairs.
+  brief_description: >
+    Applies citation heuristics and two-stage LLM judges, adjusts long
+    policies, in-context polishes into four-section briefs using expert
+    refs, and writes corpus + completion JSONL.
+
+- id: scilitllm
+  paper_title: "SciLitLLM: How to Adapt LLMs for Scientific Literature Understanding"
+  task_family: domain_adapt
+  training_stage: cpt
+  modality: science
+  application_domains: [science]
+  required_input: "Scientific excerpts plus a small task list."
+  when_to_use: >
+    Scientific CPT cleanup plus task-conditioned instruction synthesis
+    from the same corpus.
+  brief_description: >
+    LLM-cleans scientific excerpts, scores quality, keeps a top slice,
+    synthesizes task-conditioned instruction pairs, and Levenshtein-
+    dedups near-duplicate instructions.
+
+- id: scipedia
+  paper_title: "SciPedia: Unlocking the Value of Scientific Data for Pre-training"
+  task_family: filter
+  training_stage: pretrain
+  modality: science
+  application_domains: [science]
+  required_input: "Extracted scientific books and papers plus a tiny holdout."
+  when_to_use: >
+    Scientific pretraining curation when extracted books and papers
+    need cleaning and optional pedagogical rewrites.
+  brief_description: >
+    Deduplicates, applies size / category / garbled / language filters,
+    classifies discipline, LLM-cleans chunks, pedagogically rewrites
+    papers, checks fidelity, and drops benchmark overlaps.
+
+- id: select
+  paper_title: "SELECting over Tokens: Curating Pre-training Data at Scale via Token Classification"
+  task_family: filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Raw webpage text with navigation and chrome."
+  when_to_use: >
+    Webpage refinement when you want token-level deletion of chrome
+    rather than whole-document drops or generative rewrites.
+  brief_description: >
+    Asks an LLM for deletion-only main content, aligns it to the
+    source, assigns BIO labels, Viterbi-decodes those labels, and
+    reconstructs the curated document by dropping O tokens.
+
+- id: silo
+  paper_title: "SILO Language Models: Isolating Legal Risk in a Nonparametric Datastore"
+  task_family: filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Documents tagged with a license and domain."
+  when_to_use: >
+    Open-license pretraining curation when restricted rows should be
+    dropped, near-duplicates removed, and rare domains tagged.
+  brief_description: >
+    Keeps allowed licenses, drops near-duplicates by word n-gram
+    Jaccard, and writes surviving rows with a domain fraction and
+    sample weight for rare-domain upsampling.
+
+- id: ski
+  paper_title: "Synthetic Knowledge Ingestion: Towards Knowledge Refinement and Injection for Enhancing Large Language Models"
+  task_family: synth_qa
+  training_stage: cpt
+  modality: text
+  application_domains: [rag]
+  required_input: "Raw knowledge documents."
+  when_to_use: >
+    Injecting / refining parametric knowledge via fine-grained
+    hypothetical Q and interleaved QA over document windows.
+  brief_description: >
+    Splits docs into n-gram sentence windows, synthesizes fine-grained
+    hypothetical questions and interleaved QA, and emits Ski-format
+    training records for modes like q, qc, qa, qca (+ assembly
+    variants).
+
+- id: spell
+  paper_title: "SPELL: Self-Play Reinforcement Learning for Evolving Long-Context Language Models"
+  task_family: synth_qa
+  training_stage: rl
+  modality: text
+  application_domains: [general_web]
+  required_input: "Unlabeled document clusters."
+  when_to_use: >
+    Synthesize grounded long-context QA from unlabeled document clusters
+    via self-play roles (without human labels).
+  brief_description: >
+    Questioner / grounding-filter / responder / verifier self-play over
+    doc clusters emits solvable long-context QA pairs with a questioner
+    reward proxy (training loop not included).
+
+- id: swallow_rewrite
+  paper_title: "Rewriting Pre-Training Data Boosts LLM Performance in Math and Code"
+  task_family: rewrite
+  training_stage: cpt
+  modality: math
+  application_domains: [math, code]
+  required_input: "Code docs, math docs, and decontamination reference strings."
+  when_to_use: >
+    Rewrite noisy code or math pretraining data instead of discarding
+    it, when the target is continued pretraining on educational snippets.
+  brief_description: >
+    Syntax-checks and style-scores code, rewrites with SGCR then SCOR,
+    decontaminates; separately cleans and rewrites math pages, then
+    decontaminates into a mixed kept JSONL.
+
+- id: syn2id
+  paper_title: "On Synthetic Data Strategies for Domain-Specific Generative Retrieval"
+  task_family: rag_synth
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "Domain corpus documents (optional metadata)."
+  when_to_use: >
+    Domain-specific generative retrieval SFT and preference data
+    (Context2ID / Query2ID + hard negatives).
+  brief_description: >
+    Chunks a domain corpus, synthesizes keyword semantic identifiers,
+    builds interleaved Context2ID and multi-granular/constraints
+    Query2ID SFT data, then Stage-2 preference pairs with hard
+    negatives.
+
+- id: synrank
+  paper_title: "How Can Synthetic Data Improve Multilingual Language Model Pretraining? A Data Quality Perspective"
+  task_family: filter
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Knowledge-rich English seeds plus a noisy target-language corpus."
+  when_to_use: >
+    Low-resource pretraining curation when you want to inject English
+    knowledge, then filter real target-language documents.
+  brief_description: >
+    Translates English seeds, trains a quality ranker with synthetic
+    positives and noisy negatives, promotes top real documents, and
+    keeps the top-scoring noisy subset.
+
+- id: synthesizrr
+  paper_title: "SynthesizRR: Generating Diverse Datasets with Retrieval Augmentation"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Labeled seed examples plus a domain corpus."
+  when_to_use: >
+    Expanding a small labeled classification seed set into diverse
+    synthetic labeled data via retrieval-augmented task inversion.
+  brief_description: >
+    Retrieves corpus docs per seed, builds a RetrICL demonstration set,
+    runs teacher task inversion to synthesize new covariates for the
+    seed label, and writes labeled synthetic classification JSONL.
+
+- id: synthetic_data_rl
+  paper_title: "Synthetic Data RL: Task Definition Is All You Need"
+  task_family: synth_qa
+  training_stage: rl
+  modality: text
+  application_domains: [general_web]
+  required_input: "Task definition, optional demos, and a passage corpus."
+  when_to_use: >
+    When you have a task definition (and passages) and want high-
+    potential synthetic RL samples without hand-labeled training sets.
+  brief_description: >
+    Extracts a domain keyword, retrieves passages, generates grounded
+    (input, output) with majority-vote labels, adapts difficulty from
+    base-model solvability, scores pass rates, and selects high-
+    potential samples for RL.
+
+- id: synthetic_mixed_training
+  paper_title: "Synthetic Mixed Training: Scaling Parametric Knowledge Acquisition Beyond RAG"
+  task_family: domain_adapt   # also synth_qa + rewrite; primary use is domain CPT mixing
+  training_stage: cpt
+  modality: text
+  application_domains: [rag, general_web]
+  required_input: "Source docs plus replay docs."
+  when_to_use: >
+    Domain continued pretraining when you have source documents and want
+    synthetic QA + focal rewriting mixed with a small replay fraction.
+  brief_description: >
+    From domain source docs plus a FineWeb-style replay pool,
+    synthesizes open-ended QA with explained answers and Focal Rewriting
+    Active Reading documents, mixes them 1:1 with ~10% replay, and
+    writes a mixed JSONL corpus for continued pretraining.
+
+- id: synthkg
+  paper_title: "Scaling Knowledge Graph Construction through Synthetic Data Generation and Distillation"
+  task_family: other
+  training_stage: sft
+  modality: text
+  application_domains: [rag]
+  required_input: "Documents."
+  when_to_use: >
+    Extracting decontextualized propositions / entity–relation triplets
+    from documents for knowledge-graph construction.
+  brief_description: >
+    Chunks documents, decontextualizes chunks, extracts entities and
+    proposition triplets, applies a lightweight ROUGE-style filter, and
+    emits KG JSONL (distillation/training not included).
+
+- id: trouter
+  paper_title: "Task-Aware LLM Routing with Multi-Level Task-Profile-Guided Data Synthesis for Cold-Start Scenarios"
+  task_family: synth_qa
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Seed domain descriptions with a definition and example query."
+  when_to_use: >
+    Cold-start LLM-router data synthesis when you have domain
+    descriptions but no in-domain labeled queries.
+  brief_description: >
+    Expands a Domain -> Subcategory -> Difficulty taxonomy, critiques
+    each node set, synthesizes QA pairs, drops near-duplicates, and
+    attaches judge scores plus a token-cost stand-in.
+
+- id: typed_position_unitization
+  paper_title: "Decomposing Unitization and Typing for Efficient and Consistent Span-Bound Concept Annotation"
+  task_family: other
+  training_stage: sft
+  modality: science
+  application_domains: [science, medical]
+  required_input: "Gold spans, typed positions, and an unlabeled remainder."
+  when_to_use: >
+    Low-resource concept annotation when cheaper typed-position labels
+    can recover spans instead of drawing every boundary by hand.
+  brief_description: >
+    Drops discontinuous gold rows, inserts a marker, infers span
+    boundaries with an LLM, merges gold and gold-like annotations,
+    and writes a tiny silver NER set.
+
+- id: webr
+  paper_title: "Instruction-Tuning Data Synthesis from Scratch via Web Reconstruction"
+  task_family: synth_instruct
+  training_stage: sft
+  modality: text
+  application_domains: [general_web]
+  required_input: "Raw web documents."
+  when_to_use: >
+    Instruction-tuning data from scratch via dual Web-as-Instruction /
+    Web-as-Response reconstruction of raw web pages.
+  brief_description: >
+    Assigns WI/WR categories, infers personas, synthesizes requests and
+    responses (WI rewrite / WR rollout+refine), quality-filters and
+    MinHash-dedups requests, and merges WI:WR ≈ 2:1 chat-format JSONL.
+
+- id: webscale_rl
+  paper_title: "Webscale-RL: Automated Data Pipeline for Scaling RL Data to Pretraining Levels"
+  task_family: synth_qa
+  training_stage: rl
+  modality: text
+  application_domains: [general_web]
+  required_input: "Pretraining-style documents."
+  when_to_use: >
+    Scaling verifiable QA RL data from pretraining-style web text via
+    persona-conditioned generation.
+  brief_description: >
+    Filters low-quality material, classifies domain and personas,
+    generates persona-conditioned verifiable QA with domain few-shots,
+    checks correctness/context/leakage, and writes RL-ready JSONL.
+
+- id: wiki_audit_filter
+  paper_title: "How Good is Your Wikipedia? Auditing Data Quality for Low-resource and Multilingual NLP"
+  task_family: corpus_eval
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Wikipedia-style articles plus ISO-15924 script mappings."
+  when_to_use: >
+    Multilingual Wikipedia auditing when you want off-script cleanup,
+    duplicate removal, and edition survival ranks.
+  brief_description: >
+    Strips off-script characters, exact- and MinHash-deduplicates, and
+    assigns 4-tier quality ranks from remaining document and character
+    rates.
+
+- id: wimbd
+  paper_title: "What's In My Big Data?"
+  task_family: corpus_eval
+  training_stage: pretrain
+  modality: text
+  application_domains: [general_web]
+  required_input: "Document JSONL plus an optional benchmark list."
+  when_to_use: >
+    Pretraining-corpus auditing when you want duplicate counts,
+    frequent n-grams, regex PII hits, and a contamination upper bound.
+  brief_description: >
+    Reports exact MD5 duplicates, top word n-grams, regex PII hits,
+    and an upper-bound contamination check against benchmark inputs.
 
 - id: wrap
   paper_title: "Rephrasing the Web: A Recipe for Compute & Data-Efficient Language Modeling"
@@ -37,10 +1601,13 @@
   training_stage: pretrain   # CPT-style mixture of real + rephrased web text
   modality: text
   application_domains: [general_web]
-  required_input: "Web documents JSONL with id, text (optional url)."
+  required_input: "Web documents."
   when_to_use: >
     Pretraining / CPT data efficiency: rephrase C4-style web docs into
     WRAP styles and mix real + synthetic 1:1.
   brief_description: >
-    Truncate web docs, LLM-rephrase into easy/medium/hard/QA styles,
-    filter preambles, mix real + synthetic for pretraining.
+    Truncates C4-style web docs to a rephrase token budget, LLM-rewrites
+    into WRAP styles (easy, medium, hard, QA), filters unwanted
+    preambles, and mixes kept paraphrases 1:1 with original real
+    documents into a CPT-ready JSONL corpus.
+
