@@ -1,0 +1,8 @@
+Assign exactly one topic label to this web page. Choose from:
+{topics}
+
+Reply with only the topic name.
+
+Language: {lang}
+Page:
+{text}

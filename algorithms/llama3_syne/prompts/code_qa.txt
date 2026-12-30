@@ -1,0 +1,11 @@
+You are given example coding problems. Create one new self-contained coding problem and a correct solution.
+
+Demonstrations:
+{demos}
+
+Keep the problem and solution concise enough to finish completely.
+Write the output as:
+[Problem]
+...
+[Solution]
+...

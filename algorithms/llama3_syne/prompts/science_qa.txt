@@ -1,0 +1,8 @@
+Please gain inspiration from the following {discipline} content to create a high-quality {discipline} problem and solution. Present your output in two distinct sections: [Problem] and [Solution].
+
+{discipline} Content
+{snippet}
+
+Guidelines
+[Problem]: This should be completely self-contained, providing all the contextual information one needs to understand and solve the problem.
+[Solution]: Present a comprehensive, step-by-step solution that solves the problem correctly and educates the student, around 250-350 words long. Clearly articulate the reasoning and methods used at each step.

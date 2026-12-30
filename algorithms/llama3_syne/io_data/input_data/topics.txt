@@ -1,0 +1,7 @@
+mathematics
+physics
+chemistry
+biology
+computer science
+history
+general

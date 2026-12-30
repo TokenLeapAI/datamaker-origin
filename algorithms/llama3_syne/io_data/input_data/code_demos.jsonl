@@ -1,0 +1,2 @@
+{"id":"lc-1","problem":"Given an array of integers nums and an integer target, return indices of the two numbers that add up to target.","solution":"Use a hash map from value to index. For each number, check whether target-num is already stored; if so return the pair of indices."}
+{"id":"lc-2","problem":"Given a string s, return true if it is a palindrome after converting uppercase letters to lowercase and removing non-alphanumeric characters.","solution":"Build a filtered lowercase string of alphanumeric characters and compare it with its reverse."}

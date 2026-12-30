@@ -1,0 +1,7 @@
+{"id":"zh-hist","lang":"zh","kind":"web","text":"丝绸之路连接东亚与地中海世界，商人交换丝绸、香料和工艺技术，也促进了不同地区的文化交流。","ppl_before":12.0,"ppl_after":10.5,"ppl_proxy":8}
+{"id":"en-wiki","lang":"en","kind":"web","text":"The water cycle describes how water evaporates from oceans, condenses into clouds, and returns as rain or snow.","ppl_before":9.0,"ppl_after":8.4,"ppl_proxy":6}
+{"id":"en-book","lang":"en","kind":"web","text":"In the opening chapter, the narrator walks through a quiet harbor town and recalls the shipyard where the family once worked.","ppl_before":11.0,"ppl_after":10.8,"ppl_proxy":7}
+{"id":"en-codepage","lang":"en","kind":"web","text":"A hash table stores key value pairs and uses a hash function to compute the bucket index for constant time lookup on average.","ppl_before":10.0,"ppl_after":8.9,"ppl_proxy":9}
+{"id":"sci-phys","lang":"en","kind":"science","discipline":"physics","text":"Given a system of oppositely charged layers, such as a double layer of ions in an electrolyte solution, explain why these layers do not combine with each other.","ppl_before":13.0,"ppl_after":11.0,"ppl_proxy":11}
+{"id":"sci-bio","lang":"en","kind":"science","discipline":"biology","text":"Explain how enzyme active sites lower activation energy and why temperature that is too high can denature the protein and stop catalysis.","ppl_before":12.5,"ppl_after":10.2,"ppl_proxy":10}
+{"id":"short","lang":"en","kind":"web","text":"too short"}
