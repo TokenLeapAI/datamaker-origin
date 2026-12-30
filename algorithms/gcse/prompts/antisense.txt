@@ -1,0 +1,4 @@
+**Instruction**: Provide a negative reformulation of this statement that concisely contradicts the original while matching the original text length precisely.
+**Input**: {input_text}
+**Output Format (JSON)**: {"text": ""}
+**Output**:

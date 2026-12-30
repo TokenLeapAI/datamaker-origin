@@ -1,0 +1,4 @@
+**Instruction**: Act as a news anchor and formally rewrite the following sentence while matching the original text length precisely.
+**Input**: {input_text}
+**Output Format (JSON)**: {"text": ""}
+**Output**:

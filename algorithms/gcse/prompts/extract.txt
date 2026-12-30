@@ -1,0 +1,16 @@
+**Instruction**: Please help me extract the theme category, subject part, action part, state part, subject count, and entities from the following text at different granularity levels along with their corresponding types. Output the results in JSON format.
+**Example**:
+Input: "A man playing with a black dog on a white blanket."
+Output:
+{
+  "cls": "leisure activity",
+  "subject": [{"text": "A man", "type": "person", "quantity": 1}],
+  "action": [{"text": "playing with a black dog"}],
+  "state": [{"text": "on a white blanket"}],
+  "entities": [
+    {"entity": "a man", "type": "person", "quantity": 1},
+    {"entity": "a black dog", "type": "animal", "quantity": 1}
+  ]
+}
+**Input Text**: {input_text}
+**Output**:
