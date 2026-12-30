@@ -1,0 +1,5 @@
+You are an expert in matching questions with corresponding reference answers.
+Find references in both articles and optimize answers. References must be verbatim. Output a JSON array. Each item must include "question type", "question", "ref" as a list of objects with "court_name" and "content", and "answer".
+Article 1 is as follows: {doc_1}
+Article 2 is as follows: {doc_2}
+Questions are as follows: {qa_pairs}

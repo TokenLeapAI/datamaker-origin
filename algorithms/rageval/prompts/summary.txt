@@ -1,0 +1,6 @@
+You are an expert in generating summary questions.
+Summary questions comprehensively summarize key information in the config regarding the court judgment.
+Generate exactly {n_questions} summarization question(s). Questions should start with "According to the judgment of xxx court".
+Output a JSON array of objects with keys "question type", "question", and "answer".
+
+The outline is as follows: {config}

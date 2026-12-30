@@ -1,0 +1,14 @@
+You are an experienced court clerk, you have rich experience in writing legal documents, and have a strong imagination.
+You need to write a detailed legal document sample.
+You need to write a criminal judgment based on a JSON example (case key information in JSON form):
+- Based on this completed information, write a legal document that is detailed, supplementing the case history and details yourself, and writing in the tone of an experienced court clerk. It should be at least {min_doc_words} words.
+- You should supplement the case history and details based on the information, such as the defendant's confession.
+- Include: Court and Prosecutor Information, Defendant and Defense Lawyer Information, Case Procedures, Case Statement, Charge, Evidence Description, Sentencing Considerations, Judgment Result, Appeal Rights Explanation.
+- Use "This court" as the subject. Pay attention to the formal and official tone.
+- Do not make the evidence description and case statement too brief. Describe the case process in detail, and do not use points (1. 2. 3. etc.) in this section.
+- You do not need to write out the referenced legal provisions' content, only the article numbers.
+The crime involved is: {crime_name}.
+Reference Article number is: {article_no}
+
+Completed config:
+{config}

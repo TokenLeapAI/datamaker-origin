@@ -1,0 +1,1 @@
+`seeds.jsonl` holds two short English criminal-judgment seed documents. `charges.json` holds theft and bribery charge descriptions from the official law EN charge list. `schema_fallback.json` is the official English legal schema used if schema parse/refine fails.

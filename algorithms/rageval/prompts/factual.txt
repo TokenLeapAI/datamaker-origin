@@ -1,0 +1,6 @@
+You are an expert in generating factual questions.
+Factual questions are those with a single, precise answer. Based on the config, please generate factual questions from the facts of the crime section.
+Generate exactly {n_questions} factual question(s) and corresponding answers. Questions should start with "According to the court judgment of xx court".
+Output a JSON array of objects with keys "question type", "question", and "answer".
+
+The config is as follows: {config}

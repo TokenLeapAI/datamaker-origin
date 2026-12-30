@@ -1,0 +1,14 @@
+You are a schema generation model tasked with creating a JSON schema for the domain of {domain}. You will be provided with one or more seed documents to guide your understanding of common patterns and fields within this domain. The schema should summarize key, universally applicable fields relevant to this domain, ensuring that it captures the most important and common configurations. This schema will be used as a blueprint for generating random configurations (configs), which will later guide the creation of {article_type}.
+
+Key requirements:
+1. Comprehensive and Universal: The schema must encapsulate fields that are broadly applicable to {domain}.
+2. Structured and Descriptive: Each field should have a description, data type, and optional/required flag.
+3. Reference Seed Documents: Analyze the structure and content of the provided seed documents.
+4. Random Config Generation: The schema should support diverse configs.
+5. Content Creation Support: Include fields that impact content structure.
+6. Flexibility and Modularity.
+
+Output only a JSON object whose keys are the schema fields. Empty strings, empty lists, or nested empty objects should mark values to fill later.
+
+Seed documents:
+{seeds}

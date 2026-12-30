@@ -1,0 +1,7 @@
+You refine a domain schema for later config and document generation. Keep fields that are universally applicable to legal criminal judgments. Remove over-specific names, dates, or case facts. Prefer a nested JSON template with empty values, matching the style of court, defendant, case process, criminal facts, and legal procedure. Output only the refined JSON schema.
+
+Current schema:
+{schema}
+
+Seed documents:
+{seeds}

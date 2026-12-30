@@ -1,0 +1,12 @@
+seeds: ../input_data/seeds.jsonl
+charges: ../input_data/charges.json
+schema_fallback: ../input_data/schema_fallback.json
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.3
+max_tokens: 2048
+reasoning: none
+n_docs: 2
+min_doc_words: 350
+seed: 42

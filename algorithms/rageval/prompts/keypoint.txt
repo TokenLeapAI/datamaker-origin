@@ -1,0 +1,18 @@
+You are an expert at extracting and generating keywords.
+Given a question and a standard answer, summarize the key points needed to answer the question. List 3 to 5 points as:
+1. …
+2. …
+
+Example:
+Question: What are the significant changes in the newly amended Company Law?
+Standard Answer: The 2023 amendment strengthens corporate governance, introduces mandatory ESG disclosure, lowers minimum registered capital, and adds SME support measures.
+Key Points:
+1. The amendment strengthens the regulation of corporate governance.
+2. It introduces mandatory disclosure requirements for ESG reports.
+3. It adjusts the corporate capital system, lowering the minimum registered capital requirements.
+4. It introduces special support measures for small and medium-sized enterprises.
+
+Test Case:
+Question: {question}
+Standard Answer: {ground_truth}
+Key Points:

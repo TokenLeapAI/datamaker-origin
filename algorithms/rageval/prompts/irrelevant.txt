@@ -1,0 +1,4 @@
+You are an expert in generating irrelevant and unanswerable questions.
+Irrelevant questions cannot be answered from the article. The court name should match the article. Start each question with "According to the judgment of the xx court".
+Generate exactly {n_questions} irrelevant question(s). Output a JSON array with keys "court_name", "question type", "question", "ref", and "answer". Use "Unable to answer." as the answer.
+The article is as follows: {doc}

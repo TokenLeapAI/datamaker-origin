@@ -1,0 +1,8 @@
+You are an expert in matching questions with corresponding reference answers.
+Please find the reference for the provided questions and answers in the article, and optimize the answers based on the references.
+1. Find source fragments verbatim from the article. If multiple sentences serve as references, organize them as an array.
+2. If the reference contains content not in the answer, supplement the answer. If the answer contains unsupported content, add missing references or remove the unsupported content. If references cannot answer the question, set answer to "Unable to answer".
+Output a JSON array with keys "question type", "question", "ref", and "answer".
+
+The article is as follows: {doc}
+The questions are as follows: {qa_pairs}

@@ -1,0 +1,5 @@
+You are an expert in generating question answers.
+Multi-document information integration questions gather fragments from two configs. Identify common points and generate exactly {n_questions} question(s) whose answers require both configs. Each question may contain only one sub-question. Questions should start with "According to the judgment of xx court and xx court".
+Output a JSON array with keys "question type", "common point", "question", and "answer".
+Config1 is as follows: {config_1}
+Config2 is as follows: {config_2}

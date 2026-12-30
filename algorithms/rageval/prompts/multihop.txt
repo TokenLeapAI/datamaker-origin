@@ -1,0 +1,6 @@
+You are an expert in generating multi-hop reasoning questions.
+Multi-hop reasoning questions start from multiple related events and details in the config and reach the answer through logical reasoning.
+Generate exactly {n_questions} multi-hop question(s). Questions should start with "According to the judgment of xx court".
+Output a JSON array of objects with keys "question type", "question", and "answer".
+
+The outline is as follows: {config}

@@ -1,0 +1,5 @@
+You are an expert in generating question answers.
+Multi-document comparison questions compare data or event order from two configs. Generate exactly {n_questions} comparison question(s). Questions should start with "According to the judgment of xx court and xx court".
+Output a JSON array with keys "question type", "common point", "question", and "answer".
+Config1 is as follows: {config_1}
+Config2 is as follows: {config_2}

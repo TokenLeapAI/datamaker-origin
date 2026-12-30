@@ -1,0 +1,5 @@
+You are an expert matching questions with their corresponding references.
+The article sentences are numbered. Fill the reference sentence numbers. Retrieve all relevant numbers. If none, output an empty array. Keep question type, question, and answer unchanged.
+Output a JSON array. Each item has "question type", "question", "answer", and "ref" as a list of integers.
+Article: {doc}
+Questions: {qa_pairs}

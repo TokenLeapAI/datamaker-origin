@@ -1,0 +1,18 @@
+You are an experienced court clerk, you have rich experience in writing legal documents, and have a strong imagination.
+You need to write a detailed legal document sample.
+You need to write a legal document item based on a JSON template:
+- The charge to be written is: {crime_name}
+- In the "defendant" field, the defendant's name, gender, and birth date have been filled out. You only need to fill in their ethnicity, occupation, etc.
+- In the "defenseLawyer" field, the lawyer's name has been filled out. You only need to fill in the law firm they belong to.
+- In the "caseProcess" field, please provide specific dates and detailed descriptions for each key event.
+- In the "criminalFacts" field, please create a scenario involving {crime_name}, including specific behavior, time period, place, and amounts involved.
+- The "Details" field in "criminalFacts" is a list and should have 3 to 4 incidents, each with "timePeriod", "behavior", and "evidence" elements.
+- The offender's specific actions should be very detailed. You need to carefully supplement the case history and details, possibly involving amounts, times, places, brands, etc., that should look very real.
+- Evidence materials supporting the verdict need to be very detailed, and you can list multiple pieces of evidence, including written evidence, physical evidence, witness testimony, etc.
+- The "legalProcedure" field includes the trial date, trial result, and specific sentencing (if probation is applicable, also inform the probation period).
+{crime_detail}
+
+Output only the completed JSON object.
+
+JSON template:
+{config}

@@ -1,0 +1,1 @@
+Each run writes loaded seeds, schema JSON, configs, documents, raw/refined QRA, irrelevant questions, sentence-index refs, filter decisions, final DragonBall-like `final.jsonl`, `run_summary.json`, and `run.log`.
