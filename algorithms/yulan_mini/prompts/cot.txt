@@ -1,0 +1,7 @@
+Write a chain-of-thought solution for this {kind} seed. Show intermediate steps.
+If the task is math, end with a highlighted answer in the form \boxed{...}.
+If the task is code, include a short correct program and a one-line explanation.
+Keep the answer under 180 words.
+
+Seed:
+{text}

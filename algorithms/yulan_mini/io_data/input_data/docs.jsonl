@@ -1,0 +1,10 @@
+{"id":"web-photo","kind":"web","text":"Photosynthesis converts light energy into chemical energy. Chlorophyll in plant leaves absorbs sunlight, and the plant uses carbon dioxide and water to produce glucose and oxygen. This process supports most food chains on Earth."}
+{"id":"math-quad","kind":"math","text":"Solve the quadratic equation x^2 - 5x + 6 = 0. Factor the left side as (x-2)(x-3)=0, so the roots are x=2 and x=3. Check by substitution into the original equation."}
+{"id":"math-dup","kind":"math","text":"Solve the quadratic equation x^2 - 5x + 6 = 0. Factor the left side as (x-2)(x-3)=0, so the roots are x=2 and x=3. Check by substitution into the original equation."}
+{"id":"code-py","kind":"code","text":"def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))\n# recursive Python function that multiplies n by factorial of n-1"}
+{"id":"sci-force","kind":"science","text":"Newton's second law states that force equals mass times acceleration. If a 2 kg cart is pushed with 6 N, the acceleration is 3 m/s^2 because the net force divided by mass gives the change in velocity."}
+{"id":"query-add","kind":"query","text":"What is 0.079 + 162? Convert this arithmetic query into a step-by-step calculation."}
+{"id":"lean-nat","kind":"lean","text":"Lean proof step for adding zero on the right of a natural number.","statement":"theorem add_zero (n : Nat) : n + 0 = n","state_before":"n : Nat\n⊢ n + 0 = n","tactic":"induction n with\n| zero => rfl\n| succ n ih => simp [Nat.succ_add, ih]","state_after":"no goals"}
+{"id":"short-junk","kind":"web","text":"ok"}
+{"id":"repeat-junk","kind":"web","text":"spam spam spam spam spam spam spam spam spam spam"}
+{"id":"contam-gsm","kind":"math","text":"Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?"}

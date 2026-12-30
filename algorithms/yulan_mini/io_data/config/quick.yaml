@@ -1,0 +1,15 @@
+docs: ../input_data/docs.jsonl
+eval_docs: ../input_data/eval.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.4
+max_tokens: 900
+reasoning: none
+min_tokens: 8
+near_dup_threshold: 0.8
+decontam_ngram: 5
+decontam_overlap: 0.1
+ngram_max_count: 4
+quality_keep_min: 3
+seed: 42

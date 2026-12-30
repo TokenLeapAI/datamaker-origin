@@ -1,0 +1,7 @@
+Score the educational or technical quality of this pretraining document on a 1-5 scale.
+1-2 = noisy, boilerplate, or off-topic. 3 = usable. 4-5 = clear knowledge or reasoning.
+Reply with a short reason and a final line: Score: <1-5>
+
+Document kind: {kind}
+Document:
+{text}

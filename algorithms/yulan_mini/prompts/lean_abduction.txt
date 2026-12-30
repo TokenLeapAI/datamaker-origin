@@ -1,0 +1,14 @@
+Given a tactic applied at an intermediate Lean proof step and the resulting goal state after the tactic, predict one possible goal state before the tactic and explain.
+
+Statement:
+{statement}
+
+Tactic:
+{tactic}
+
+Resulting state after:
+{state_after}
+
+Write:
+State before:
+Explanation:

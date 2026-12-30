@@ -1,0 +1,14 @@
+Given the goal state before and after a Lean proof step, predict the tactic that transforms the first state into the second and explain.
+
+Statement:
+{statement}
+
+State before:
+{state_before}
+
+State after:
+{state_after}
+
+Write:
+Tactic:
+Explanation:

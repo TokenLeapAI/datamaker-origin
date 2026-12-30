@@ -1,0 +1,5 @@
+Convert this simple mathematical query into a detailed calculation procedure.
+Show each arithmetic step and end with \boxed{...}.
+
+Query:
+{text}

@@ -1,0 +1,6 @@
+Solve this math problem twice: first a correct chain-of-thought, then a plausible incorrect attempt.
+After the incorrect attempt, write an error analysis that identifies the mistake and repairs it.
+End the correct solution with \boxed{...}.
+
+Problem:
+{text}
