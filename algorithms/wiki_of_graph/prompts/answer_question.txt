@@ -1,0 +1,5 @@
+Answer the question using only the sentence. If the sentence does not contain the answer, reply with unknown.
+Return only the short answer.
+
+Sentence: {text}
+Question: {question}

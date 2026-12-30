@@ -1,0 +1,8 @@
+Write one question whose answer is the object of this knowledge-graph triplet.
+The question should be answerable from a sentence that verbalizes the triplet.
+Return only the question.
+
+Triplet: {triplet}
+Subject: {subject}
+Predicate: {predicate}
+Object: {object}

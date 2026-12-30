@@ -1,0 +1,21 @@
+Your task is to create a set of triplets that can represent all the entities that appear in the given text.
+Triplet is consist of three parts (<S>, <P>, <O>)
+<S> means subject, <P> means predicate(relation), <O> means object
+You can not simply copy the entities from the text, you need to create a set of triplets that can represent all the entities in the text.
+For example, you cannot just use "is" or "are in <P> part, you need to find a more specific predicate that can represent the relationship between the subject and the object.
+Complete the [TRIPLET] to represent [TEXT], as shown in the Examples.
+Please just complete [TRIPLET] without saying anything else.
+
+### Example:
+[TEXT]: The Acharya Institute of Technology is located in Soldevanahalli, Acharya Dr. Sarvapalli Radhakrishnan Road, Hessarghatta Main Road, Bangalore – 560090, Karnataka, India. It is affiliated with the Visvesvaraya Technological University in Belgaum.
+[TRIPLETS]: (<S> Acharya Institute of Technology| <P> affiliation| <O> Visvesvaraya Technological University), (<S> Visvesvaraya Technological University| <P> city| <O> Belgaum), (<S> Acharya Institute of Technology| <P> state| <O> Karnataka), (<S> Acharya Institute of Technology| <P> country| <O> India), (<S> Acharya Institute of Technology| <P> campus| <O> In Soldevanahalli, Acharya Dr. Sarvapalli Radhakrishnan Road, Hessarghatta Main Road, Bangalore – 560090.)
+
+[TEXT]: Albert Jennings Fountain was born in Staten Island in New York City and died in Dona Ana County, New Mexico.
+[TRIPLETS]: (<S> Albert Jennings Fountain| <P> death Place| <O> Doña Ana County, New Mexico), (<S> Albert Jennings Fountain| <P> birth Place| <O> New York City), (<S> Albert Jennings Fountain| <P> birth Place| <O> Staten Island)
+
+[TEXT]: Abilene, Texas is in Jones County in the United States. Washington, D.C. is the capital of the U.S. with New York City being the largest city. English is their native language.
+[TRIPLETS]: (<S> United States| <P> capital| <O> Washington, D.C.), (<S> Abilene, Texas| <P> is Part Of| <O> Jones County, Texas), (<S> Jones County, Texas| <P> country| <O> United States), (<S> United States| <P> largest City| <O> New York City), (<S> United States| <P> language| <O> English language)
+
+### Query:
+[TEXT]: {text}
+[TRIPLET]:

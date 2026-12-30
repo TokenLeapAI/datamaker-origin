@@ -1,0 +1,1 @@
+Each run writes `loaded_articles.jsonl`, `sentences_raw.jsonl`, `filter_decisions.jsonl`, `source_sentences.jsonl`, `graphs_raw.jsonl`, `graphs.jsonl`, `questeval_scores.jsonl`, `final.jsonl`, `run_summary.json`, and `run.log`.

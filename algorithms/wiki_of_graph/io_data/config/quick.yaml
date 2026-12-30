@@ -1,0 +1,12 @@
+articles: ../input_data/articles.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.5
+max_tokens: 512
+reasoning: none
+min_chars: 10
+max_chars: 500
+questeval_threshold: 0.3
+max_questions: 3
+seed: 42
