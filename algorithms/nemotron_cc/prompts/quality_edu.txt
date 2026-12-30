@@ -1,0 +1,9 @@
+Score the educational value of this web document from 0 to 5, using the FineWeb-Edu style rubric:
+0 = junk / no educational content
+5 = clear, accurate, textbook-like instructional content
+
+Return JSON only:
+{"score": <int 0-5>, "reason": "<short reason>"}
+
+Document:
+{text}

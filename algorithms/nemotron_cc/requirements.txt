@@ -1,0 +1,5 @@
+PyYAML>=6.0
+justext>=3.0.0
+pycld2>=0.41
+openai>=1.0.0
+PyYAML>=6.0

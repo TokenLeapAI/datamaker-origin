@@ -1,0 +1,10 @@
+Score this document as a DCLM-style high-quality page from 0 to 5:
+prefer informative, self-contained writing similar to ELI5 / instruction answers.
+0 = low-quality crawl noise
+5 = high-quality informative page
+
+Return JSON only:
+{"score": <int 0-5>, "reason": "<short reason>"}
+
+Document:
+{text}

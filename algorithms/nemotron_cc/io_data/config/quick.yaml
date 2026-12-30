@@ -1,0 +1,12 @@
+docs: ../input_data/docs.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.5
+max_tokens: 512
+reasoning: none
+near_dup_threshold: 0.8
+min_synth_tokens: 20
+max_qa_pairs: 8
+chunk_tokens: 80
+seed: 42

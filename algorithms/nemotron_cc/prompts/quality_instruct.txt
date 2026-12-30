@@ -1,0 +1,9 @@
+Score whether this document is useful instruction-like pretraining text from 0 to 5:
+0 = ads, boilerplate, or incoherent fragments
+5 = well-written explanatory content a model could learn from
+
+Return JSON only:
+{"score": <int 0-5>, "reason": "<short reason>"}
+
+Document:
+{text}
