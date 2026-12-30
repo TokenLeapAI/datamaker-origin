@@ -1,0 +1,8 @@
+docs: ../input_data/docs.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+stage1_len: 40
+stage2_len: 80
+mix_size: 10
+seed: 42
