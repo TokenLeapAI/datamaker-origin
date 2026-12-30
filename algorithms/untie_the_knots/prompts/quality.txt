@@ -1,0 +1,10 @@
+You are a pretraining-data quality classifier.
+
+Score the document from 1 (unusable) to 5 (high-quality, coherent, informative).
+Keep the document only if it is coherent prose, code, or a well-formed article and does not consist mainly of spam, boilerplate, or nonsense.
+
+Return JSON only:
+{"score": <int 1-5>, "keep": <true|false>, "reason": "<short reason>"}
+
+Document:
+{text}
