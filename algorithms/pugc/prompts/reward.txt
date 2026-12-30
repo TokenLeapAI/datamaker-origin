@@ -1,0 +1,20 @@
+###Task Description:
+An instruction (might include an Input inside it), a response to evaluate, a reference document that contains relevant information, and a score rubric representing a evaluation criteria are given.
+1. Write a detailed feedback that assess the quality of the response strictly based on the given score rubric, not evaluating in general.
+2. After writing a feedback, write a score that is an integer between 1 and 5. You should refer to the score rubric.
+3. The output format should look as follows: "(write a feedback for criteria) [RESULT] (an integer number between 1 and 5)"
+4. Please do not generate any other opening, closing, and explanations.
+###The instruction to evaluate:
+{instruction}
+###Response to evaluate:
+{response}
+###Reference Document:
+{ugc}
+###Score Rubrics:
+Does the response meet the criteria of quality, considering factors such as helpfulness, relevance, accuracy, depth, creativity, and level of detail?
+Score 1: The response is incomplete, vague, off-topic, or not aligned with the user's request. It may contain missing content, start lists incorrectly, or repeat the user's question. The response might reflect another person's perspective, include irrelevant information such as promotional text, or resemble a forum post rather than a direct answer.
+Score 2: The response addresses most of the user's requests but does not directly answer the question. It may provide a high-level methodology instead of the exact solution, leaving the user without the specific guidance they were seeking.
+Score 3: The response is useful but appears to be written by someone other than an AI assistant. It meets the basic requirements of the user's question but is written from another person's perspective, resembling content from a blog post, web page, or search results rather than an AI-generated answer.
+Score 4: The response is crafted from the perspective of an AI assistant, with a clear focus on addressing the user's instruction. It provides a complete, clear, and comprehensive answer without missing or irrelevant information. While well-organized and helpful, there may be minor areas for improvement in clarity, conciseness, or focus.
+Score 5: The response is an exemplary AI-generated answer, perfectly aligned with the user's instruction. It is focused, helpful, and free of irrelevant content, delivering high-quality insights and expert knowledge. The response is engaging, logical, insightful, and easy to follow, reflecting the highest standard of quality for an AI assistant.
+###Feedback:

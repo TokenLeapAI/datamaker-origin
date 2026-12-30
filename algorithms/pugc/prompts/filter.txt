@@ -1,0 +1,6 @@
+###Context
+{ugc}
+###Question
+{instruction}
+###Task Instruction
+Determine if the context contains accurate, comprehensive, profound, creative, and insightful information relevant to the question. Respond with only True or False without any additional characters or formatting.

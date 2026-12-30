@@ -1,0 +1,10 @@
+Below is a text document. Evaluate whether the document is a good source for identifying potential user queries and crafting corresponding responses to demonstrate how an AI Assistant should handle user instructions. Please assign a score using the following 5-point scale:
+1: The document is incomplete, vague, off-topic, or does not address what the user might want to know. It lacks any originality or valuable insights, making it difficult to extract relevant queries or responses. For example, the content might be missing key information, be poorly organized, or contain irrelevant or promotional text.
+2: The document has some potential but does not provide all the necessary information to extract relevant queries or responses. It might offer a high-level overview or general ideas but lacks depth or specificity.
+3: The document is helpful and covers basic topics but lacks depth or insightful information. It addresses common user concerns but does so in a generic or superficial manner. While it is self-contained and complete, it may not offer substantial content for crafting nuanced AI Assistant responses.
+4: The document is a strong source for extracting potential user queries and crafting responses. It provides a clear, comprehensive, and well-organized presentation of information. While the content is informative and useful, there may still be minor areas for improvement, such as clarity, conciseness or focus.
+5: The document is a perfect source for extracting potential user queries and responses. It is high-quality, demonstrating expert knowledge and offering clear, logical, and engaging insights. The document is infused with creative and original ideas that challenge conventional thinking, making it a perfect model for how an AI Assistant should respond to user instructions.
+Please first provide a brief reasoning you used to derive the rating score, and then write "Score: " on the last line.
+<document start>
+{ugc}
+<document end>

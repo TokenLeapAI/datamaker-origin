@@ -1,0 +1,5 @@
+###Task Instruction
+Act as a human and generate a question or instruction based on the provided context. Here is an instruction or query example, you can follow its pattern.
+<example start> {example} <example end>
+<context start> {ugc} <context end>
+Ensure that the provided context contains sufficient information and details to support responses to the question or instruction. Your question or instruction should be complete, independent, and self-contained. Give specific and detailed information in the question or instruction. Only generate one question or instruction and nothing else. The question or instruction cannot explicitly refer to the context.
