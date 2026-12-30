@@ -1,0 +1,1 @@
+Each run writes `loaded_records.jsonl`, `preprocessed.jsonl`, `filter_decisions.jsonl`, `annotated.jsonl`, `deduped.jsonl`, `train.jsonl`, `eval.jsonl`, `final.jsonl`, `run_summary.json`, and `run.log`.
