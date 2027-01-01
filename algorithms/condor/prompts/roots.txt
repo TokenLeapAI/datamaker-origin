@@ -1,0 +1,1 @@
+Please provide a list of common life scenarios in python list format, for example ["Education", "Entertainment", "Marriage"]. Continue to expand this list. Return exactly {n_roots} themes.

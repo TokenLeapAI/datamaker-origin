@@ -1,0 +1,1 @@
+For the topic path I have given, please provide multiple corresponding sub-paths and return them in Python list format. For example, for "Entertainment Gossip-Celebrity News", return ["Celebrity Interviews", "Celebrity Charity Events"]. Here is the given topic path: {topic}. Please provide the corresponding sub-paths.

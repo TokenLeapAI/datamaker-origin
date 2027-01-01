@@ -1,0 +1,14 @@
+social_tags: ../input_data/social_tags.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 2048
+reasoning: none
+n_roots: 2
+max_depth: 2
+n_leaves: 2
+tasks:
+  - Daily Chat
+  - Creation
+seed: 42
