@@ -1,0 +1,8 @@
+Continue this fictional clinical note. Start from the exact seed and write a short discharge-style paragraph. Use invented names, dates, locations, phone numbers, and record IDs. Do not copy a real person.
+
+Style hint:
+{style}
+
+Seed: {seed}
+
+Clinical note:

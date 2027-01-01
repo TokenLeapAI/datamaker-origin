@@ -1,0 +1,11 @@
+gold: ../input_data/gold.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.8
+max_tokens: 512
+reasoning: none
+samples_per_seed: 1
+min_tokens: 10
+chunk_words: 128
+seed: 42

@@ -1,0 +1,7 @@
+Extract personally identifiable information from this fictional clinical note.
+Return a JSON list of objects with keys label and text.
+Allowed labels: PERSON, DATE, LOCATION, PHONE, ID.
+Only tag spans that appear exactly in the note.
+
+Note:
+{text}
