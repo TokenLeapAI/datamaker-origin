@@ -1,0 +1,9 @@
+Help me complete the sentence with certain Big Five Personality: {trait} - {level}
+
+The dialogue reply should continue from these first five words and answer Speaker X.
+
+Narrative: {narrative}
+Speaker X ({personx}): {speaker_x}
+Speaker Y ({persony}) starts with: {first_five_words}
+
+Directly provide Speaker Y's full reply according to the requirements without any explanations.

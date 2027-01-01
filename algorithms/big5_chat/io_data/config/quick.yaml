@@ -1,0 +1,15 @@
+scenarios: ../input_data/scenarios.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.6
+max_tokens: 256
+reasoning: none
+traits:
+  - openness
+  - conscientiousness
+  - extraversion
+  - agreeableness
+  - neuroticism
+first_words: 5
+seed: 42

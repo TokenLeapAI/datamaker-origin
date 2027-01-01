@@ -1,0 +1,6 @@
+You are writing the next dialogue turn.
+
+Narrative: {narrative}
+Speaker X ({personx}): {speaker_x}
+
+Write only Speaker Y ({persony})'s reply. Do not add labels or explanations.

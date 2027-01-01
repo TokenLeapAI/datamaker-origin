@@ -1,0 +1,8 @@
+Classify the Big Five trait level expressed in Speaker Y's reply.
+
+Trait: {trait}
+Reply: {output}
+
+Return only one line: Level: high
+or
+Level: low
