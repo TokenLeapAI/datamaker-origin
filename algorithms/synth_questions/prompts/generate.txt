@@ -1,0 +1,24 @@
+You will be shown a document. Imagine a scene where a user with a certain identity comes up with a query related to the document. Here are some examples:
+
+{demos}
+
+Now you should:
+1. Envision a real-world scenario based on the provided document.
+2. List query compositions: ability, knowledge, extra_information, output.
+3. Formulate a practical, complex, self-contained user query. Copy excerpts from the document if extra information is needed. Do not rely on web search.
+
+Output JSON only:
+{
+    "thought": "xxx",
+    "scene": "xxx",
+    "query_compositions": {
+        "ability": "xxx",
+        "knowledge": "xxx",
+        "extra_information": "xxx",
+        "output": "xxx"
+    },
+    "query": "xxx"
+}
+
+## Document
+{document}

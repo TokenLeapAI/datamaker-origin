@@ -1,0 +1,28 @@
+## Role
+Prompt Evaluator
+
+## Task
+Evaluate the prompt according to the criteria. Score 1 if the prompt satisfies an aspect, otherwise 0. Output JSON only.
+
+## Evaluation Criteria
+1. Specificity
+2. Domain Knowledge
+3. Complexity
+4. Problem-Solving
+5. Creativity
+6. Technical Accuracy
+7. Real-world Application
+
+## Output Sample
+{
+    "specificity": {"analysis": "...", "score": 1},
+    "domain_knowledge": {"analysis": "...", "score": 1},
+    "complexity": {"analysis": "...", "score": 0},
+    "problem_solving": {"analysis": "...", "score": 1},
+    "creativity": {"analysis": "...", "score": 0},
+    "technical_accuracy": {"analysis": "...", "score": 1},
+    "real_world_application": {"analysis": "...", "score": 1}
+}
+
+Here is the prompt to evaluate:
+{prompt}

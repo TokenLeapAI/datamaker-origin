@@ -1,0 +1,8 @@
+You will be shown a query from a user to an AI assistant. Analyze the intention and extract at most five keywords about domain, topic, and task. Output JSON only:
+{
+  "intention": "xxx",
+  "keywords": ["xxx"]
+}
+
+Prompt: {prompt}
+Extraction:

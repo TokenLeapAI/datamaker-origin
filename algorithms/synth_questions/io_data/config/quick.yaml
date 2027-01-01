@@ -1,0 +1,13 @@
+seeds: ../input_data/seeds.jsonl
+docs: ../input_data/docs.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.4
+max_tokens: 1024
+reasoning: none
+seed_keep_min: 3
+synth_keep_min: 3
+dedup_jaccard: 0.85
+n_demos: 2
+seed: 42

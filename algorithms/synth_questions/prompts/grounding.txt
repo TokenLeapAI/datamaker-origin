@@ -1,0 +1,20 @@
+Given a document and a query to an AI assistant.
+1. Link the document and the user query with a practical scene, considering user identity and motivation.
+2. Decompose the query regarding ability, knowledge, extra information and output.
+
+Remember you are not responding to the query. Only output JSON:
+{
+    "scene": "xxx",
+    "query_compositions": {
+        "ability": "xxx",
+        "knowledge": "xxx",
+        "extra_information": "xxx",
+        "output": "xxx"
+    }
+}
+
+## Document
+{document}
+
+## Query
+{query}
