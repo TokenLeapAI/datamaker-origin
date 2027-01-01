@@ -1,0 +1,9 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+k: 3
+batch_size: 6
+n_chunks: 2
+chunk_size: 16
+context_tokens: 80
+seed: 42
