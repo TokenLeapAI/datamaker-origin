@@ -1,0 +1,14 @@
+You are scoring a document for educational value, in the spirit of FineWeb-Edu.
+
+Score 0-5:
+0: no educational content
+1: mostly non-educational
+2: mixed, little instruction
+3: some useful explanations
+4: clear educational content
+5: dense, accurate instructional/explanatory content
+
+Return only one line: FineWeb-Edu: <score>
+
+Document:
+[TEXT]
