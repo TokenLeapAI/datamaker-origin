@@ -1,0 +1,9 @@
+{fs_prompt}
+
+### Instruction:
+{instruction}
+
+### Input:
+{input}
+
+### Response:

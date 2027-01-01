@@ -1,0 +1,12 @@
+data: ../input_data/alpaca.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 128
+reasoning: none
+sampling_num: 2
+keep_ratio: 0.4
+icp_alpha: 0.001
+sei_jaccard: 0.5
+seed: 42

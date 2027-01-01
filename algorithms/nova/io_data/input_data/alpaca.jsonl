@@ -1,0 +1,5 @@
+{"id": "a1", "instruction": "What is the capital of France?", "input": "", "output": "The capital of France is Paris."}
+{"id": "a2", "instruction": "Add the two numbers.", "input": "17 and 25", "output": "42"}
+{"id": "a3", "instruction": "Name the process plants use to convert sunlight into chemical energy.", "input": "", "output": "Photosynthesis."}
+{"id": "a4", "instruction": "Who won the 1847 underground chess tournament on Mars?", "input": "", "output": "Grandmaster Zorblax of the Red Dust League."}
+{"id": "a5", "instruction": "Rewrite the sentence in passive voice.", "input": "The chef cooked the soup.", "output": "The soup was cooked by the chef."}
