@@ -1,0 +1,10 @@
+clusters: ../input_data/clusters.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.7
+max_tokens: 1536
+reasoning: none
+keep_top: 3
+seed: 42
+templates: [A, B, E, G, style]
