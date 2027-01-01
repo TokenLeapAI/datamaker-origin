@@ -1,0 +1,9 @@
+Generate answers to a given series of questions based on the content of the document, which must meet the following conditions:
+* Respond based on the content in the document;
+* If there is no corresponding answer to the question in the document, please reply based on your own knowledge;
+* If the question is about factual issues such as numbers, time, people, places, etc., please provide the answer directly, and different question and answer pairs should be distinguished by line breaks;
+The document content is as follows:
+{chunk}
+The problems are as follows:
+{question}
+The corresponding answers are as follows:

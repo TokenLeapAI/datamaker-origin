@@ -1,0 +1,10 @@
+Based on the given two question answer pairs, synthesize up to one question answer pair that match the real scenario. The synthesized question answer pair should meet the following conditions:
+* If both questions and answers are time related, a comparative question can be synthesized to compare the order in which two events occur;
+* If both questions and answers are related to the character, it can be synthesized to determine which character better fits the description of the composite question;
+* The synthesized answer should provide the corresponding reasoning process, and the synthesized answer should make as much use of the content in the given two answers as possible;
+* Do not arbitrarily change the original information of two questions and answers;
+* The generated questions and answers are strictly output in JSONL format using {{"question": xxx, "answer": xxx}}. Synthesized question answer pair should not have any line breaks;
+The correct answers to two questions are as follows:
+{qa1}
+{qa2}
+The synthesized question answer pair is:

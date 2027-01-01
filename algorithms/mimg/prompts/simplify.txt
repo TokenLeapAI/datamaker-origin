@@ -1,0 +1,7 @@
+Generate concise answer content based on the question and answer, and concise answers meet the following conditions:
+* Any explanatory questions that do not contain any answer information;
+* If the answer is physical information such as person name, time, location, etc., simply provide the physical content;
+* If the answer is the judgment result, simply provide yes or no;
+Answer to the original question:
+Question: {q}, Answer: {a}
+Simplified answer:

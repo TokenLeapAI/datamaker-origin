@@ -1,0 +1,11 @@
+The document content is as follows:
+{chunk}
+Extract the questions contained in the above document, and the extracted questions should meet the following conditions:
+* No pictorial information should be included in the extracted questions;
+* No referential information should be included in the extracted questions;
+* Ensure the completeness of the extracted questions; if they are multiple-choice questions, provide corresponding option information, remove line breaks, and place the question body in a single question;
+* If the document contains concepts such as numbers, time, people, or places, questions that involve this information must be extracted;
+* The extracted questions should be presented in a parseable list format, such as ["xxx", "xxx"]. If there are no valuable questions, output an empty list [];
+* Try to extract as many valuable questions as possible, but do not include duplicate questions;
+* Extract no more than {max_questions} questions;
+Extracted questions:

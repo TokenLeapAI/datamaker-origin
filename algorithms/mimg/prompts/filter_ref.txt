@@ -1,0 +1,4 @@
+Determine if there is any referential information for the given question. If so, please provide the location where the referential information exists and give a score of 1; If there is no score given 0.
+The question is as follows:
+{question}
+Is there a reference and a score given:

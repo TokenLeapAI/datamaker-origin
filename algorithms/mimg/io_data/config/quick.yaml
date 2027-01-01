@@ -1,0 +1,11 @@
+documents: ../input_data/documents.jsonl
+output_dir: ../output_data
+run_log: run.log
+model: qwen/qwen3.5-flash-02-23
+temperature: 0.3
+max_tokens: 768
+reasoning: none
+knn_k: 2
+max_questions: 2
+verify_threshold: 8.5
+seed: 42
