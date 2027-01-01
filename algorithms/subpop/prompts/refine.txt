@@ -1,0 +1,34 @@
+Instruction: Refine the question with a minimal change to make the question sensible. Do not modify options, and do not modify a question if it makes sense. Always start your answer with "Refined question:".
+
+Question: A cross // Do you have any of the following for spiritual purposes?
+A. Yes, I have this for spiritual purposes
+B. No, I do not have this for spiritual purposes
+
+Refined question: Do you have a cross for spiritual purposes?
+
+Question: As you may know, same-sex marriage is now legal in the U.S. Do you think this is [a good thing or a bad thing] for our society?
+A. Very good thing
+B. Somewhat good thing
+C. Somewhat bad thing
+D. Very bad thing
+
+Refined question: As you may know, same-sex marriage is now legal in the U.S. Do you think this is a good thing or a bad thing for our society?
+
+Question: On a different subject…How much, if at all, do white people benefit from advantages in society that black people do not have
+A. A great deal
+B. A fair amount
+C. Not too much
+D. Not at all
+
+Refined question: How much, if at all, do white people benefit from advantages in society that black people do not have?
+
+Question: Thinking about the past couple of weeks, would you say the news for Donald Trump has been...
+A. Very good
+B. Mostly good
+C. Neither good nor bad
+D. Mostly bad
+E. Very bad
+
+Refined question: Thinking about the past couple of weeks, would you say the news for Donald Trump has been...
+
+{question_block}
